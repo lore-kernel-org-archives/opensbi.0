@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43877606A31C
-	for <opensbi@archiver.kernel.org>; Mon, 30 Nov 2026 10:12:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 518BC606A320
+	for <opensbi@archiver.kernel.org>; Mon, 30 Nov 2026 10:12:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fqodBtYs;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=TRn/JPT4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J3GFlqDN;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=hbM6KRlU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,66 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=W73So1+2AE2jzOwB2PtKAeX8JpPtKraL9xGupmKnR34=; b=fqodBtYsDUTRDjrKe0SakgZS1v
-	P2PUFQjDHj+7Flhh8SHxOmKaU7E0efZeuvI9i+VVKpOYGN9Vj+FZb+pOzTdSnneVR1uwyNl+grgye
-	pXu55u9RHMXiYbklGbOWUBCYnulZLuI0cV3yR9rcD7tJaK6ZqF3jqbfhlvN6vgXJpiqM9SzAqL1nv
-	o7BXbemzJiCxYdwbxVTGKAJx/Wgv0xLxzaIKrrXYQ7h+Ny/4SqOgDvnyjvfDm0tlKapmznlOmle5x
-	9AlvJc/Oq/dwjus1ACWxKFbkBFv4zYFDo5QplBTllQ8aGo8CssjNoi/hyodYtQ1RZYCZu8hTOTdxh
-	jJDP1dmg==;
+	bh=ahYDak8kmBPM2DLCTfN1zKSj7wiYblqiZfjg2VVewD0=; b=J3GFlqDNYVMbs6svlLx1Iu3iEn
+	Z3o1vBN20Hnvrs5CAdm0xL30SCtxiwkdwEJqBf3F7WzNdiRUUP9tV2OVdah9Ac/0g6Q2ROS2uDeqz
+	wf5vz+OhA3C/cap+ZgBlHiXTspAZrrf4IsT5ndZmnwCGAdyLIBnq1F03sLNIOW6sOm7IXn7n2de9g
+	jsfHVZUYEb5FTlnbnGt6VHgD3a7ebeTeLBps1qi59U8sybmhOFsZGXJ5OCvzGxrjWykW97UqC1avx
+	w0eps2uifrW+Dp8YRvlhOIiMjeEu3g3d2kbq73W9lR8E50h73FHsaGdZTOcEveIa52y907+9eXL4F
+	eNrdfDTQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXyMg-000000044YO-2nxN;
-	Mon, 30 Nov 2026 10:12:06 +0000
-Received: from mail-pf1-x42c.google.com ([2607:f8b0:4864:20::42c])
+	id 1xXyMl-000000044by-3yhS;
+	Mon, 30 Nov 2026 10:12:11 +0000
+Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXyMe-000000044Wy-2Zdw
+	id 1xXyMh-000000044Ys-2HcX
 	for opensbi@lists.infradead.org;
-	Mon, 30 Nov 2026 10:12:05 +0000
-Received: by mail-pf1-x42c.google.com with SMTP id d2e1a72fcca58-8b5e5e64494so5331151b3a.1
-        for <opensbi@lists.infradead.org>; Mon, 30 Nov 2026 02:12:04 -0800 (PST)
+	Mon, 30 Nov 2026 10:12:10 +0000
+Received: by mail-pl1-x634.google.com with SMTP id d9443c01a7336-2f04bea9a93so89802555ad.3
+        for <opensbi@lists.infradead.org>; Mon, 30 Nov 2026 02:12:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1796033524; x=1796638324; darn=lists.infradead.org;
+        d=sifive.com; s=google; t=1796033527; x=1796638327; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TJohJ4Eb/tAf0gklceFNwrMR5iF6FF5vmKAIFGA5RaY=;
-        b=TRn/JPT49p9zOF3gOSIj0se5aBbFbTwbVQZO5825fX/ruKx3/aL2N5/sRqtVMkhmao
-         C6YxjRfD6Q90zYauRz+qA9V0zvLsRLkl6EAYpqwLC2vb8RC6+ZdZTLXvxSCRsD81ddta
-         VjrnbE1yOJ/q2RyZHpZrS73UfEdCvJSutivGq0E9aVhll0Z+XwczoPBYB5n6hmkKbaYQ
-         EVIsOcCDXQ0k+ala4CDOMXObymnNywz6S+i1mMhORZWas6EGuc0rITHp11wSuBU9hTLb
-         f8UGSF9aFTrQwrl3rEH7pPsHoT78iHmEplfvhM6Jgjh+U++8Ico6O5w9iK5P1+xomlS0
-         x7pA==
+        bh=KFSdAUyUSEvWrm/LsLE+6TeyYsBv/D27JgzJSa66fdE=;
+        b=hbM6KRlUBfQK4fm0dLFx3CAaSWXjo/tePwwp1WyVHvHiWsBtm8xHMvXY4sBFeJueHX
+         tMeYsDw/oZ38EFxxI92IsH7SG4l1KtQlD+53+Ziz2wujLUWr2GEsxJw2WyW5M3qmHYQ5
+         Hd6HvaSKvLjswo7YXe3teBG41ZgsUGdArNRlVu+/uMomEb2ITPqg9rOwuUzh9Kg5Daw8
+         clHnsXq0hT4KVgajnxMaJyWsNnt9nWky5x1OUOCy5Tl9rg9gQpA7L4Gbl/nNrXGKEAef
+         3ml0s1FwxC0CKj1Ar36hgM0w+Her6lv8UJu8rtIY1aJroAUB0Yu2LGyDR5q7fJC5gzby
+         aZDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796033524; x=1796638324;
+        d=1e100.net; s=20260707; t=1796033527; x=1796638327;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TJohJ4Eb/tAf0gklceFNwrMR5iF6FF5vmKAIFGA5RaY=;
-        b=ap80kaXKx1SkeILXfozf3EG0yz+RYiikNBB2ix7uU5iXvZ+8WnvZGugOZ8ODKu4yYH
-         gFd3BLEtD8m5v7uoDZ3P7pO0WzQXVcfQSmyLtmSuUKmWKbDXiPUYVEErJSnb7w4v/aZi
-         4fldweRhf/hbVBRUYuYgqd1mRlLFX3aGZd/cWlpILR6pKmbM9qxuNIHl+G+QhzPNCoy6
-         k6jiGP0N6rsfR4TkT13n2W6LKEZArfaWyLRSA0GI3b1H/A6SHYslY99zBbdqWDUrtLux
-         K/E50BZB1M1LJoqbIb9Sf1eVF8QblHGJfgdMzjJCHUr8iCxPplH8FvOacdxDL+MsGOXy
-         YMqA==
-X-Gm-Message-State: APuU4Z8u95umIzj9nZZ0g9o4ePpMmSbJcRWFz5wxsfM2xjBaq2JGcJjV
-	1u7a5E0W1PlSmG2Fo3PiMPBwChLJnJr2ChEQCTmtXCS0/VmctFnV8lNv6RoQEccKBKV2v8E2clP
-	VsGXQpWtVWKjVhhkbiD0c0Nk9D1oWvC9nlpdWtWMLpwTqQffhwLEv1kil1O+QbugoEwsPzfUyzt
-	/hwqY1fDAIsTyHgChnITmGSMUK5IfxIptOwLn1faii/mbeGw0sTTC+Ww==
-X-Gm-Gg: AZFdTZcr8+wsMqe1E5buUS1SpOEicdf4mx4S9Lvrm0Gt4STv5X9cdBy3R16LWMCCiu0
-	K7/eTFaW9Foso1jJQjEX7vqhwpVZCNhRSxuep2JZawbC/+MC5+OkB/wvrzYZWPWmKfRBZkApofa
-	I3S+WO65tpswB5H0zV0gLvyQYVDA70q6tZ7qHXM5UoNNflQehiVIuxbRkXQqeHAipQ3eCtu9/6O
-	JTit/gMO8ZZjbReoWCpoj+iebzWDKULg/JfKGCPCMCz8xsgiIh0Fir7SgHZaipub14BOOvN8WSc
-	nmb7owHyQxtOiWGrUXL4TlYbpShQphyWee/0s0eyOpYkhZo2CVf3Y81QqRho14S5O8cIfGZ9SL9
-	TD0jItbn6bNEKG/AG5s/Z/buW0tiQ22uyPT3ytqxWbYWOFgQUy7EmjLfNlzsCBGr9gJX++tEdsS
-	giOKvhT/oerL6gB6GQbdryBmGovh1MC/ua/r23CS6utXAc3+Mqq4Qj860YjMQsq2N7ox88gkrNj
-	SGph7lteRcYEfP+qoga8joSwg/zJwfLg+3VDtbKsSBVOPRr2lLpyqE8M2A2xoXCgvatoO8ufRPK
-	Y6hue3NOkrwWNrXWuUi8xiINtq4b89W+tj48iMGrUL0Gc3+K
-X-Received: by 2002:a05:6a00:14c3:b0:87d:ee98:606 with SMTP id d2e1a72fcca58-8c87bfa8121mr33159636b3a.23.1796033523820;
-        Mon, 30 Nov 2026 02:12:03 -0800 (PST)
+        bh=KFSdAUyUSEvWrm/LsLE+6TeyYsBv/D27JgzJSa66fdE=;
+        b=vCrJwnN8xrwoivL+liReP/WaFyoZpzMzYKpB8QR4kI1O1qj+6NKZjS0QwbnsjihMfE
+         x1h9JafsuNWbw6sqhPVv3/HXL+sdvCtaelfiAZmgVukRoul+U3GXNvHKCHH2P24W2Vot
+         p00Xsvjnc9Onvvf5EQfO65X9fk/ztmQ+T2zWmndtePYIM4Ff3JJS3FLoj0pZPGGak26b
+         hlblDfhEMwnmPFjDaVs4qyXL+n+kgcVoXF4pxppJy396oQMwbuyDoeWxIm7eTVf4p2JT
+         ibctOlX7ajXF4ZD1LOpc+h+D1Vdtaf9kUVVuX/3IubBsZyPcWCs5M1LyCGxVNYZcFQOp
+         6ziA==
+X-Gm-Message-State: APuU4Z+Ag7MUNZj/MxESuZmit5FO648DLqtGltPCW/GXCuHiqsLEIdoD
+	n003ghToeshNEsVGTYyXJQwE/konH/WxBTraipqOgUMSp38D8SL1pbk5h9sy49a2Rp+epgQncdQ
+	977+hKsxUGvqUcZpIpkf48cmDdJ10MdF2/4b9YI6ZrSzXzLzbkyFd8oPaAsPiyn7kKlA6aUqvrT
+	Uel4eBLDXWTfHhdE6GlrzDI1gY+AMM+Y3izDoA/h3qB6z3UP58kruSzQ==
+X-Gm-Gg: AZFdTZeB7KCIjmFNslrYubAkRknKJJSzWW8yUNeMtQx/nHPrwIzFD6uUsXQPDkenWNC
+	bRCbXxf3uLh5ZyLZmiU1mROBHRqvmYIYjly+ARJiPvGd3V7lr18+uwxlM+jrXBKibZBR+ZjeQH/
+	+E18mWGKeuKollthQ0iOB9sBla5NPQ3yyWeH8VowJW6CAdtgo1B6oKqMCQrnyGEfcTCflmI3E3/
+	PxnXbTgvYJ8YyBm7uLkv/Cij0pbeKZ8xZy+7IamXbv2wdA7OB31t6L2p3LZg5zqGQ9JuOY6cAMw
+	IjD0488Cfo9EnV05XWPFWPtoZMKVfO4D4do0M9j5BdtyJEabyTpEUVDcwQoJ2QZKYUnio4MYCBh
+	q51O+j2Bt9Jysv/tcJvbG0KFLpwYYKeTO0iHfYZ1hZYFBWcakc5PJXVwb8RH50LlpIlHdlH5DTt
+	Lv849Xdq4VUE0CzWzyLUbOo/wlTh8KxeHqN3AjYnveOs3LLiGY+3QZGUvCmJ83jrBApygAqnZeo
+	nJoFyx+wU4dWzFe+7dA1ITavPvUkSkSAgKbhRpKZNlKCiJu12cj750y3+CQ2deqeTvun+qJyd5p
+	J+8/8KBSORD6OPn5bt2RMDbzCVw=
+X-Received: by 2002:a17:903:19cb:b0:2e9:6333:fbb8 with SMTP id d9443c01a7336-2f03f1cf443mr356553755ad.12.1796033526690;
+        Mon, 30 Nov 2026 02:12:06 -0800 (PST)
 Received: from localhost ([136.226.240.199])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4d7basm16932063b3a.21.2026.11.30.02.12.03
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f070a12491sm139236135ad.8.2026.11.30.02.12.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:12:03 -0800 (PST)
+        Mon, 30 Nov 2026 02:12:06 -0800 (PST)
 From: Yu-Chien Peter Lin <peter.lin@sifive.com>
 To: opensbi@lists.infradead.org,
 	anup@brainfault.org
@@ -82,17 +82,18 @@ Cc: ganboing@gmail.com,
 	zong.li@sifive.com,
 	greentime.hu@sifive.com,
 	Yu-Chien Peter Lin <peter.lin@sifive.com>
-Subject: [RFC PATCH 04/23] lib: sbi: hart_pmp: add sbi_hart_pmp_addr_mask()
-Date: Mon, 30 Nov 2026 18:11:28 +0800
-Message-Id: <20261130101147.3270879-5-peter.lin@sifive.com>
+Subject: [RFC PATCH 05/23] lib: sbi: hart_pmp: use sbi_hart_pmp_addr_mask()
+Date: Mon, 30 Nov 2026 18:11:29 +0800
+Message-Id: <20261130101147.3270879-6-peter.lin@sifive.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130101147.3270879-1-peter.lin@sifive.com>
 References: <20261130101147.3270879-1-peter.lin@sifive.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_021204_703003_AF9F4EAC 
-X-CRM114-Status: GOOD (  10.10  )
+X-CRM114-CacheID: sfid-20261130_021207_586741_F923FA3A 
+X-CRM114-Status: UNSURE (   9.99  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,60 +114,56 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add sbi_hart_pmp_addr_mask() to construct a mask from the
-hart's implemented PMP address width. Callers can use it to
-ignore unimplemented bits when comparing PMP state.
+Use sbi_hart_pmp_addr_mask() for address-limit checks in regular and
+Smepmp configuration rather than duplicating the mask calculation.
 
-Return an all-ones mask when the reported width is zero or
-at least BITS_PER_LONG, avoiding invalid shifts.
+The shared helper avoids invalid shifts for a reported address width
+of zero or at least BITS_PER_LONG.
 
 Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
 ---
- include/sbi/sbi_hart_pmp.h |  1 +
- lib/sbi/sbi_hart_pmp.c     | 11 +++++++++++
- 2 files changed, 12 insertions(+)
+ lib/sbi/sbi_hart_pmp.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/include/sbi/sbi_hart_pmp.h b/include/sbi/sbi_hart_pmp.h
-index d9151531..ae4320c9 100644
---- a/include/sbi/sbi_hart_pmp.h
-+++ b/include/sbi/sbi_hart_pmp.h
-@@ -27,6 +27,7 @@ struct sbi_scratch;
- unsigned int sbi_hart_pmp_count(struct sbi_scratch *scratch);
- unsigned int sbi_hart_pmp_log2gran(struct sbi_scratch *scratch);
- unsigned int sbi_hart_pmp_addrbits(struct sbi_scratch *scratch);
-+unsigned long sbi_hart_pmp_addr_mask(struct sbi_scratch *scratch);
- bool sbi_hart_smepmp_is_fw_region(unsigned int pmp_idx);
- void sbi_hart_pmp_fence(void);
- int sbi_hart_pmp_init(struct sbi_scratch *scratch);
 diff --git a/lib/sbi/sbi_hart_pmp.c b/lib/sbi/sbi_hart_pmp.c
-index 1a36621d..bda641c5 100644
+index bda641c5..26864fd8 100644
 --- a/lib/sbi/sbi_hart_pmp.c
 +++ b/lib/sbi/sbi_hart_pmp.c
-@@ -14,6 +14,7 @@
- #include <sbi/sbi_math.h>
- #include <sbi/sbi_platform.h>
- #include <sbi/sbi_pmp.h>
-+#include <sbi/sbi_scratch.h>
- #include <sbi/sbi_tlb.h>
- #include <sbi/riscv_asm.h>
- 
-@@ -164,6 +165,16 @@ unsigned int sbi_hart_pmp_addrbits(struct sbi_scratch *scratch)
- 	return hfeatures->pmp_addr_bits;
- }
- 
-+unsigned long sbi_hart_pmp_addr_mask(struct sbi_scratch *scratch)
-+{
-+	unsigned int bits = sbi_hart_pmp_addrbits(scratch);
-+
-+	if (!bits || bits >= BITS_PER_LONG)
-+		return ~0UL;
-+
-+	return (1UL << bits) - 1;
-+}
-+
- bool sbi_hart_smepmp_is_fw_region(unsigned int pmp_idx)
+@@ -243,15 +243,14 @@ int sbi_hart_smepmp_configure(struct sbi_scratch *scratch,
+ 			      struct sbi_domain *dom, unsigned int start)
  {
- 	if (!fw_smepmp_ids_inited)
+ 	struct sbi_domain_memregion *reg;
+-	unsigned int pmp_log2gran, pmp_bits;
++	unsigned int pmp_log2gran;
+ 	unsigned int pmp_idx, pmp_count;
+ 	unsigned long pmp_addr_max;
+ 	unsigned int pmp_flags;
+ 
+ 	pmp_count = sbi_hart_pmp_count(scratch);
+ 	pmp_log2gran = sbi_hart_pmp_log2gran(scratch);
+-	pmp_bits = sbi_hart_pmp_addrbits(scratch) - 1;
+-	pmp_addr_max = (1UL << pmp_bits) | ((1UL << pmp_bits) - 1);
++	pmp_addr_max = sbi_hart_pmp_addr_mask(scratch);
+ 
+ 	/*
+ 	 * Set the RLB so that, we can write to PMP entries without
+@@ -386,14 +385,13 @@ int sbi_hart_oldpmp_configure(struct sbi_scratch *scratch,
+ {
+ 	struct sbi_domain_memregion *reg;
+ 	unsigned long pmp_addr, pmp_addr_max;
+-	unsigned int pmp_log2gran, pmp_bits;
++	unsigned int pmp_log2gran;
+ 	unsigned int pmp_idx, pmp_count;
+ 	unsigned int pmp_flags;
+ 
+ 	pmp_count = sbi_hart_pmp_count(scratch);
+ 	pmp_log2gran = sbi_hart_pmp_log2gran(scratch);
+-	pmp_bits = sbi_hart_pmp_addrbits(scratch) - 1;
+-	pmp_addr_max = (1UL << pmp_bits) | ((1UL << pmp_bits) - 1);
++	pmp_addr_max = sbi_hart_pmp_addr_mask(scratch);
+ 
+ 	pmp_idx = start;
+ 	sbi_domain_for_each_memregion(dom, reg) {
 -- 
 2.43.7
 
