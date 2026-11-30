@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DD0606A32D
-	for <opensbi@archiver.kernel.org>; Mon, 30 Nov 2026 10:13:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D0D606A31C
+	for <opensbi@archiver.kernel.org>; Mon, 30 Nov 2026 10:13:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2+eX55G5;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=JcG9BO54
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0jyjmcPb;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=BDofluDg;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=WjRCJAJD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,66 +15,81 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1imrD2ZrRbWmjfowMBtEH3u2NvHXdS4lSWHe7p9oY8g=; b=2+eX55G5Xmng8tSnR9mEqwEIlH
-	05PZGN/f3+f2Xrxcs+XXl2bhS60/nFbP+Er8ZUBszWfSHZ8MppN6Jsuv+R3XZOZLfNbdOKBdUsCV9
-	eOHzSEtMYPktNulnL5zVqg/rle11EjndU3qlN9m1uf3ChK/5XHnCPFfgK30CsSBS30vzqT1DQRCPo
-	ftGvRRKByjRZ3RczuOAk8wgP2Wvmij2OSlKbgrxIfunwA7ByXUuQiT+V6WXhxmsDoqiP4pPTwvoFb
-	7AYQz+MgkMgFg0wvha6VJb2n69Uaz48a5EmAb+3KM3TToBld1hgi4UMqQhHjSQY7ugNOlEuq4qZ/K
-	D0A4xfog==;
+	bh=jcq65ClZ7fhw2MikzFJ+odaYRIG13e0HxBcqt9vLw9E=; b=0jyjmcPbybdCEz9wWRTjDZUTOF
+	K+3QutBkezuIdu3wGdRDy3SwTFHth/I6oAYv06DJoZE4H/b0DtTaejp0btB0/8k/Mgu/828vT5zwS
+	Uj/WTidM3WYWwshozNhDMMT/NWetDPEpx2O9pC9blwOZeHdycGtvOczbwTlkBF0w+1drkC12s/fcA
+	3OK9JyGxwPL1q0fQxr3W4T5wTxwBS/mB0QzbfMFdGHY9upfmn1yU4YHQb9dWj5i4u31AqILSl2zZO
+	yOQO0KQJqmyS56GqyaZnyLJ3Tn7RS9vcIsw/eWVlzJ4DPC1Rh2OmS0iprGiQt30DIDd1NQmpRBCHC
+	da4XdRLg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXyNX-000000045SJ-25yU;
-	Mon, 30 Nov 2026 10:12:59 +0000
-Received: from mail-pf1-x42f.google.com ([2607:f8b0:4864:20::42f])
+	id 1xXyNb-000000045Ye-1CgW;
+	Mon, 30 Nov 2026 10:13:03 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXyNR-000000045IU-2dYc
+	id 1xXyNZ-000000045VM-1bs5
+	for opensbi@bombadil.infradead.org;
+	Mon, 30 Nov 2026 10:13:01 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
+	:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=xtgqI7zumG+N4NHj9V7SgldVp220tAJWQllUMY4Ndxo=; b=BDofluDg8O03X+3AacwbDJKlqH
+	SJ5sscg19ijduUYNAx9vqTTSTVeYp2sfBKReoGWbkm6clQ4pW5SCsMlGZi81uUHJ2IOuHQr4ozM25
+	syQbpTSWsOOlnOeT9oBDcs50EI5O51lZw/gORJfbp6e4hVFII7MVeyoSedO6HnCnda9uGOxbTCmi7
+	gdhiNd9F9woslTFi2OoXMeeF/H87RM5oNw73lXNZ2LvjkumcDWDcYHd4s6KGTdyZBfWoUH88yrKC2
+	/OXv4Elmr+el820FiuwJhmOE722pduSpXK97e8sOmmhyl6aYRXR1/HvLZqu4MqxCTcxVcpQa4U1av
+	oiyglgJw==;
+Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXyNW-00000009l12-1QkM
 	for opensbi@lists.infradead.org;
-	Mon, 30 Nov 2026 10:12:57 +0000
-Received: by mail-pf1-x42f.google.com with SMTP id d2e1a72fcca58-8b600fae14dso3745429b3a.2
-        for <opensbi@lists.infradead.org>; Mon, 30 Nov 2026 02:12:53 -0800 (PST)
+	Mon, 30 Nov 2026 10:12:59 +0000
+Received: by mail-pl1-x62c.google.com with SMTP id d9443c01a7336-2f0464dd6b6so61863345ad.1
+        for <opensbi@lists.infradead.org>; Mon, 30 Nov 2026 02:12:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1796033573; x=1796638373; darn=lists.infradead.org;
+        d=sifive.com; s=google; t=1796033576; x=1796638376; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kFj/JnzwuE0PzqKKKrwV4rAnGev6s0/p5eQEtZInp8A=;
-        b=JcG9BO54xYR9MvqQOJ9fMhTrmSshlXhkgU6jvPb/ogC+MBpEziKF45v3gg6GImlsYt
-         7yurvsASV08M8f4PFPpFoVtDYs1YQhYUrjvCoqj2Kxh0kgMfyXFcUSksLq/jV6EssUIl
-         c6lnVM0XacTcnT3U7xgxiIzDNsPb/Q2ZWDb6yxUnsMy2tEboIQRUNGe/dr7drhKmVITW
-         xKg3vcC2w4tXGZujlAn0JTQasaYROfiSXC6c3+KN8ZPee6v3km12gji67Y1aaJJy5Tbx
-         6ztZFe/uE+heNaRZqUOcG6KlbI0U8T/oi6Mc5+yuo8Janu22baUIWNNGJtzkHjIy5j8g
-         y+og==
+        bh=xtgqI7zumG+N4NHj9V7SgldVp220tAJWQllUMY4Ndxo=;
+        b=WjRCJAJD3MNAABFBxDw4eXcPOCbWjqdgvdT/TdPTZ0N1BTaaUijVW4D07FJPWOE9oy
+         3Vr9G2+AyJi471x4s9ZzsZu1EbpBUvnbPzv8IEMmLjSCuyRWa3HsC9Ny3lQEers2O/oD
+         qiKzryAeuce//0JCf7q+ywYTWXiYpH8zq9WXfBxfKmupJ/9m8i2sp3LnMfz+lV17Q9gY
+         jryutHVVeQi7TuDlYndKjJmr7ciBXeEUlhWhfEeT810qDi/wY3qKRiH16bIGv50dAz2z
+         +eeBDotog4RB47nKdHdySedBP/3oGAdJrQ5KX6QabsF/DQVmPMfpmq5jb0npSi8DcnW0
+         ernA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796033573; x=1796638373;
+        d=1e100.net; s=20260707; t=1796033576; x=1796638376;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kFj/JnzwuE0PzqKKKrwV4rAnGev6s0/p5eQEtZInp8A=;
-        b=OLAUz2MMLr3PH0MFIsx0fyqCuUr9fAjK9yxSKc/RhZMPJE2DQqVsg/R8Oyxuuduo8o
-         DJUWZwgE/Fih2Z4zXFs7PpunuYuB8YqsjMaf/l0OIEpOedUMvuMa1TaEA4J0QVRl9kC0
-         JX3f+RBIOZY1THVUk/7WY2uFI3+X2yJXodNc7zz3ziZePfKjIvqUx2rxkv7+jf+VxcQb
-         J0WJFqGFdl5aqPZ6glDCiMNuacKGbIxuHjqZOe7PjE/yK83gLaXPXuWUn9X2jM4qpN4F
-         npE9sOHsO7f4sCBJV/1K4Fla70JXHhEf5RN/Juu7YL6rRa82GgPexCYt+G+HfBzPFeuh
-         eJTQ==
-X-Gm-Message-State: APuU4Z/H5t+p2Pj4TmHvzkA3MomHVd+Q/rPDcX4573XT42JWaiE4drDk
-	EjpwlLMBdu9UeTlSsr0sgB38n1qtZSeLjhs+07ttq1JftZ8J9kBOmN+37M0CO7FefacI928wsib
-	pWTczWoUKf0cBdEx3soet9NX2ckhmsEes4Zq4HD0vuPlCTrYzPJAdmerNKlH8P2Y00zpDBVko7z
-	/PY+GYqoWFhj/EzQyLY6WaFGMvZgevRZ3uoBaJroHc1G1Fzmf1abpA6Q==
-X-Gm-Gg: AZFdTZewiSlMgwH3Voqx8wUNmjUlofr8k0+DQZ9KIm8sJD7TbOZ/L6pxuHuvSgxYNmX
-	Q5gUKBENtMBT24OGXJ01FXHnzs8b/6Tm+DR6QcWKuwXNRtBBwG+3Dn50x+oyas7xqFtNAC0+GDJ
-	Oy47GiKMsyjmb9tvS1lstYzQWVp888l3279GkAa69jmWdkhd+v3CeDrLt3BIafZZiWtob0WtZU3
-	IGjHwHGt8jNYMFKySrTOEj7VFN1tysGQCX8hD9NeJhNdaOD56O1CfiehCTc4D4wTirO0INKEFus
-	ZO6kh50YFDoZWb/N5vaO/JEtmiy5Md9PeNnExFN9f64nrHk7hPyQW3DOMGwTXKFSOY9TBWgdSnv
-	y5kBjLvhRQVO+l8qAn7qYSRNqZPvPtjNa+C20qoWl1biZIl4lco28IQTY0ytHfBjRPXE94lLR/s
-	MxdTgBO4Dct67Sz/k9UqCNog/xC+DqzNeq8tHgCi3ZwnEzXQxCg+LPThMDdTU+DN6PPq8IO/e5C
-	+U1k9QidtHkuRgNFC3uIMaTWnhJ5gXwEplAG45Ab8VDjiNnLg4ezZ059IqN5C2se5mGhFpLxd42
-	HpFqsHoP0YA0GHvgdv97Xbwp1kzY
-X-Received: by 2002:a05:6a00:1896:b0:886:73c9:89d7 with SMTP id d2e1a72fcca58-8c87bcbdd63mr31082521b3a.11.1796033572669;
-        Mon, 30 Nov 2026 02:12:52 -0800 (PST)
+        bh=xtgqI7zumG+N4NHj9V7SgldVp220tAJWQllUMY4Ndxo=;
+        b=atOXTv+8FWG0b4abcEpDcTI+3i4jqnSh/vt2nycPebjCTmWvfr+YIjGnIhpAayiRtu
+         z43V2EeEHOg+ay1P6negO79UYvY6n5WRRdEHAbk6Z3ax1GMRGx8dPyVGpL+6iSLZJth4
+         NG6G21uUfNSHDzFAlYjasgZeVCOeSZn8hnORHNk7h8+XlY/urT+ao19cX65ydOB1RfhV
+         oCCibG1wzMniorXCp8mwnMIWHviTFHc04SSAeVJnz4TMA7xy1VPeJ5mP+3PcUyAwOhDT
+         qHTevlu/OJ7iGYJWgOkMR8lYDldgUHWiNLvJt+LLrc0HSJM8xpefk+1CBB30XeTjrTYG
+         qgnw==
+X-Gm-Message-State: APuU4Z845KHnEHZD0o0bHGQPo3V5UjfUCozzPGBV2a5Bvp5+d4sSliZ6
+	b7sA3DjdYpUxnHzWmqv9tBbe9bMgd2NQkBjlr9wMAAekE1qkTRkstukJD+uXKhXh0wbHqUu0RdV
+	OcchyHa5jkEqCTuwHTJ+In5AgqqEiKgc/0FP+jKNkuSOVOoRwRncLchUHp1FaK0xxUM9c82vmYU
+	h8D1DBeSAqPn4XYjdDsCvzCDs4alllzZPawDF2QuPwVv0bLr8FOtGeEw==
+X-Gm-Gg: AZFdTZdWkdk2S39s/yn87c2Ix97dZ+kZmzu0ow38OPfvUB66tbQor2IJoSYYgsvBc/H
+	lihlB4cnhvgbkPRabvhZZLZLqT7edYmeoeGoSpAM00yWVM71DWBKCsWGX2ZpET/77gHbYm1d8/t
+	L4FwUOR2tf/AnRM9esIKzZGLLtNrgkJ5It3JJv9BvAx5kB4wtfJ7jAheygaQF6i+LtWo3nRs0mz
+	8hBQKfXVbhoeYOJvSHMHrlAllM4j2s/fa4KQVs7JysA9YMEF7d70YjftKDX4d2glaURw808x/iN
+	5Cp+GXtT/sUnR3sa/0KrwAC5//eL1aRAhObKcE+epEz42Dcu45Q9roxG9Bq39pLZUewKxES9ga2
+	KHy0Ol6ETeA8dYjPD4SraNZ9Q2rzGjW0a+gu8vhSwIntqbxuW4AcWRCcp/0DBtHKrBPidScUo+H
+	3Avx8ooK+nP0c4qfidKJ0fqAY9CMBcbFzPmhoN8oVqXy5yuyiy3eozPRWrevtSBM3Gen0LND7N/
+	RhZJlkyuxyN9vhKzb3fN6B+4mPlW7lON/bE5lmy+88OSJ7RlshURa9lFezWrmUgYsXN3pvFK0aP
+	gSmhMsgEMivQTZdo3OWhAyunm/M=
+X-Received: by 2002:a17:903:4b28:b0:2ef:dc24:c726 with SMTP id d9443c01a7336-2f0460d40d7mr331295015ad.51.1796033575732;
+        Mon, 30 Nov 2026 02:12:55 -0800 (PST)
 Received: from localhost ([136.226.240.199])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077bff6sm17329789b3a.3.2026.11.30.02.12.51
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f146b84sm161683885ad.71.2026.11.30.02.12.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:12:52 -0800 (PST)
+        Mon, 30 Nov 2026 02:12:55 -0800 (PST)
 From: Yu-Chien Peter Lin <peter.lin@sifive.com>
 To: opensbi@lists.infradead.org,
 	anup@brainfault.org
@@ -82,18 +98,18 @@ Cc: ganboing@gmail.com,
 	zong.li@sifive.com,
 	greentime.hu@sifive.com,
 	Yu-Chien Peter Lin <peter.lin@sifive.com>
-Subject: [RFC PATCH 22/23] platform: generic: sifive: dump static PMP entries at boot
-Date: Mon, 30 Nov 2026 18:11:46 +0800
-Message-Id: <20261130101147.3270879-23-peter.lin@sifive.com>
+Subject: [RFC PATCH 23/23] lib: sbi: pmp: document NA4/NAPOT-only helpers
+Date: Mon, 30 Nov 2026 18:11:47 +0800
+Message-Id: <20261130101147.3270879-24-peter.lin@sifive.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130101147.3270879-1-peter.lin@sifive.com>
 References: <20261130101147.3270879-1-peter.lin@sifive.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_021253_834921_EAB1E0F0 
-X-CRM114-Status: GOOD (  11.59  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_101258_323570_6284179F 
+X-CRM114-Status: GOOD (  10.12  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,93 +129,63 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Print the static PMP entries after they are enforced on the cold boot
-hart, one line per entry: PMP[n]: <lower>-<upper> L:<l> A:<a> R:<r>
-W:<w> X:<x>. The values are decoded from the PMP CSRs read back with
-sbi_hart_pmp_read(), not from the parsed region table, so the log shows
-what hardware actually holds. A is the raw pmpcfg A field (0=OFF,
-1=TOR, 2=NA4, 3=NAPOT). An OFF entry is the lower bound of the
-following TOR entry and a TOR entry is the upper bound, so the missing
-bound is shown as dots.
+sbi_pmp_range_matches(), sbi_pmp_encode() and sbi_pmp_decode()
+handle only NA4 and NAPOT entries, not TOR. Document this
+limitation.
 
-PMP[0]: 0x000000007f002000-.................. L:1 A:0 R:0 W:0 X:0
-PMP[1]: ..................-0x000000007fe00000 L:1 A:1 R:0 W:0 X:0
-PMP[2]: 0x000000007ff00000-0x0000000080000000 L:1 A:3 R:0 W:0 X:0
-PMP[3]: 0x0000000480000000-.................. L:1 A:0 R:0 W:0 X:0
-PMP[4]: ..................-0x0000008000000000 L:1 A:1 R:0 W:0 X:0
+Also document parameter and return value descriptions for
+sbi_pmp_encode() and sbi_pmp_decode().
 
 Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
 ---
- platform/generic/sifive/sifive_pmp.c | 49 ++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
+ include/sbi/sbi_pmp.h | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/platform/generic/sifive/sifive_pmp.c b/platform/generic/sifive/sifive_pmp.c
-index 2a4b08d2..58fe7006 100644
---- a/platform/generic/sifive/sifive_pmp.c
-+++ b/platform/generic/sifive/sifive_pmp.c
-@@ -213,6 +213,54 @@ static bool sifive_pmp_entry_matches(struct sbi_scratch *scratch,
- 	return true;
- }
+diff --git a/include/sbi/sbi_pmp.h b/include/sbi/sbi_pmp.h
+index 6354b4c0..b5703cd1 100644
+--- a/include/sbi/sbi_pmp.h
++++ b/include/sbi/sbi_pmp.h
+@@ -41,6 +41,8 @@ bool sbi_pmp_addr_matches(unsigned long actual, unsigned long expected,
+ /**
+  * Check whether a PMP entry encodes the requested address range.
+  *
++ * Only NA4 and NAPOT entries are supported; TOR is not.
++ *
+  * @param pmp PMP entry to check
+  * @param addr_mask mask of implemented PMP address bits
+  * @param base requested range base address
+@@ -50,8 +52,31 @@ bool sbi_pmp_addr_matches(unsigned long actual, unsigned long expected,
+ bool sbi_pmp_range_matches(const pmp_t *pmp, unsigned long addr_mask,
+ 			   unsigned long base, unsigned long log2len);
  
-+/* Dump static PMP entries from their programmed CSRs. */
-+static void sifive_pmp_dump(void)
-+{
-+	unsigned int i;
-+	unsigned long prot, base, end, log2len;
-+	const char *dots = (__riscv_xlen == 64) ?
-+			   ".................." : "..........";
++/**
++ * Encode a PMP entry for the given protection, address and log2 length.
++ *
++ * Only NA4 and NAPOT entries are supported; TOR is not.
++ *
++ * @param pmp PMP entry to encode
++ * @param prot protection to encode
++ * @param addr base address to encode
++ * @param log2len log2 of the range length
++ * @return SBI_OK on success, SBI_EINVAL on invalid parameters
++ */
+ int sbi_pmp_encode(pmp_t *pmp, unsigned long prot, unsigned long addr,
+ 		    unsigned long log2len);
 +
-+	for (i = 0; i < unsafe_region_entries; i++) {
-+		unsigned int l, a, r, w, x;
-+		pmp_t pmp;
-+
-+		if (sbi_hart_pmp_read(&pmp, i)) {
-+			sbi_printf("PMP[%u]: read failed\n", i);
-+			continue;
-+		}
-+
-+		l = !!(pmp.cfg & PMP_L);
-+		a = (pmp.cfg & PMP_A) >> 3;
-+		r = !!(pmp.cfg & PMP_R);
-+		w = !!(pmp.cfg & PMP_W);
-+		x = !!(pmp.cfg & PMP_X);
-+
-+		switch (pmp.cfg & PMP_A) {
-+		case PMP_A_TOR:
-+			end = pmp.addr << PMP_SHIFT;
-+			sbi_printf("PMP[%u]: %s-0x%" PRILX
-+				   " L:%u A:%u R:%u W:%u X:%u\n",
-+				   i, dots, end, l, a, r, w, x);
-+			break;
-+		case PMP_A_NA4:
-+		case PMP_A_NAPOT:
-+			sbi_pmp_decode(&pmp, &prot, &base, &log2len);
-+			end = base + (1UL << log2len);
-+			sbi_printf("PMP[%u]: 0x%" PRILX "-0x%" PRILX
-+				   " L:%u A:%u R:%u W:%u X:%u\n",
-+				   i, base, end, l, a, r, w, x);
-+			break;
-+		default:
-+			end = pmp.addr << PMP_SHIFT;
-+			sbi_printf("PMP[%u]: 0x%" PRILX "-%s"
-+				   " L:%u A:%u R:%u W:%u X:%u\n",
-+				   i, end, dots, l, a, r, w, x);
-+			break;
-+		}
-+	}
-+}
-+
- /*
-  * Check that every region can be encoded for this hart and that no
-  * locked PMP entry conflicts with it. Read-only: no CSR is written.
-@@ -463,6 +511,7 @@ int sifive_pmp_init(bool cold_boot)
- 		sbi_printf("SiFive static PMP : %u PMP entries locked at "
- 			   "PMP[0..%u]\n",
- 			   unsafe_region_entries, unsafe_region_entries - 1);
-+		sifive_pmp_dump();
- 	}
++/**
++ * Decode a PMP entry into protection, base address and log2 length.
++ *
++ * Only NA4 and NAPOT entries are supported; TOR is not.
++ *
++ * @param pmp PMP entry to decode
++ * @param prot pointer to decoded protection
++ * @param addr pointer to decoded base address
++ * @param log2len pointer to decoded log2 length
++ * @return SBI_OK on success, SBI_EINVAL on invalid parameters
++ */
+ int sbi_pmp_decode(pmp_t *pmp, unsigned long *prot, unsigned long *addr,
+ 		    unsigned long *log2len);
  
- 	return 0;
 -- 
 2.43.7
 
