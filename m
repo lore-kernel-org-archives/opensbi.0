@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACBD606A31C
-	for <opensbi@archiver.kernel.org>; Mon, 30 Nov 2026 10:12:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45623606A32C
+	for <opensbi@archiver.kernel.org>; Mon, 30 Nov 2026 10:12:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IfOSmlxw;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=dwRsWP1f;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=X0LUVB2T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iundzDVr;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=HcYknxRx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,81 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kzgMnUZ33WZg4Ws6Va0aX5U3GjJkUMSxWVGLPXV1TqA=; b=IfOSmlxw/BLDEGodL0NLVRNZbw
-	2aI+YSToJRSCdMSg+lRffCNIYiKkz9EKaXKl7sozlfD+W2hTSsSuS3G19tVtlfIEeA3YO6P3wJAnP
-	7l38ACqwxPuO8JxQtv1I/e1zB6gRldmhEi8uqejLhEJZ1Mqkn+MTdSb7DsRifp/cLV6HExMUzQ20o
-	yKb54uwbdLUtGmwdP80gOgfCyv/MVmTspq1yylCZEYEKgGTlppT0wqaHQUZOK0peEM/Cwgy0bJp7r
-	2Ufq19h4UMhPSmRZ8m0nD/6/rWH8yQlUzkkgsDWtuKO5dTfGv6M3EdWjLzeHiLQ3fDbMu38FGESXU
-	TDsqHTBw==;
+	bh=gBMfGTYVkzyMyEeu+KL8I6Bs6covvdyAo686P3OCnUI=; b=iundzDVro1rwxq4vdD0BlANOFy
+	HBS38xb3pMrkvtRsb4KlNr5O4RhW3aLxpiTh2hEIT1Aa/BYRgA+cirET2H9olC0ULlatTvy4DUqls
+	GzKivhcKOg9d0qj7oqZstnwkrc5JH1zC3eV10Up30sUXDSw5FPxTu+NKwRTtHZUupP4xApcbTfPeb
+	gPB81o2j4soL7zlMQgAyLbajrqjuuHJLUSoINSk5jeFQg6stMl3+semgg0DpcJhEdFivUL4dXkor+
+	Mc33SGslxitwnTBBUUNlW2/IgsNpgkiZ1cpDSxnP9TDbQ1lzU1Hdy5UWR+h1E4dGWqS3w8lpPbjQN
+	TEtoNoVA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXyN9-000000044yN-1y1Z;
-	Mon, 30 Nov 2026 10:12:35 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xXyNC-0000000453r-2SPg;
+	Mon, 30 Nov 2026 10:12:38 +0000
+Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXyN6-000000044wP-30DN
-	for opensbi@bombadil.infradead.org;
-	Mon, 30 Nov 2026 10:12:32 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=EkEFZnHpszvhXa0JdkEGG3kc5vIQMZHP1XQQ1SiKKoM=; b=dwRsWP1fzz/V+k7HidEAFUsusb
-	2IsSbOTp1LgFADOlEPZOYtu5ajXIGEMdOXXxd6tPaYMR9y+icEXOCghGxJwSc6PjL8HLa9ZQ+I+ab
-	QtVJnKvdAt+8BtnYk0iP+e7JMmVRA33167LruXq/A3TTggJOZYMhbOwJSv/fjMuMmbhREGKRFxf8d
-	dPM4wHEpSeMM+ESACnLpsbsoM9Wo4Fx9ubfBpkVJnJs1QiBUurJ/yHxi+G1Qo3Or0THA4hBT51gvy
-	QruX//9l8aaerBle8pSHkhkDsqK7X96yNIt04KTeJxbAuzKCeOMjpRjFEByAbvsfnEhjahBf8h7cA
-	MsH/vKZA==;
-Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXyN2-00000009kqL-2xlr
+	id 1xXyN3-000000044sn-1nKR
 	for opensbi@lists.infradead.org;
-	Mon, 30 Nov 2026 10:12:31 +0000
-Received: by mail-pj1-x1033.google.com with SMTP id 98e67ed59e1d1-3ac9f49b984so5672066a91.1
-        for <opensbi@lists.infradead.org>; Mon, 30 Nov 2026 02:12:27 -0800 (PST)
+	Mon, 30 Nov 2026 10:12:35 +0000
+Received: by mail-pl1-x62f.google.com with SMTP id d9443c01a7336-2f05bc71e01so42369875ad.0
+        for <opensbi@lists.infradead.org>; Mon, 30 Nov 2026 02:12:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1796033545; x=1796638345; darn=lists.infradead.org;
+        d=sifive.com; s=google; t=1796033548; x=1796638348; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EkEFZnHpszvhXa0JdkEGG3kc5vIQMZHP1XQQ1SiKKoM=;
-        b=X0LUVB2THe7yixwzFYLMwVgVkrk7c92r6YFVpFzZ+r/2RGllJxb3HHr8tmnfgpqj/8
-         zr2/oetuWFn/SPDO5ZR0UPOtNmKK+s864gOO8y84Ke+ZPWFx375C9QKNed+E/0ZXopVo
-         e+3w8P4BGNrwAjjfdoAHhxXNZ0l20azWEzKEv6d9fOQOXD0Vew3cYGexFldBAv0GZMdc
-         bEOQ6B6gNXhyUva51xRZ2m7Z8h9RRYnCiz+TJF2IeEgWc/QtWhgEXlwyh+cKIrNj+hws
-         kP/mnEsjaFEV4BEX9OTUwAGthkxt28IrKxSS3/IES9CwgHU0mPQ7BJHq/r/N82D0LJ3L
-         phpw==
+        bh=/9XvAZjRIrEZSNm22h8CjwpSbGjoBvSXAK8X3obGPTY=;
+        b=HcYknxRxdSl6DYiARgNPSzc4nK7YLZ8OD29eDlZfJIvAeT4R3sS3vhBKTXrNJ8H3Vn
+         eg34nA+mD+xrZm0w1ny1klwOgeDPTxZVb2Orol1xFYZWEECg26IWV7B5JPeNrbIF+gTZ
+         5bZp4zuGbPRDqVX39ejSsL44Aw3ZgEsaPFvh1sHlCk+Q0R0jpucxlfSwYb63Z2vty/s3
+         k10TKDQb2M52lccDVTtDCq/rkm/qfEavurMhffkQrli/0NiHpTQBmLcpJOYSV4CELwzN
+         bdqG5UNiM0lR+bdtIb657w8sZ8t4C3jkr6Xp8nOu+BUDV8QgRSvudDH+Pc1zCWJGYcwE
+         V96A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796033545; x=1796638345;
+        d=1e100.net; s=20260707; t=1796033548; x=1796638348;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EkEFZnHpszvhXa0JdkEGG3kc5vIQMZHP1XQQ1SiKKoM=;
-        b=HFtsujEoVPlX5akbd75QG47xGnvs49EtQTx6mQLMp27PgEaY6IBAwXh4KxRzB1lTbA
-         qfa3FU5MUtKXcDy29lxBVjxIUk3asYISMttOZMBCZfFdUdwcBH05ir4gasguYTnQgH0u
-         +tjC3ouKkFbL1sC/tR8AO/VMB+xD4b8Pr4k2mFTODCMN+dHazyUm9FH1Rym4HrvjRXjZ
-         1ESLQtflvgMd8fiOBG3ZciCTqEnCZCEZHfm/l0POxBYDilM7Bt5Iea5TLlvAnceWzUJr
-         5NDmn9aNJ84FZarNe7JF0cRC0CjfzWWQR0sCIzRGil7Ldp5z1RrMMnkV2ZrMvihDDKo6
-         KYQw==
-X-Gm-Message-State: APuU4Z8WpcbfbPDytaDsO9qWY8txiZLDDx/vr8s/LQIfm9EOOgcHZw2h
-	kQHiGrPkTeMjsSiNlyxWV8Zgl7iRNJANkMM41jEb57ep81DLYjiHEZa+1HptapX8QMi/2fJEY6E
-	hPq7sKFGuWaBDYsjMNlf+ynKSn6XmmasTNfiMtPF8ftbZwSFv1czsoBONQNMd2WybygqtvBYcOO
-	f3zMJS5BpWG+6ke/INJu6e8mZu91+lOCbreWtTLqbKt3eVcRYozHRKlA==
-X-Gm-Gg: AZFdTZdz4VqetAQNmsZ/fFZR++n8b4z3V4ngDPhGM/bh2mELmkBimrztS4yEGPznSnW
-	DWYz4Hy5eQ+rmY7iY/CdU1yAwM+nb9AMF5X/i+N15hrfETmlbKYjXyuD/nZEINs/0YDhO8GpSh6
-	PlIVYXTJDXPZ5jMp8PJHJb8oQDts8kL6HXF+cXBrgv3/CSOtsl00pfTCL6E6vdsw7vB3VYO9wF4
-	isJkMaupmpIpOcO45NBQVBI5C1w8azgPQp4ie+8F2cJQycXX5GXSjtLWNppyXFht0pA5owBCnbB
-	MBW8tYv4e332eDBEsFuYW9f8nvQw3JxkQa084Eg5HHsRXxQWM5tzN4FOLsu9qkVgOjAASIgbuYC
-	bxlkZ98Tv9Sw+oe4/L0OXBP/eeWoEJnYsEH9fnrN/55WtPu0urNRrbZX7q6li/BtZVHPH48bkeY
-	cEfD/9leUNcipkrCz1LvkKyXbSOjBlA/Z/gv6Ze6+mGzT4+1wbn7kWbygQq7/ZIgj7ptCS2ofjW
-	25p+p94MBtfTD0ruspyrfu9MTBPfgR9z5dfVBZ2nySi8qHzJyUJBLhhY5mD3z1dwiM+yhLZRXQi
-	Ic/xVDJZz5NK+8HR7TbWrXsPsbs=
-X-Received: by 2002:a17:90b:39a7:b0:3b0:e388:d9c9 with SMTP id 98e67ed59e1d1-3b41c8e0cf0mr21760086a91.12.1796033545379;
-        Mon, 30 Nov 2026 02:12:25 -0800 (PST)
+        bh=/9XvAZjRIrEZSNm22h8CjwpSbGjoBvSXAK8X3obGPTY=;
+        b=e8NJkmQjFXvLAY7Q9AqLKx0WhyH9EHdZlPNkbvcXs3YNDaixRcT7Bre3ng+MPiiNJ5
+         Es7TMV7FOzjiI7fFBvt5iXXm1sNo1w9RNLZHcrFb/seb4OR8gNajenCSsXKeM1cPSCIe
+         GxwjUw7I+Zlt+cfeNEWK/KYyLiCfsNwSQOo/5VxE4AEt3ICH8ZQHNzTUnHs0WBTBhQFa
+         xd5fauXXOwvwnje2772V0KYfv+++mF0ZBK9nx6S0MH63kVWF9ioxPZHpAToZQ2BG1+5k
+         q2GD6TC7os3skbFsEVbaKYq+zlro3UIQRIHefCT2ysSyEBbY1HukAsxFzccE8rZ8Bh+v
+         XKGQ==
+X-Gm-Message-State: APuU4Z/P/Fxg/sc4xQA2Y2Bv5naqp7yhd23L9/gYPhIxFWgUe3hE2dcn
+	sFWAgDLqy31jKIsPvGY5vnAtpag6TvtH1zU34zXGQFwxcXpmXaS4uyZXnG/Ouc84aOuQqflPhIV
+	1EsGD3rMeaWjBWfjxwTJi4KO8Hans85As/qpxq9v6LNJInoO/tuMPRysFvyCSL1mwS/te2kRvJH
+	TLMi4ZqxSQk8HlA/SIPhHY+Nat9EtUwJ5Z34L1xJG6L8UGvvndvYS+1w==
+X-Gm-Gg: AZFdTZfKgQu835VFsChnUjymJFXPjgASiodyM+QilhQB314hFVKTLSardDSqAAraQzf
+	vCV9l7PDba1gY82e8pznPz/Nb4VlSgiYxaP9gsOJ2JNy08hYhl2Ei3N+P+sv61AoFW1CIqntIoU
+	PDi7PWfOdf1V2TIY2ubo0HY3mkeslWWwH+U3w3nx2k1dyygFFP9VVzpF3O5CIWsk4GJh+wV0Igx
+	8p7kgXqTq9ELUkv/A8gbWOSz+5o+9+b4/m852rDmz4gedmRHTnjinRzD0KdB60e12f0xOxAMcDm
+	PIp0ewfveRZHFrISeOJKz1M2Qd2LjBR5aVTbgWMXolY9t2cnT6g6A9+m+v7hc7aRNwN9vvYpKNc
+	OVXsGbUIs3FzFQmDY78sTsALoE2q+6GWOWSWjay64XPfJBvmg08ipNHwtjnWU6PseJx7gOm6/IZ
+	Qiq2iLm3FB7NAjh2dmJOmiseSIKyWftemHu0b13nUx4/BD1t11GTSxjCVQfAxdfHP1GVQOBuFjT
+	jSpdie/j7Bv7hDFy9Cr1V3WhjIhinCz1Ob92V3Pap/M6v1GaDb8VubWQTM9F4Hwa6IWTCmIv06W
+	JeWnj2d6qHL1MlxBehv9cns7aE9PEGDMGvKjKRx/tiV63Lgm
+X-Received: by 2002:a17:902:ce82:b0:2ef:ed4d:d694 with SMTP id d9443c01a7336-2f03ef3d33amr348203445ad.4.1796033548262;
+        Mon, 30 Nov 2026 02:12:28 -0800 (PST)
 Received: from localhost ([136.226.240.199])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0fe7f9d1asm63076395ad.54.2026.11.30.02.12.24
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c42a6sm164194805ad.23.2026.11.30.02.12.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:12:25 -0800 (PST)
+        Mon, 30 Nov 2026 02:12:27 -0800 (PST)
 From: Yu-Chien Peter Lin <peter.lin@sifive.com>
 To: opensbi@lists.infradead.org,
 	anup@brainfault.org
@@ -98,18 +82,18 @@ Cc: ganboing@gmail.com,
 	zong.li@sifive.com,
 	greentime.hu@sifive.com,
 	Yu-Chien Peter Lin <peter.lin@sifive.com>
-Subject: [RFC PATCH 12/23] lib: sbi: dbcn: handle temporary buffer map and unmap errors
-Date: Mon, 30 Nov 2026 18:11:36 +0800
-Message-Id: <20261130101147.3270879-13-peter.lin@sifive.com>
+Subject: [RFC PATCH 13/23] lib: sbi: mpxy: handle temporary shmem map and unmap errors
+Date: Mon, 30 Nov 2026 18:11:37 +0800
+Message-Id: <20261130101147.3270879-14-peter.lin@sifive.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130101147.3270879-1-peter.lin@sifive.com>
 References: <20261130101147.3270879-1-peter.lin@sifive.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_101228_945638_2DA0BE40 
-X-CRM114-Status: GOOD (  12.42  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261130_021230_609401_DA03056B 
+X-CRM114-Status: GOOD (  14.18  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,41 +113,194 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The console read and write calls access the S-mode buffer between
+The MPXY calls access the S-mode shared memory between
 sbi_hart_protection_temp_map_range() and
 sbi_hart_protection_temp_unmap_range() but ignore both return values.
 With Smepmp the temporary mapping is verified and can fail, and M-mode
-must not read or write the buffer without a valid mapping.
+must not touch the shared memory without a valid mapping.
 
-Return SBI_ERR_FAILED without accessing the buffer when the mapping
-fails, and report a failed unmap instead of returning success.
+Return SBI_ERR_FAILED without accessing the shared memory when the
+mapping fails, and report a failed unmap instead of returning success.
+When a call already fails for another reason, keep that error code.
 
 Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
 ---
- lib/sbi/sbi_ecall_dbcn.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ lib/sbi/sbi_mpxy.c | 61 ++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 45 insertions(+), 16 deletions(-)
 
-diff --git a/lib/sbi/sbi_ecall_dbcn.c b/lib/sbi/sbi_ecall_dbcn.c
-index 76837737..6728e9b3 100644
---- a/lib/sbi/sbi_ecall_dbcn.c
-+++ b/lib/sbi/sbi_ecall_dbcn.c
-@@ -46,12 +46,14 @@ static int sbi_ecall_dbcn_handler(unsigned long extid, unsigned long funcid,
- 					regs->a1, regs->a0, smode,
- 					SBI_DOMAIN_READ|SBI_DOMAIN_WRITE))
- 			return SBI_ERR_INVALID_PARAM;
--		sbi_hart_protection_temp_map_range(regs->a1, regs->a0);
-+		if (sbi_hart_protection_temp_map_range(regs->a1, regs->a0))
+diff --git a/lib/sbi/sbi_mpxy.c b/lib/sbi/sbi_mpxy.c
+index a09a09dc..1f50569e 100644
+--- a/lib/sbi/sbi_mpxy.c
++++ b/lib/sbi/sbi_mpxy.c
+@@ -401,10 +401,14 @@ int sbi_mpxy_set_shmem(unsigned long shmem_phys_lo,
+ 	if (flags == SBI_EXT_MPXY_SHMEM_FLAG_OVERWRITE_RETURN) {
+ 		ret_buf = (unsigned long *)(ulong)SHMEM_PHYS_ADDR(shmem_phys_hi,
+ 								  shmem_phys_lo);
+-		sbi_hart_protection_temp_map_range((unsigned long)ret_buf, mpxy_shmem_size);
++		if (sbi_hart_protection_temp_map_range((unsigned long)ret_buf,
++						       mpxy_shmem_size))
 +			return SBI_ERR_FAILED;
- 		if (funcid == SBI_EXT_DBCN_CONSOLE_WRITE)
- 			out->value = sbi_nputs((const char *)regs->a1, regs->a0);
- 		else
- 			out->value = sbi_ngets((char *)regs->a1, regs->a0);
--		sbi_hart_protection_temp_unmap_range(regs->a1, regs->a0);
-+		if (sbi_hart_protection_temp_unmap_range(regs->a1, regs->a0))
+ 		ret_buf[0] = cpu_to_lle(ms->shmem.shmem_addr_lo);
+ 		ret_buf[1] = cpu_to_lle(ms->shmem.shmem_addr_hi);
+-		sbi_hart_protection_temp_unmap_range((unsigned long)ret_buf, mpxy_shmem_size);
++		if (sbi_hart_protection_temp_unmap_range((unsigned long)ret_buf,
++							 mpxy_shmem_size))
 +			return SBI_ERR_FAILED;
- 		return 0;
- 	case SBI_EXT_DBCN_CONSOLE_WRITE_BYTE:
- 		sbi_putc(regs->a0);
+ 	}
+ 
+ 	/** Setup the new shared memory */
+@@ -436,7 +440,9 @@ int sbi_mpxy_get_channel_ids(u32 start_index)
+ 		return SBI_ERR_INVALID_PARAM;
+ 
+ 	shmem_base = hart_shmem_base(ms);
+-	sbi_hart_protection_temp_map_range((unsigned long)hart_shmem_base(ms), mpxy_shmem_size);
++	if (sbi_hart_protection_temp_map_range((unsigned long)shmem_base,
++					       mpxy_shmem_size))
++		return SBI_ERR_FAILED;
+ 
+ 	/** number of channel ids which can be stored in shmem adjusting
+ 	 * for remaining and returned fields */
+@@ -466,7 +472,9 @@ int sbi_mpxy_get_channel_ids(u32 start_index)
+ 	shmem_base[0] = cpu_to_le32(remaining);
+ 	shmem_base[1] = cpu_to_le32(returned);
+ 
+-	sbi_hart_protection_temp_unmap_range((unsigned long)hart_shmem_base(ms), mpxy_shmem_size);
++	if (sbi_hart_protection_temp_unmap_range((unsigned long)shmem_base,
++						 mpxy_shmem_size))
++		return SBI_ERR_FAILED;
+ 
+ 	return SBI_SUCCESS;
+ }
+@@ -475,7 +483,7 @@ int sbi_mpxy_read_attrs(u32 channel_id, u32 base_attr_id, u32 attr_count)
+ {
+ 	struct mpxy_state *ms = sbi_domain_mpxy_state_thishart_ptr();
+ 	struct sbi_domain *dom = sbi_domain_thishart_ptr();
+-	int ret = SBI_SUCCESS;
++	int ret = SBI_SUCCESS, rc;
+ 	void *shmem_base;
+ 	u32 *attr_ptr;
+ 	u64 end_id;
+@@ -499,7 +507,9 @@ int sbi_mpxy_read_attrs(u32 channel_id, u32 base_attr_id, u32 attr_count)
+ 	shmem_base = hart_shmem_base(ms);
+ 	end_id = (u64)base_attr_id + attr_count - 1;
+ 
+-	sbi_hart_protection_temp_map_range((unsigned long)hart_shmem_base(ms), mpxy_shmem_size);
++	if (sbi_hart_protection_temp_map_range((unsigned long)shmem_base,
++					       mpxy_shmem_size))
++		return SBI_ERR_FAILED;
+ 
+ 	/* Standard attributes range check */
+ 	if (mpxy_is_std_attr(base_attr_id)) {
+@@ -538,7 +548,10 @@ int sbi_mpxy_read_attrs(u32 channel_id, u32 base_attr_id, u32 attr_count)
+ 					       base_attr_id, attr_count);
+ 	}
+ out:
+-	sbi_hart_protection_temp_unmap_range((unsigned long)hart_shmem_base(ms), mpxy_shmem_size);
++	rc = sbi_hart_protection_temp_unmap_range((unsigned long)shmem_base,
++						  mpxy_shmem_size);
++	if (rc && !ret)
++		ret = SBI_ERR_FAILED;
+ 	return ret;
+ }
+ 
+@@ -629,7 +642,7 @@ int sbi_mpxy_write_attrs(u32 channel_id, u32 base_attr_id, u32 attr_count)
+ 	struct sbi_domain *dom = sbi_domain_thishart_ptr();
+ 	u32 *mem_ptr, attr_id, attr_val;
+ 	struct sbi_mpxy_channel *channel;
+-	int ret, mem_idx;
++	int ret, rc, mem_idx;
+ 	void *shmem_base;
+ 	u64 end_id;
+ 
+@@ -652,7 +665,9 @@ int sbi_mpxy_write_attrs(u32 channel_id, u32 base_attr_id, u32 attr_count)
+ 	shmem_base = hart_shmem_base(ms);
+ 	end_id = (u64)base_attr_id + attr_count - 1;
+ 
+-	sbi_hart_protection_temp_map_range((unsigned long)shmem_base, mpxy_shmem_size);
++	if (sbi_hart_protection_temp_map_range((unsigned long)shmem_base,
++					       mpxy_shmem_size))
++		return SBI_ERR_FAILED;
+ 
+ 	mem_ptr = (u32 *)shmem_base;
+ 
+@@ -709,7 +724,10 @@ int sbi_mpxy_write_attrs(u32 channel_id, u32 base_attr_id, u32 attr_count)
+ 					       base_attr_id, attr_count);
+ 	}
+ out:
+-	sbi_hart_protection_temp_unmap_range((unsigned long)shmem_base, mpxy_shmem_size);
++	rc = sbi_hart_protection_temp_unmap_range((unsigned long)shmem_base,
++						  mpxy_shmem_size);
++	if (rc && !ret)
++		ret = SBI_ERR_FAILED;
+ 	return ret;
+ }
+ 
+@@ -722,7 +740,7 @@ int sbi_mpxy_send_message(u32 channel_id, u8 msg_id,
+ 	void *shmem_base, *resp_buf;
+ 	u32 resp_bufsize;
+ 	struct sbi_domain *dom = sbi_domain_thishart_ptr();
+-	int ret;
++	int ret, rc;
+ 
+ 	if (!mpxy_shmem_enabled(ms))
+ 		return SBI_ERR_NO_SHMEM;
+@@ -742,7 +760,9 @@ int sbi_mpxy_send_message(u32 channel_id, u8 msg_id,
+ 		return SBI_ERR_INVALID_PARAM;
+ 
+ 	shmem_base = hart_shmem_base(ms);
+-	sbi_hart_protection_temp_map_range((unsigned long)shmem_base, mpxy_shmem_size);
++	if (sbi_hart_protection_temp_map_range((unsigned long)shmem_base,
++					       mpxy_shmem_size))
++		return SBI_ERR_FAILED;
+ 
+ 	if (resp_data_len) {
+ 		resp_buf = shmem_base;
+@@ -759,7 +779,10 @@ int sbi_mpxy_send_message(u32 channel_id, u8 msg_id,
+ 							     msg_data_len);
+ 	}
+ 
+-	sbi_hart_protection_temp_unmap_range((unsigned long)shmem_base, mpxy_shmem_size);
++	rc = sbi_hart_protection_temp_unmap_range((unsigned long)shmem_base,
++						  mpxy_shmem_size);
++	if (rc && !ret)
++		ret = SBI_ERR_FAILED;
+ 
+ 	if (ret == SBI_ERR_TIMEOUT || ret == SBI_ERR_IO)
+ 		return ret;
+@@ -780,7 +803,7 @@ int sbi_mpxy_get_notification_events(u32 channel_id, unsigned long *events_len)
+ 	struct sbi_mpxy_channel *channel;
+ 	void *eventsbuf, *shmem_base;
+ 	struct sbi_domain *dom = sbi_domain_thishart_ptr();
+-	int ret;
++	int ret, rc;
+ 
+ 	if (!mpxy_shmem_enabled(ms))
+ 		return SBI_ERR_NO_SHMEM;
+@@ -790,16 +813,22 @@ int sbi_mpxy_get_notification_events(u32 channel_id, unsigned long *events_len)
+ 		return SBI_ERR_NOT_SUPPORTED;
+ 
+ 	shmem_base = hart_shmem_base(ms);
+-	sbi_hart_protection_temp_map_range((unsigned long)shmem_base, mpxy_shmem_size);
++	if (sbi_hart_protection_temp_map_range((unsigned long)shmem_base,
++					       mpxy_shmem_size))
++		return SBI_ERR_FAILED;
+ 	eventsbuf = shmem_base;
+ 	ret = channel->get_notification_events(channel, eventsbuf,
+ 					       mpxy_shmem_size,
+ 					       events_len);
+-	sbi_hart_protection_temp_unmap_range((unsigned long)shmem_base, mpxy_shmem_size);
++	rc = sbi_hart_protection_temp_unmap_range((unsigned long)shmem_base,
++						  mpxy_shmem_size);
+ 
+ 	if (ret)
+ 		return ret;
+ 
++	if (rc)
++		return SBI_ERR_FAILED;
++
+ 	if (*events_len > (mpxy_shmem_size - 16))
+ 		return SBI_ERR_FAILED;
+ 
 -- 
 2.43.7
 
