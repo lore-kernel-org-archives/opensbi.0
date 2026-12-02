@@ -2,66 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5BD3606A31A
-	for <opensbi@archiver.kernel.org>; Wed,  2 Dec 2026 14:32:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B70606A33A
+	for <opensbi@archiver.kernel.org>; Wed,  2 Dec 2026 14:32:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TbSvKx3u;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=TI5yedyd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b4zhxeI5;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=Br/veTEJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TrsRRZIIGUOO5Po8q1zTTivp8NIdsY3V6+9UcRvCXzk=; b=TbSvKx3uZbETL++B0RhlXC0D+/
-	4MwqyuZihlLbbmxLoe9j3AbBkrXDCtL3tqBM0ILkZM1XBTPLJDYfLS0CKg2MfVkaSpPM7f+r2I4OB
-	keiNrpa0xcOI9otKT1WuCFh3rBlwsBnqDWZQ2coB7Y0e5cfOrCvzOyVacwUGJh4QJcv4pa0zWLT7J
-	9SpoWEkcZRdwFUfMmfnP3sTfQyBUBk7XjcwKULOru4koLbm1kr+gscrfm/xwmKSeC5l9H91uxpdZL
-	yDuDpOdds1nPYMnjzgCcZQIK1GKPkXh27lPfBnOKSwiKeRp6mSthlGDqUr6VKvyPt4GUFdL6orAIF
-	aBWqkS3g==;
+	bh=ea8ulMlVgllOHDjqEnwTf/vwhIrGf2f3KeSR583V5Tc=; b=b4zhxeI5b5dK8jKsqBHKoXXV5b
+	pvRyCPrf0W7K2vemnaetgH5xDvXpbr6y4yXnUKruAxrYlRb2z312acSCmtEe7S2l1H5jb7hWDJVTl
+	//g0VNKsPbBkFPROfcRooOQvqarJvCQNxQXL1ADwlYTSI7nPS+PY/j9gtCFbWtvO5AAoysF5HeOWC
+	PS//NC/71ASEwYlb1z1TSJLptEcEarWdOTsQhLgZDhijcw3B8dQxr4Gt6QQF1bYxM9LcQCBRKvems
+	uvAOXUgkQgOXPh+dtI/sqNRhZKneAUIyKfD5jT4cVE/9MfHR5LvmbzFufm9eK6uRGgrGxSRH283t5
+	O5a9CAPQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlNz-0000000BlJK-414l;
-	Wed, 02 Dec 2026 14:32:43 +0000
-Received: from sender5-pp-o96.zoho.com ([165.173.182.96])
+	id 1xYlO3-0000000BlKO-07k7;
+	Wed, 02 Dec 2026 14:32:47 +0000
+Received: from sender5-pp-o97.zoho.com ([165.173.182.97])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlNx-0000000BlJ0-2pt9
+	id 1xYlO0-0000000BlJW-3SX2
 	for opensbi@lists.infradead.org;
-	Wed, 02 Dec 2026 14:32:43 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796221957; cv=none; 
+	Wed, 02 Dec 2026 14:32:46 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1796221960; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=M02PbncNQSYEQAiN9h1NfcHzSrMrpenScS01bKup92uRQ7kBxXth+2QDXLf/82d59JS6ouwS+K5JhRUEU/sNANO/vmUvV3LaWckifV5z/j30Gec+n5uVEtH/yLGIwEvH/Nec78vJltvpyCYaFyR3no6kZVdWUyo+4W3Xi+5MEtg=
+	b=H+OTrtFa4bTph6m9c6JIx9Gzz65xN3/c3QJwmaqFCRUydROmM345QySry1fBqexpUQPsPcMKQEgY3nsjjUzaVZF3pvK0+4dqCuVhTFiFo6hux+r7iD68Fa7IdJUy0UaKFEwWOfkLuNv1acASvttDZDqYfRold9BLAD6R4mkUM+o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796221957; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=/eJyMo/WYPB+FJIvpshtVYu5hARf8eKso6OcRr1mZu4=; 
-	b=RXoEwIZyTCCPFBg8IuABcyyPdhqeJubFheydTmTQsuuQ5JaSXUtWdlxmLnDXe/gZUo9e6WMDojCkDxTViJMkV5+nH7S9yzS/t7Ng9Qc6+9kNNRojhhLOkEklkXFUn8sDX24IebWqx2Txkv1KL3XSinkawN+ZODwmnDTneWE2PdE=
+	t=1796221960; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Jc7IAe66onaMltDRKcWoICMA1OstWbLGax1BDwwl3Ck=; 
+	b=W96JpqiQChALS+2AkgObppFoz5z5UuvuSkU8Hni8doC9UEjlJZqcYYI/I9CMTE591G/4wXTlHEHkLxkCIjuwINv1LLXqXhw2O35ju0HRWC7t0uX6FmQyN7qCi0n27PcMTSSukcguqHum1p0e80fWNKIm6QiLhD+NKKVb04MtK14=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=zohomail.com;
 	spf=pass  smtp.mailfrom=zhuxu_ran@zohomail.com;
 	dmarc=pass header.from=<zhuxu_ran@zohomail.com>
-DKIM-Signature: a=rsa-sha256; b=TI5yedyd0Ld0HEk4DUPK8yHCg0S/C40FF9iF2b7zuDm7Fvx7Sno2M4uVUGanXlEzHKpAMTM+KqYm5npp2ZEVsP5tbswgPR19UiaV3QCENMmMy39HweRX6J3WA4qv5s6NuwOHdOlN7/Ndtxxr09OLAfKP8GmJw8u8ODKGpoR/WQc=; c=relaxed/relaxed; s=zm2022; d=zohomail.com; v=1; bh=/eJyMo/WYPB+FJIvpshtVYu5hARf8eKso6OcRr1mZu4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796221953125209.52623613909077;
-	Wed, 2 Dec 2026 06:32:33 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=Br/veTEJbzz+vLze0o+O4w04DXeOyowfovaEjPQCYyvQwAokimyjKTylVoRhvPKMp65IqJ+qt3fq9n3Hc194xmLyB8XVqMyijbhqGy+UgZTWN15jf/7kwyfF1KlkHUMZnK5Fa9lKgTNeAzbe2g5x7zlOKVqvGzEwHs/tu+xZAAM=; c=relaxed/relaxed; s=zm2022; d=zohomail.com; v=1; bh=Jc7IAe66onaMltDRKcWoICMA1OstWbLGax1BDwwl3Ck=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796221955239950.6696795776422;
+	Wed, 2 Dec 2026 06:32:35 -0800 (PST)
 From: Zhuxu Ran <zhuxu_ran@zohomail.com>
-Subject: [PATCH 0/4] platform: generic: anlogic: add DR1V90 support
-Date: Wed, 02 Dec 2026 22:30:32 +0800
-Message-Id: <20261202-dr1v90-non-cacheable-wip-v1-0-f0b131e4a207@zohomail.com>
+Date: Wed, 02 Dec 2026 22:30:33 +0800
+Subject: [PATCH 1/4] lib: utils/ipi: mswi: add Nuclei UX900 compatible
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDMBSE4VeRs+6BxIqkvop0kcSxnlKiJF4K4
- rsb283At5h/p4QoSNQUO0WskmQMGfpWkB9seIGly6ZSlbXOw13U60NxGAN76wdY9wFvMrEx6E1
- VK+XuFeX7FNHL95dun3+nxb3h56tHx3ECqxH5oXwAAAA=
-X-Change-ID: 20261202-dr1v90-non-cacheable-wip-88ef84600b34
+Message-Id: <20261202-dr1v90-non-cacheable-wip-v1-1-f0b131e4a207@zohomail.com>
+References: <20261202-dr1v90-non-cacheable-wip-v1-0-f0b131e4a207@zohomail.com>
+In-Reply-To: <20261202-dr1v90-non-cacheable-wip-v1-0-f0b131e4a207@zohomail.com>
 To: opensbi@lists.infradead.org
 Cc: Zhuxu Ran <zhuxu_ran@zohomail.com>
 X-Mailer: b4 0.15.2
-Feedback-ID: zu08011227a562dfe6a9730e094751065f00004cc54592f1246d0c8993575fd30d0f9920b9318af8baed33e5:ZohoMail
+Feedback-ID: zu080112278067c10501798ca22dbf155d0000733877c0e9cf677d91c1a867002f655d59ea24248ab4dbcb71:ZohoMail
 X-Zoho-CM-AccountID: 475a6e82b6074d1cdb8624e432e1257a5f0812bb6089f487c4846d9f660201e2
 X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_063241_794974_7249EF99 
-X-CRM114-Status: UNSURE (   5.08  )
+X-CRM114-CacheID: sfid-20261202_063245_027695_E2F99C36 
+X-CRM114-Status: UNSURE (   7.52  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
@@ -84,41 +82,29 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds initial support for the Anlogic DR1V90 SoC (based on
-the Nuclei UX900 64-bit RISC-V core):
-
-- Nuclei UX900 ACLINT compatible strings, cache and PMA CSR definitions
-- Clock source, L1 cache, and S/U-mode CCM initialization
-- Non-cacheable DMA PMA setup from device tree reserved-memory nodes
-- Anlogic DR1V90 platform support and M-mode PMP region merging
-
-Tested on the Milianke MLKPAI-FS01 board in both fw_jump and fw_dynamic
-modes with U-Boot and Linux, including coherent non-cacheable DMA and
-streaming DMA tests.
+The timer unit in the Nuclei UX900 is compliant with the ACLINT
+specification. Add the compatible string for its MSWI part.
 
 Signed-off-by: Zhuxu Ran <zhuxu_ran@zohomail.com>
 ---
-Zhuxu Ran (4):
-      lib: utils/ipi: mswi: add Nuclei UX900 compatible
-      lib: utils/timer: mtimer: add Nuclei UX900 compatible
-      platform: generic: nuclei: Add cache and PMA CSRs definitions
-      platform: generic: anlogic: Add DR1V90
+ lib/utils/ipi/fdt_ipi_mswi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
- lib/utils/ipi/fdt_ipi_mswi.c             |   1 +
- lib/utils/timer/fdt_timer_mtimer.c       |   6 +
- platform/generic/Kconfig                 |   4 +
- platform/generic/anlogic/dr1v90.c        | 402 +++++++++++++++++++++++++++++++
- platform/generic/anlogic/objects.mk      |   8 +
- platform/generic/configs/defconfig       |   1 +
- platform/generic/include/nuclei/nuclei.h |  65 +++++
- 7 files changed, 487 insertions(+)
----
-base-commit: d0139edf3168bb63df9b2a499e9031a1a8edd65e
-change-id: 20261202-dr1v90-non-cacheable-wip-88ef84600b34
+diff --git a/lib/utils/ipi/fdt_ipi_mswi.c b/lib/utils/ipi/fdt_ipi_mswi.c
+index 6d8f6bf3..f0ce04af 100644
+--- a/lib/utils/ipi/fdt_ipi_mswi.c
++++ b/lib/utils/ipi/fdt_ipi_mswi.c
+@@ -58,6 +58,7 @@ static const struct fdt_match ipi_mswi_match[] = {
+ 	{ .compatible = "thead,c900-clint", .data = &clint_offset },
+ 	{ .compatible = "thead,c900-aclint-mswi" },
+ 	{ .compatible = "mips,p8700-aclint-mswi" },
++	{ .compatible = "nuclei,ux900-aclint-mswi" },
+ 	{ .compatible = "riscv,aclint-mswi" },
+ 	{ },
+ };
 
-Best regards,
---  
-Zhuxu Ran <zhuxu_ran@zohomail.com>
+-- 
+2.56.1
 
 
 -- 
