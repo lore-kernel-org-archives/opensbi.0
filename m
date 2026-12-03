@@ -2,62 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F52606A322
-	for <opensbi@archiver.kernel.org>; Thu,  3 Dec 2026 14:52:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B6B7606A32C
+	for <opensbi@archiver.kernel.org>; Thu,  3 Dec 2026 21:50:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jJI06wa2;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=P71mNXyb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tYcjm9kd;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=RJU2s9HJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
-	Message-Id:Date:Mime-Version:Reply-To:Cc:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XNJTUB9xOQXd0GDxVBpln/ReFCOAiL0hnX/aI1KPXYY=; b=jJI06wa2XXeTSdcLgvyFekV8P9
-	jT0yMDligmWt958AyDo73w4bgzFUKcfavXCAVo3d0un/zebaBjjPoA75V3KgadBDnK2J1TvSZ2+w3
-	zM06kTSm8Rexgp556PXkADAb09N3n6knZyUdV/E88r9wqUW24dqr8VYwt3HbcTDbULcJmRBRC8uLH
-	+PoQwO1yZsDMYXWpxvGi39CBGwIc26w6kpVUKI596ascqFLH2ZA1OEiWtkMjoH2x9Bdl7xemj4sOf
-	D2Hy9Cx3SXhToI3mDhp9i+zlqNmr4eHBLE0rsprPya9EmhRLUtwv2KcyscfgbALFoJYlDPE6CYAgq
-	wqzInf6g==;
+	bh=63LkDuesnpJB6zoMNpFIhVo2MOrDuR6/nNFwxS8mysE=; b=tYcjm9kdkq1ws9B8Aye8f7Mw0C
+	2HJKlYXEpk5gNG9Zo2flnyiHF7bKG01XZmu4RDaLdJHI8BLbXGAc1V5swtW8g3mCTd884zHLHnjHM
+	6JFE8JJDs3npYtH2RIbPaHniCC2tg3sXtK47xEuIMZgQMCgIr2pV1bAeTvs3dfnyQDLnbC11QWyGX
+	fYIBzk9dXwPiQg+TMU8vIMyiOmIl134Pfa7cZ6E0BeUGabEooH7SKzLp71b3y6uoxt13jIAa88978
+	CfwRIfJnDLXDsuRVIVdlTNBF/3NcK/FVp08xaVTnz6dzCbzMuOh+286ovlxD9JXozh/lRyrWv+t5S
+	UNfwt0IA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8Au-0000000F1Ju-3rbn;
-	Thu, 03 Dec 2026 14:52:44 +0000
-Received: from sender6-op-o15.zoho.com ([165.173.180.15])
+	id 1xZEhL-0000000G2Y4-1I8q;
+	Thu, 03 Dec 2026 21:50:39 +0000
+Received: from mail-dl1-x1234.google.com ([2607:f8b0:4864:20::1234])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8Aq-0000000F1II-2w5Y
+	id 1xZEhI-0000000G2XB-2KuW
 	for opensbi@lists.infradead.org;
-	Thu, 03 Dec 2026 14:52:44 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796309547; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=U6ZiZ40QIfj7sgfBK1M7V0GhDbAkRgzPO5gdl21cqF0WoRpkEi8qxkK4pAx5wiyoOP4IA+fPeLqSBEcNI2fpsjtZ7yH5EhoUMDBL8F9u1BLVoCjHokmZDGspgXeoH5XkKU7f6EoNKIXDzVqQyLq4y7X5XpmomZ62wN22DJts5hc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796309547; h=Content-Type:Content-Transfer-Encoding:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To:Cc; 
-	bh=h+m04cUIDyXYbfN34QN+FQvxUIFazv1l0cbf0vvj6Yk=; 
-	b=l8pcXjeEx5TxXX71dM0tfxe7+FvsIGVsGEGwwMlcCDvYpCUGep2gSXa5xVtniWwsu6p5gMCf+/dI7DfIgST3WHx2m98Nx6fa1w7fAaIMB3jll2f8UsE0PpaWaZ9JIIuLbhp994WjQfDHDuf3xZHdwpiJ+RxoZuWMVWgHT1FETjQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=pigmoral.tech;
-	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
-	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
-DKIM-Signature: a=rsa-sha256; b=P71mNXybHqiexxTU+9p1JZbpghtP6XjTXNPpTNStYk/mdneD/FvBk0qXctyLYdF29aw9D3rtZCCRsPNVvB0eMEWfObUHidivNiHX8A+QOM7Hf89cqHwOPutO0xSCA18Ke6JYYzGEEy45g8bahiJKr0N3YVlLfsDDBnr8y2aRPnM=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=h+m04cUIDyXYbfN34QN+FQvxUIFazv1l0cbf0vvj6Yk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796309543084507.2477263607136;
-	Thu, 3 Dec 2026 06:52:23 -0800 (PST)
+	Thu, 03 Dec 2026 21:50:37 +0000
+Received: by mail-dl1-x1234.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so280686c88.1
+        for <opensbi@lists.infradead.org>; Thu, 03 Dec 2026 13:50:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sifive.com; s=google; t=1796334635; x=1796939435; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QrJXlJ4L1bqnbIri2nwOOhIQ1gcKsxlzXYzO+yvdr8w=;
+        b=RJU2s9HJTp0I90QRPXHtguQL3lNty23w2s9jc5BCJQcTO65YhgSRVB9f6DSjL/1vJJ
+         yoyUo2sRchCL03jhH4A0f9oRWc3UbJuxjxBhdDC9wrs1dXdIHIMF8Lv89k8MmBcFKMLb
+         Ge/cvRjp3052rq+250RNOwkcWa0qpZnRJNBAWWxStndoRwOshKnIN9TBjiS69SD/4dGO
+         7N9XDF08FtT2zX8iurZkMlNjGQKyGN5pV+Q+ner22FvMa5XgFKhg7vYJATOleMW7yzAa
+         DtYpv446DrZbo/UeaH7k+Pzz/HIAbvngepyO9U0Te5EEwWDyWRko7mvRg+udQLvImd1b
+         KazA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796334635; x=1796939435;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QrJXlJ4L1bqnbIri2nwOOhIQ1gcKsxlzXYzO+yvdr8w=;
+        b=tNzs2TSSHgEOeM7eeNJ8CFRWG/asxJsW4AmHgGcmHfDzpfJSnGjD2zye4bxyDEDGEz
+         AS1VwGwCjvY4XAZHvUtM6feWYOJ1BH9LP1jQppRI4HpVyon/GLDLXyP2AzTrDdyxhAuw
+         GqNS/bHa0gxZpkaw3q+U5Dh1y8EKluqntZcuqO3ivqUbRXEfqi8vNXXK3YZA+OG+tQp+
+         GSBqgONMutdB9IV50zDWVuZ5x7dYaxVPJwkeFqeHbsUbCrhmEnn+sgrIWENA0X0fG4Dp
+         8UYx2pHK9pJDzvgWL+taWdcnd716QEp4ozApeVut7pmJHbmTb7+b5791KVPa2H+9wuRZ
+         ZWaQ==
+X-Gm-Message-State: APuU4Z84QOjaqKGjcQt++0keCe5DsWXM25fs0r/NkhC8dVXoalyHnq1L
+	OjzVwE7KJrSe9KqJnPziN9/XFrGrrXerGdomtyFiB8Cw190bObEULQ1cXJLn5QC0Ku9RepqLw4b
+	Z3Pp+6AW64s0rnzxMxU0911wwTB9JU0M5z5bMvjwiDBADdc4sIgDvzoov+h5MugdnMpOA2TRD1Q
+	vgYInYA1zfMhZCgbWzV7YEfQ26+8sz81FmBPs4ReiAaU+XjeImZaKnUD4=
+X-Gm-Gg: AZFdTZf8I9RcY9tImMngoszZBud4emAibALJSNfR/IjsXlzBhcoNkiNdtH3jR4NAE0L
+	8AVbKSIBdJKTUn9mJzvCC3INhkWh4oatQtjKulT0SFeVwFtEH7LlailjZxLv9ilzvq2k2Krwd4J
+	vg3sMxT/7NiVLz8SAqJWeO/txex9py1Ur3WTdW8bpZbHUVyL3NtfjHMaqLbO2GOWA+hwubr77Jk
+	jtL9lC6tr3wjsyt9Xw023V9+42A3n9D2M+TsDPRJJNEZfzWgIfI8zVHsZ4TndFme39HJ75IT/Fu
+	MvszBKEpdRqjqv8sR7LBTk5bNDMSRlOGmaekaduQOZXf4v2WQu2Bc9zKWFxmCKvOmQCrpCUAqGN
+	3cV+NAvo4tndpUy/oO2gJywuYZMxHcQSlA/NJd/aBti8Sa2Rxlqg1tbJPR1hL1Kki12yr3MwVQ/
+	DF43ckYZ57Ao5PnrZo7ssaRIoIDOdCUU1c7oKiYCHgkkP7Dyd4CrtwzIfkunup/U9B2zPn/z7If
+	b2wLWGN3lHvD0rfmCLlXdAvmwJ+PSwm4xCqzh6e0YBTX7OPDtD7BhcxpmAczS1j2QsI0AHRLLbb
+	eLsQyq2c7ARVcw6fLbJ0SfisyO8HIpT8LA629EMWsNoRIe0dznU=
+X-Received: by 2002:a05:7023:e49:10b0:19a:8e3e:530e with SMTP id a92af1059eb24-1b5d70ccb48mr172012c88.8.1796334634969;
+        Thu, 03 Dec 2026 13:50:34 -0800 (PST)
+Received: from sw06.internal.sifive.com ([4.53.31.132])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm1203761c88.0.2026.12.03.13.50.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 13:50:34 -0800 (PST)
+From: Samuel Holland <samuel.holland@sifive.com>
+To: opensbi@lists.infradead.org
+Cc: Samuel Holland <samuel.holland@sifive.com>
+Subject: [PATCH] lib: utils/mpxy: Fix clang build
+Date: Thu,  3 Dec 2026 13:50:22 -0800
+Message-ID: <20261203215033.2830209-1-samuel.holland@sifive.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Thu, 03 Dec 2026 22:52:05 +0800
-Message-Id: <DNB6KZZZYGQ1.HZOIK4ZZ38GT@pigmoral.tech>
-Subject: Re: [PATCH 3/4] platform: generic: nuclei: Add cache and PMA CSRs
- definitions
-From: "Junhui Liu" <junhui.liu@pigmoral.tech>
-To: "Zhuxu Ran" <zhuxu_ran@zohomail.com>, <opensbi@lists.infradead.org>
-X-Mailer: aerc 0.22.0
-References: <20261202-dr1v90-non-cacheable-wip-v1-0-f0b131e4a207@zohomail.com> <20261202-dr1v90-non-cacheable-wip-v1-3-f0b131e4a207@zohomail.com>
-In-Reply-To: <20261202-dr1v90-non-cacheable-wip-v1-3-f0b131e4a207@zohomail.com>
-X-ZohoMailClient: External
+MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_065242_054241_F149AF43 
-X-CRM114-Status: GOOD (  15.02  )
+X-CRM114-CacheID: sfid-20261203_135036_625220_8BC313E7 
+X-CRM114-Status: UNSURE (   9.34  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -71,141 +99,54 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/opensbi>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "opensbi" <opensbi-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Zhuxu,
+clang 21 reports:
 
-On Wed Dec 2, 2026 at 10:30 PM CST, Zhuxu Ran wrote:
-> Add cache-related and programmable PMA (MATTRI) CSRs definitions for
-> Nuclei processors, required for cache initialization and non-cacheable
-> DMA configuration on platforms using processors designed by Nuclei.
->
-> Link: https://www.nucleisys.com/upload/files/doc/Nuclei_RISC-V_ISA_Spec.pdf
->
-> Signed-off-by: Zhuxu Ran <zhuxu_ran@zohomail.com>
+lib/utils/mpxy/fdt_mpxy_rpmi_bridge_mm.c:160:4: error: label followed by a declaration is a C23 extension
+      [-Werror,-Wc23-extensions]
+  160 |                         struct rpmi_mm_get_attributes_rsp *attr_rsp;
+      |                         ^
 
-Please remove the blank line between tags.
+Fix this by moving the declaration.
 
-> ---
->  platform/generic/include/nuclei/nuclei.h | 65 ++++++++++++++++++++++++++++++++
->  1 file changed, 65 insertions(+)
->
-> diff --git a/platform/generic/include/nuclei/nuclei.h b/platform/generic/include/nuclei/nuclei.h
-> new file mode 100644
-> index 00000000..db26da66
-> --- /dev/null
-> +++ b/platform/generic/include/nuclei/nuclei.h
-> @@ -0,0 +1,65 @@
-> +/* SPDX-License-Identifier: BSD-2-Clause */
-> +/*
-> + * Copyright (c) 2026 Zhuxu Ran <zhuxu_ran@zohomail.com>
-> + */
-> +
-> +#ifndef __RISCV_NUCLEI_H__
-> +#define __RISCV_NUCLEI_H__
-> +
-> +/* Cache Control and Maintenance CSRs */
-> +#define CSR_MCACHE_CTL		0x7ca
+Fixes: 37bde95c8c38 ("sbi_utils: mpxy:: Add MPXY RPMI bridge MM driver")
+Signed-off-by: Samuel Holland <samuel.holland@sifive.com>
+---
 
-> +#define CSR_CCM_MBEGINADDR	0x7cb
-> +#define CSR_CCM_MCOMMAND	0x7cc
-> +#define CSR_CCM_MDATA		0x7cd
+ lib/utils/mpxy/fdt_mpxy_rpmi_bridge_mm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-These three CSR definitions appear to be unused in this series. Could you
-drop them unless they are needed?
-
-> +#define CSR_CCM_SUEN		0x7ce
-> +
-> +/* CSR_MCACHE_CTL */
-> +#define MCACHE_CTL_IC_EN	BIT(0)
-> +#define MCACHE_CTL_IC_PF_EN	BIT(6)
-> +#define MCACHE_CTL_IC_CANCEL_EN	BIT(7)
-> +#define MCACHE_CTL_DC_EN	BIT(16)
-
-I'd suggest placing the bit definitions immediately after their
-corresponding CSR definitions to keep each CSR and its fields together.
-
-Please also order the fields from high to low bits to match the manual
-for easier reference.
-
-For example:
-
-/* Cache Control */
-#define CSR_MCACHE_CTL			0x7ca
-#define  MCACHE_CTL_DC_EN		BIT(16)
-#define  MCACHE_CTL_IC_CANCEL_EN	BIT(7)
-#define  MCACHE_CTL_IC_PF_EN		BIT(6)
-#define  MCACHE_CTL_IC_EN		BIT(0)
-
-...
-
-> +
-> +/* CSR_CCM_SUEN */
-> +#define CCM_SUEN_UEN		BIT(0)
-> +#define CCM_SUEN_SEN		BIT(1)
-> +#define CCM_SUEN_UINVEN		BIT(8)
-> +#define CCM_SUEN_SINVEN		BIT(9)
-> +#define CCM_SUEN_UINVLEN	BIT(16)
-> +#define CCM_SUEN_SINVLEN	BIT(17)
-> +#define CCM_SUEN_UWBALLEN	BIT(24)
-> +#define CCM_SUEN_SWBALLEN	BIT(25)
-> +
-> +/*
-> + * M-mode Programmable PMA (MATTRI) CSRs
-
-According to the Nuclei ISA manual, MATTRI stands for "Memory Attribute Tag
-Registers". Could you use that name here?
-
-> + * Note: 0x7f7 is CSR_MSMPCFG_INFO and 0x7f8 is reserved in Nuclei ISA.
-> + */
-> +#define CSR_MATTRI0_BASE	0x7f3
-> +#define CSR_MATTRI0_MASK	0x7f4
-> +#define CSR_MATTRI1_BASE	0x7f5
-> +#define CSR_MATTRI1_MASK	0x7f6
-> +#define CSR_MATTRI2_BASE	0x7f9
-> +#define CSR_MATTRI2_MASK	0x7fa
-> +#define CSR_MATTRI3_BASE	0x7fb
-> +#define CSR_MATTRI3_MASK	0x7fc
-> +#define CSR_MATTRI4_BASE	0x7fd
-> +#define CSR_MATTRI4_MASK	0x7fe
-> +#define CSR_MATTRI5_BASE	0xbe0
-> +#define CSR_MATTRI5_MASK	0xbe1
-> +#define CSR_MATTRI6_BASE	0xbe2
-> +#define CSR_MATTRI6_MASK	0xbe3
-> +#define CSR_MATTRI7_BASE	0xbe4
-> +#define CSR_MATTRI7_MASK	0xbe5
-> +
-> +#define NUCLEI_MAX_PMA_REGIONS	8
-> +#define NUCLEI_PMA_GRANULARITY	BIT(12)
-> +#define NUCLEI_PMA_ADDR_MASK	(~(NUCLEI_PMA_GRANULARITY - 1))
-> +
-> +/* MATTRIn_BASE[3:0] */
-> +#define NUCLEI_PMA_ENA		BIT(0)
-
-Could we name the MATTRI field definitions consistently with the CSR names,
-e.g. MATTRI_BASE_ENA?
-
-> +#define NUCLEI_PMA_TYPE_CA	0UL
-> +#define NUCLEI_PMA_TYPE_DEV	BIT(1)
-> +#define NUCLEI_PMA_TYPE_NC	BIT(2)
-> +#define NUCLEI_PMA_TYPE_SECSHARE BIT(3)
-
-SecShare seems to be an independent attribute rather than a memory type, so
-perhaps MATTRI_BASE_SECSHARE would be a clearer name.
-
-> +#define NUCLEI_PMA_FLAGS_MASK	0xfUL
-> +
-> +#endif /* __RISCV_NUCLEI_H__ */
-
+diff --git a/lib/utils/mpxy/fdt_mpxy_rpmi_bridge_mm.c b/lib/utils/mpxy/fdt_mpxy_rpmi_bridge_mm.c
+index 55b31872..43de887a 100644
+--- a/lib/utils/mpxy/fdt_mpxy_rpmi_bridge_mm.c
++++ b/lib/utils/mpxy/fdt_mpxy_rpmi_bridge_mm.c
+@@ -146,6 +146,7 @@ static int mpxy_rpmi_copy_payload(struct mpxy_bridge_src_ctx *src,
+ static int mpxy_rpmi_mm_complete(struct mpxy_bridge_src_ctx *src,
+ 				  void *msgbuf, u32 msg_len)
+ {
++	struct rpmi_mm_get_attributes_rsp *attr_rsp;
+ 	const u8 *payload;
+ 	u32 payload_len;
+ 	int ret;
+@@ -157,7 +158,6 @@ static int mpxy_rpmi_mm_complete(struct mpxy_bridge_src_ctx *src,
+ 
+ 	switch (src->header.service_id) {
+ 		case RPMI_MM_SRV_GET_ATTRIBUTES:
+-			struct rpmi_mm_get_attributes_rsp *attr_rsp;
+ 			attr_rsp = 	(struct rpmi_mm_get_attributes_rsp *)payload;
+ 
+ 			mm_shmem.addr = ((u64)le32_to_cpu(attr_rsp->mma.shmem_addr_hi) << 32) |
 -- 
-Best regards,
-Junhui Liu
+2.56.1
 
+base-commit: d0139edf3168bb63df9b2a499e9031a1a8edd65e
+branch: up/clang-build-fix
 
 -- 
 opensbi mailing list
