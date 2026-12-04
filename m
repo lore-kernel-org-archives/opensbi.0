@@ -2,93 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CE4606A322
-	for <opensbi@archiver.kernel.org>; Thu,  3 Dec 2026 22:12:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28702606A322
+	for <opensbi@archiver.kernel.org>; Fri,  4 Dec 2026 01:11:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=swCGfRDk;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=WbSd4yV1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O+3uXqQw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=V4qS0twLhGvxCEQJcwlHsthrJIooKOzVuixuHY/a7eQ=; b=swCGfRDk3SmUwDVrg/6vBEEJc8
-	HZ9mq8iiKVVXi1HLYwmI1xM1z5ukxSOFxTTXaMnJNmtIqa4L3tqOJxLLGqnKQBEBO/+IdNjqvGlwj
-	swabMO8gxXEmBp2MEn9XAiBk44ALyezBI1IoI3NhU6UjCBjvOFD+oHLLhi8/Kig7mGpKmSsd68XrI
-	hbbDVXi32m5iYHjMjThNb8aoTtXUGt8vMAUH18zLWgZfXay+iQWjW6wNjpoy01kM9d3di0woqR/1T
-	VZlwe2+1BRl6IMzgqLhchrsDSA6HkGNnAtuONCNWVnei6L1kyzH2TCQ0JdQ+R1zaVrRWEu+q+y2Dg
-	OD5En0nw==;
+	bh=B79uNhDjijFYlCnw4qrBlwrPvwYUqDHqsybaXWxLIH4=; b=O+3uXqQwqGdm3hadeJKYl8nfKh
+	kj5Dr72H4ayprAlBRlZ8YjXDmV4Tm8/VPYjKCzkH8nmIKmThq2YZvAKkHFMg4nYeSPtgo5UTPR32U
+	LYhyRqRe15Xyvoqle34x01HBf1unkT3LAzNwb9WoaBXK9Wgcc35h7OEcYIBw5hsoFc96CGTlTe2sG
+	OA3AQnV/Xdeh9qIp7/dwGxs8/EwXp3HglaOLkacpLdaaMD6dBBe5THv77WUcfj4iv+zTDviXOume9
+	sUsOgeU2sOy5wI/uVt8jEgkKbnVwQeX2DgdnQa31KJ3GtLRz75Bjro6sag+ImECQzLf2CLMHuUCkF
+	VW+noITA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZF2f-0000000G6F8-11AK;
-	Thu, 03 Dec 2026 22:12:41 +0000
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+	id 1xZHpw-0000000GJf9-3GfU;
+	Fri, 04 Dec 2026 01:11:44 +0000
+Received: from smtp25.cstnet.cn ([159.226.251.25] helo=cstnet.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZF17-0000000G68y-33kF
+	id 1xZHpr-0000000GJel-11b1
 	for opensbi@lists.infradead.org;
-	Thu, 03 Dec 2026 22:12:40 +0000
-Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-3869f03af6aso374962eec.1
-        for <opensbi@lists.infradead.org>; Thu, 03 Dec 2026 14:11:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1796335865; x=1796940665; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vi85WPcFD4tVC3Y7eeSAAQJha/WqOABUJ2mg/BekjjY=;
-        b=WbSd4yV16pqfHqOCUnz0PIO2ttn5yFGesPwxKuJlFnI5x4MQQJoRwaieljmPrSFb+U
-         lYhlD1bpfztnaCqDAbFLjo6rqn7px3i4Zf5iuKKUi3kJrqjw6pecsKBDvfx2xpg75+oP
-         JP4wLTuFFFvCCb/NOdKfawvQZqSRujBBhNJgyEAH9zl2HrBRmxXVuQYdTi0odOyPHrwm
-         YRUdZgBU/ddENoIT9IKwrTYQB+pNJi4cOPIM3Hr6wFxQiWzBnThiIO+8RMgCKHqsYRHn
-         tekBtQqVajhXZVLBbj+zjdsctfnOpnxRS84EHvQtsmnyagWHR4vLEYXLoqjNZoMEOGD3
-         1bMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796335865; x=1796940665;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vi85WPcFD4tVC3Y7eeSAAQJha/WqOABUJ2mg/BekjjY=;
-        b=l7VgV2Te9qIZdArWiA9SPm6/PlQpwGlUCWXy32IsBCT02rP3rkY3EfRhINOj7NNN70
-         SK+GlnyP7QBoE/BBsOBN/pKnxvP2e6RF0to6Jm4n4my4Nl42f/A1YWS3NehxcBHIq2qm
-         HB5X18n1kjaxyCd6Z5IGTq8F8ANCseJtig4Bk2Lgh7942Rww5hXeS9XvvMSoeFQCi/Hc
-         s1O9Zq6Q32p2ZqJIoH+XgQ56VNbrIVpuxQq8skP0v6HsCt8yHG8VHTx/pHXFCujRt/1X
-         +vUwoHCaUVEorw10SlMY1ixdBTN78a1Zki63CNAGjw+uWuqcDhhDmQt5z+Dgc3KdIBgc
-         99wQ==
-X-Gm-Message-State: APuU4Z/hrLngngmxa+AB/oPu3J/4/Q4MjYYWs6iWQo4e6K2PK5q6PTsW
-	mhb7Jkxe1gGX5Gy/66FyKGNo9KYDZKCc63Lr7g/gBEptJIzkbQQuLBguUMVI0ZPdqK7VFp/Gkv2
-	Adni3gifvSurBW0cYjZOi/iL4+Af9ovdD4w9ksZB9hIbUki9oqnc6aKu1r5oq6dQVxQ/+P+JkBV
-	/28KdcMQbRc/j+vnXvqLWgeXp+508AzAVyqltemG1vtb2ZdpzYCIUZX+I=
-X-Gm-Gg: AZFdTZdYbEYLuFeB8+8MibhLLUUGADWyihNgwfr74sG6QQQYqqs7wwgbw0Ndv4ls/pp
-	l29YinpXOOEcKG5npr/e626Lpec9vQw6YkdK4vnx75eeUrkoDIFrAKuwfXe2DldgVOGZ0lq120e
-	HVIa5EfXebO2zEDf2hgstvUWzO3HfSKOrv5IuxeLwMzCMCwtagLf/QSvMP0LOI9sn3Bm8AOSKMR
-	o5P9ynPmF9RODV7KLQEE/MvpsJv3UCz2sx5ZkLkMozzSGiZN6+ohYb5XhHytVWQccBZ+vZNJHBj
-	QwBTNAhrjkSnpiwDu/ACBRvijRAjCY3yTEj6M54/fj6AYT3BqPOu1LXjWI5w0CdriQRG1c6rdtC
-	K9UkB0CVLUd21SMAwelZqDiBkMRjLuqvitjmYUOlmEfStSPDtg4w0u/30eW7/+9N0M3PGEy+HvX
-	ivcvjV10afluoKIQ/+F5d+GNpEWkovDTGNotk805ffOQz3+FwDY3gSKQ47qXtzjcJkKx+Y2/UVX
-	7h2N13IshpEbmMWS8zHkRF7Uaxz4wpnn+d/M97X/0FP/yu4OwYgyhxXHdAK6fkuC8AxVl5LgGkN
-	fqNS64soPmk/Jee1be3lYJxPP0N1scICt5LDsLo+8mdJgNGf1a0NCBT3fnx4LjjbRpjH1C2Gvw=
-	=
-X-Received: by 2002:a05:7300:4312:b0:382:2ae3:b1d0 with SMTP id 5a478bee46e88-38742d574b9mr4290567eec.13.1796335864448;
-        Thu, 03 Dec 2026 14:11:04 -0800 (PST)
-Received: from sw06.internal.sifive.com ([4.53.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm555919eec.7.2026.12.03.14.11.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 14:11:04 -0800 (PST)
-From: Samuel Holland <samuel.holland@sifive.com>
-To: opensbi@lists.infradead.org
-Cc: Zong Li <zong.li@sifive.com>,
-	Samuel Holland <samuel.holland@sifive.com>
-Subject: [PATCH] firmware: Naturally align a1/a2 override values on RV128
-Date: Thu,  3 Dec 2026 14:10:57 -0800
-Message-ID: <20261203221103.2845738-1-samuel.holland@sifive.com>
-X-Mailer: git-send-email 2.56.1
+	Fri, 04 Dec 2026 01:11:43 +0000
+Received: from f3f1baf57000.home.arpa (unknown [36.110.52.2])
+	by APP-05 (Coremail) with SMTP id zQCowADnfbNFExJrEq2JAg--.30818S2;
+	Fri, 04 Dec 2026 09:11:33 +0800 (CST)
+From: liutong <liutong@iscas.ac.cn>
+To: Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
+Cc: opensbi@lists.infradead.org,
+	Anup Patel <apatel@ventanamicro.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Heinrich Schuchardt <xypron.glpk@gmx.de>
+Subject: Re: [PATCH] lib: sbi: dbtr: validate trigger configuration before writing CSR
+Date: Fri,  4 Dec 2026 01:11:16 +0000
+Message-Id: <20261204011116.1667950-1-liutong@iscas.ac.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <aw46zcDMQvRJouZR@hu-himchau-blr.qualcomm.com>
+References: <20261125030930.3743680-1-liutong@iscas.ac.cn> <aw46zcDMQvRJouZR@hu-himchau-blr.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-CM-TRANSID: zQCowADnfbNFExJrEq2JAg--.30818S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUY27k0a2IF6FyUM7kC6x804xWl14x267AK
+	xVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26ryj
+	6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gr
+	1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY
+	62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXwAv7V
+	C2z280aVAFwI0_Gr1j6F4UJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2AFwI0_JF0_Jw1l4I8I3I0E4IkC6x0Yz7
+	v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF
+	1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIx
+	AIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI
+	42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxh
+	VjvjDU0xZFpf9x07jOKsUUUUUU=
+X-CM-SenderInfo: xolx301qj6x2xfdvhtffof0/
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_141105_778753_DB445CCA 
-X-CRM114-Status: UNSURE (   9.62  )
+X-CRM114-CacheID: sfid-20261203_171139_675230_15EC6BC9 
+X-CRM114-Status: UNSURE (   4.66  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-Spam-Score: -1.9 (-)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,76 +78,31 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/opensbi>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "opensbi" <opensbi-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since the header intends to support RV128, it should keep the register
-values naturally aligned. Fix this before the existing format is
-included in a stable release.
+Hi Himanshu,
 
-Fixes: f83d6a730b08 ("firmware: fw_base.S: override a0, a1 and a2 from the firmware header")
-Signed-off-by: Samuel Holland <samuel.holland@sifive.com>
----
+Thanks for the review. The patch you quoted is v1, which went out with
+unresolved conflict markers by mistake; sorry about that.
 
- firmware/fw_base.S | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+v2 was posted on Nov 26 in this same thread and already resolves it.
+It also adds the missing forward declaration of dbtr_trigger_valid()
+and frees the trigger slot if the new check fails in install_trig:
 
-diff --git a/firmware/fw_base.S b/firmware/fw_base.S
-index d2c08a5a..ef00654c 100644
---- a/firmware/fw_base.S
-+++ b/firmware/fw_base.S
-@@ -21,7 +21,6 @@
- #define FW_HEADER_MAGIC_VALUE		0x4942534f /* ASCII string "OSBI" */
- #define FW_HEADER_VERSION		0x1
- #define FW_HEADER_SIZE			128
--#define FW_HEADER_RESERVED_OFFSET	0x38
- #define FW_HEADER_FLAGS_OVERRIDE_A0	(1 << 0) /* override a0 with mhartid */
- #define FW_HEADER_FLAGS_OVERRIDE_A1	(1 << 1)
- #define FW_HEADER_FLAGS_OVERRIDE_A2	(1 << 2)
-@@ -72,11 +71,12 @@ _start:
- 	 *   0x0c     4  firmware XLEN
- 	 *   0x10     4  firmware size (_fw_end - _fw_start)
- 	 *   0x14     4  flags (FW_HEADER_FLAGS_*)
--	 *   0x18     8  override value for a1
--	 *   0x20     8  reserved (upper half of the a1 value on RV128)
--	 *   0x28     8  override value for a2
--	 *   0x30     8  reserved (upper half of the a2 value on RV128)
--	 *   0x38    72  reserved
-+	 *   0x18     8  reserved
-+	 *   0x20     8  override value for a1
-+	 *   0x28     8  reserved (upper half of the a1 value on RV128)
-+	 *   0x30     8  override value for a2
-+	 *   0x38     8  reserved (upper half of the a2 value on RV128)
-+	 *   0x40    64  reserved
- 	 */
- _fw_header_jump:
- 	/*
-@@ -100,6 +100,7 @@ _fw_header_size:
- 	.word	(_fw_end - _fw_start)
- _fw_header_flags:
- 	.word	0
-+	.dword	0
- _fw_header_override_a1:
- 	.dword	0
- 	.dword	0			/* reserved */
-@@ -107,7 +108,7 @@ _fw_header_override_a2:
- 	.dword	0
- 	.dword	0			/* reserved */
- 	/* Reserved, pads the header up to FW_HEADER_SIZE bytes */
--	.fill	(FW_HEADER_SIZE - FW_HEADER_RESERVED_OFFSET), 1, 0
-+	.fill	(FW_HEADER_SIZE - (. - _start)), 1, 0
- _start_real:
- 	/*
- 	 * Override a0, a1 and a2 with the values from the firmware header.
--- 
-2.56.1
+  https://lore.kernel.org/opensbi/20261126024519.251642-1-liutong@iscas.ac.cn/
 
-base-commit: d0139edf3168bb63df9b2a499e9031a1a8edd65e
-branch: up/header-alignment
+I had Cc'd v2 to hchauhan@ventanamicro.com rather than your current
+address, which may be why it did not reach you. Could you please review
+v2 instead?
+
+Thanks,
+liutong
+
 
 -- 
 opensbi mailing list
