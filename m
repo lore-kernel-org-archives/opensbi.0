@@ -2,61 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 680BE606A322
-	for <opensbi@archiver.kernel.org>; Fri,  4 Dec 2026 06:54:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1853E606A32C
+	for <opensbi@archiver.kernel.org>; Fri,  4 Dec 2026 23:26:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a6QBA7Mo;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=ICfoV9QV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F7+diRiu;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aheadcomputing.com header.i=@aheadcomputing.com header.a=rsa-sha256 header.s=selector1 header.b=R/9oFQCz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
-	Message-Id:Date:Mime-Version:Reply-To:Cc:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=u6/AEMqtrlOAZX1gElG2eg+e2im4k6ktNn6E/5pH0P0=; b=a6QBA7MoCodLhQ6fu5P8ULlsgB
-	YtBgxrJkB4uwvNKLobE0oBTaHbggwDkOZWyfpjElpS5S+z1FBgp4ETSho23Zv75LEkv5v/VEV4ePj
-	DSHXtiumvOXGXv/rV2UuId8kHVPFPMzmBimufBCZjR9HNDfbvqCzuUfnrd8RGOCQU71upqsSQyMGt
-	MwwHGbiO7LFXo+MPkocSxNDmCj3ULZq+ST5Djf+UdZOWTSIpUanJGNmHdoQVUgw1tKb8Kf+o4C8B6
-	6qc06QERMsjmgUXqbBB5xreYP9lukKyPcT7k5tc0gUVQ7Rqz0OV/GD10Ye3SUFV9Jf/P7zZbHrHyO
-	3mV/bEew==;
+	bh=4qq2DmxjB52n9myVMeacYO2JjVZkRyNeLjZ7jmG5nA0=; b=F7+diRiue4xbJqOFyJcV6ey+lv
+	NVd/JXDcFlxK98gF26IfkTzr6VrPYiJySXAL07IjTnStvwwll9GiBWVnjOhk9yyenp5/v6QgxBq1J
+	4aIB0cQRJNKaliK/Rxy8g77oMacbX+ImaCEmJS4xUeFCGOnraK6TweN9Tc3aqqt3DXS2iUmuOpOWA
+	zBC8h01u/k3fgNaBli0Nri2Mt2SDK8TZy/R92G9GMtU5v/5elXlCqExK0xmT0HvpfF+u/oX59Bz+J
+	4gjtb6nDQhdz1vapp5D+X0qmlVHhIEL5KssS1A2SYtOPkEy+YVtzea4eZBWY1hJ2aetHTigaFPtEz
+	dK7DU+wA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZNBJ-0000000GquO-1YvL;
-	Fri, 04 Dec 2026 06:54:09 +0000
-Received: from sender6-op-o15.zoho.com ([165.173.180.15])
+	id 1xZcfI-00000001kTX-2JZx;
+	Fri, 04 Dec 2026 23:26:08 +0000
+Received: from mail-eastus2azlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c110::3] helo=BN8PR05CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZNAz-0000000Gqq4-3uLF
+	id 1xZcfD-00000001kSa-3qlZ
 	for opensbi@lists.infradead.org;
-	Fri, 04 Dec 2026 06:54:00 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796367222; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=G6neXYTHvpXPADS5VowybK78Uy2lZx1rNib/WxhE1yXrNICIrH4N3WzRKo+GYF3Pea30ZXBCLdhx4W4PjfNDCyPukHYlBnGHPUgvDhYjddLLxKCjZfsKnHl2XOISLyg/2JNZfw4W+qeEcMXymoIUz/TofN1/RYsyzI32ZRX/Lzs=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796367222; h=Content-Type:Content-Transfer-Encoding:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To:Cc; 
-	bh=0waO9DgKXhlZKpvRGh7HCBE5V+ZShDb5sZbWiCc1aII=; 
-	b=XLDvqSo7xgFr1T+7oTfqwaQvsZGalRd7Mja7ifnzjhKj8TbAexcG3fGJDPnw3m2dfx294OwOSSJYm2PaH4iASW/kvEu3TYgWPrDd3R+UlrBgK36Tfiqv/KjbRi61Q5hP7dZ/vNbQWNklRcOb8zsZUKKLAr6n39/F1l5H1fniadc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=pigmoral.tech;
-	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
-	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
-DKIM-Signature: a=rsa-sha256; b=ICfoV9QVM++dXkoLYdZDWc2JWgPfFTv4cUvrGCDcYShv4S3F/XtqaXI6qwwwEgiDO9VEI90b1Y9k66uchx6EedWoH+AtdiOaO57J4wEIWheJYe6gYts+h3sE3wAKyAhYPyX1YNQKXkvrcv3ahCnAj5OqDssxiABliPKghFvdYqE=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=0waO9DgKXhlZKpvRGh7HCBE5V+ZShDb5sZbWiCc1aII=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179636721936661.220725188343636;
-	Thu, 3 Dec 2026 22:53:39 -0800 (PST)
+	Fri, 04 Dec 2026 23:26:07 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=AOP2CrH0MZMDLdIfd17B4TpLz4igLzcTqnw0PBP1ilmdFslN1KIXWvv6ztqw9FSfiIEZClNs136mC8C6g1QF1IsKZ01ppo3nev3eIYNRtNHUcIuz/pGhEhht6WTtl1M6s4LrW5nakjZRHNVpudjoSWwsBEHSYVOOvuOx8vmxECiwhpT8QZMp2mmvfONLwd/UJ0fezy9EJu/GgkuMCwXYhDle5WM63e4ZvR4Y+9/wj0LmVbCZ9F8oC4SUIvso2PWn0Jj7MjkEGE16aieEHACJouz1o9/rbwfYVIeozH3Vs7ouCYxvZXiZLIGdyoNRQdPhhz+DvJOCLAwTACQilD+OVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=CS281Cso9WFgmA4t8rBjFQOqUbAEpspO/28pVZHTVvY=;
+ b=Lh/XdRUWP0kyfIp/tSCner0BCMSsaMhflYwICN+QLPeTk5LCuiaEd7N7B1iHTljcFMz6i5/pQ7d+Wq82vlsXYioaPM95uoVawT1Wf2lDOjPDBewp1qp1sUoAu0s2nI52L0MEwUj/i0fcvFxIxKAqW4dq0iF6B5168M5RdKVq7dK7/iNYFXnjzsxPbjFl72j7ofPdSfSQMoX3gdy6RiNAXyPiLCCFdpo4WfwvRfBUFk2eJXFWmaacE90h3zaDeTx5zuHd3VW9tTxe8sd5FPcM2utF7MxmQp3rIstf75fHQ3C9RAaiqEnI2YAb3iKXIY+g5i83Hr/QpSmHZxcWoHlEjg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 50.45.236.54) smtp.rcpttodomain=aheadcomputing.com
+ smtp.mailfrom=aheadcomputing.com; dmarc=fail (p=none sp=none pct=100)
+ action=none header.from=aheadcomputing.com; dkim=none (message not signed);
+ arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aheadcomputing.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=CS281Cso9WFgmA4t8rBjFQOqUbAEpspO/28pVZHTVvY=;
+ b=R/9oFQCzydlmBM0dBp/y/K6WeldspyQ/hHtjmXAsKQh/Rq1xpTnV8r2PuDBi4nr//Fczz0P2U1jLElC31UnJpCKvVikaUD10w6RKFytVgoIV+28Bmj754nyqsvDlSlHY7pZOOsuWalHdaaQXWDYqId7eT1Wokq7VgYd6nSr6wGlGvt2bdOf9i5dZh4zkqKL/7zotoSIaPGO6aC2YdGkOtNAdtrPvUxrl0Yiut+3zYVbocGUjG/HXULIf4SkJgZL+YfaNBafschU1fpeRIf/aT5cZOcXzom+w6kuRJWXmUvdRBBtR2lRuSJVJwgknP1f1x2Iqe5+Z8bEfL/mSXSjRGQ==
+Received: from BN9PR03CA0292.namprd03.prod.outlook.com (2603:10b6:408:f5::27)
+ by PH3PPF1FBAA73E0.namprd22.prod.outlook.com (2603:10b6:518:1::68e) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 23:25:53 +0000
+Received: from BN3PEPF00022BD5.namprd03.prod.outlook.com
+ (2603:10b6:408:f5:cafe::a0) by BN9PR03CA0292.outlook.office365.com
+ (2603:10b6:408:f5::27) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 23:25:53 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 50.45.236.54) smtp.mailfrom=aheadcomputing.com; dkim=none (message not
+ signed) header.d=none;dmarc=fail action=none header.from=aheadcomputing.com;
+Received-SPF: Fail (protection.outlook.com: domain of aheadcomputing.com does
+ not designate 50.45.236.54 as permitted sender)
+ receiver=protection.outlook.com; client-ip=50.45.236.54;
+ helo=mail.aheadcomputing.com;
+Received: from mail.aheadcomputing.com (50.45.236.54) by
+ BN3PEPF00022BD5.mail.protection.outlook.com (10.167.248.100) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Fri, 4 Dec 2026 23:25:52 +0000
+Received: from davidAhead.localdomain (unknown [10.8.0.44])
+	by mail.aheadcomputing.com (Postfix) with ESMTP id E5CF28002A;
+	Fri,  4 Dec 2026 15:25:50 -0800 (PST)
+From: "David E. Garcia Porras" <david.garcia@aheadcomputing.com>
+To: opensbi@lists.infradead.org
+Cc: Anup Patel <anup@brainfault.org>,
+	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>,
+	"David E. Garcia Porras" <david.garcia@aheadcomputing.com>
+Subject: [PATCH] lib: sbi: dbtr: release all triggers on hart warm start
+Date: Fri,  4 Dec 2026 16:25:38 -0700
+Message-ID: <20261204232538.736152-1-david.garcia@aheadcomputing.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Fri, 04 Dec 2026 14:53:33 +0800
-Message-Id: <DNBR15CDZULW.3N7LAQ5UAN95J@pigmoral.tech>
-Subject: Re: [PATCH 4/4] platform: generic: anlogic: Add DR1V90
-From: "Junhui Liu" <junhui.liu@pigmoral.tech>
-To: "Zhuxu Ran" <zhuxu_ran@zohomail.com>, <opensbi@lists.infradead.org>
-X-Mailer: aerc 0.22.0
-References: <20261202-dr1v90-non-cacheable-wip-v1-0-f0b131e4a207@zohomail.com> <20261202-dr1v90-non-cacheable-wip-v1-4-f0b131e4a207@zohomail.com>
-In-Reply-To: <20261202-dr1v90-non-cacheable-wip-v1-4-f0b131e4a207@zohomail.com>
-X-ZohoMailClient: External
+MIME-Version: 1.0
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BD5:EE_|PH3PPF1FBAA73E0:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9318ae50-f87f-40e5-8b53-08df525df040
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|11063799006|6133799003|261009223027099003|55112099003|18002099003|10067099003|56012099006|261022075727099003|261021123027099003|261028144727099003|261021121427099003|261026140227099003|261102123227099003|261102124527099003|261022105027099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info: pmu0VAwQ43z7R3jIarep7mgm9dRIMF+DqiJ0yCrg/OtxN2DUPPUavGOCmYrttij6BG3fccZ65LOqISQdLw8+DSBZ6BvoMJCVnnvOTC8aHIKo3WSYPivnOAPH9FIMOQ0abZ/MEAPNooH55mIS32grE3XfXkgZOWZmGhVtp5SwakeKMuZ23mzvqq117PfDqeCYGffTLbdPDijctPoQrE5NfeFIuWTBdZNno77ydHXwtcRDBIMzRvAaASvNIEITRUQu4KToAJEqvn1TsD02zR19aQXtEuq3SEVNx0/qvSwqhorH0Of1bLkaSq/PC1HqprKt+1Y2FkwkeUp0ljkIYx/1oPaR+2JJ9155RmzXp2b8VRRJ+IoFCkvWjAED0CO7J3BBc//gmuTXMyuWKnkB8YNgJoare0Y0XweM5l9DlKLo/SchxV/u13TJST/+jw+syCL2ryv95yFMs8WyYxLnZeQ+EWXkv2lxeSy83485DljDI2eEuEZlnOtQHyoiNMrETFwGuyw8pY18HxXd5UpWyZCvykdnKl0VuYnmj/1+GRMECy+jR/UkaXgcp6Rh19ZdanAATCp2AsYvojhbhA8YGYpFqKB6BPiMOEZ783xvzG4Uid0+fm/i/zMXw7P0aQl0rK0ZkK1SBipUFGK4aCYVNjl7fqVglgZ0cwDtV6zEjmTxYkjMvJW9PrDlNzr9heah4Gk4ZQ7HYuI1+wS4BvzqhK/ahg==
+X-Forefront-Antispam-Report: CIP:50.45.236.54;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.aheadcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(55112099003)(18002099003)(10067099003)(56012099006)(261022075727099003)(261021123027099003)(261028144727099003)(261021121427099003)(261026140227099003)(261102123227099003)(261102124527099003)(261022105027099003)(261026121527099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: 7SE8Q6XtFxdU2vDRdzawwFMVO6WTDaLmEP13/d06eXSJzxWs0vuOa5GVDXzQTrYCPUbqNkUycmHFc6hFRS4QhSiFhXeJcYuF3X5kiCSewjaIu7xFYwA90NYrKYmJ41t7qVo/+lSpungO6SyNlWaTAn3FO5I0pG9O3hpC/cKWryc50uE90LhRvREIf00LlNxX6C5FHV8nVwVB+0Jewc1IsQsVm4Hxye+cKyHa7Dnfbz89e7pD3a4KeL9r3sUr5zfTxePkgpOdtDGY4LJiC7Bm7HolrwCRLt4z/cTWU8czKOirb//sdeiSvvF8NqGzrUUxzT2lSpKe9+IIm6BzsVZkFJIK1TV4w1UwV5myliSQ7p/kB0n2lX994mDhVjBbqYGPo2UabObc7Zxc+Bq89lqA4jw1m7Eb+enb0kLzbaLWTUlMZ30CrUI9HxeQbMdET7Yy
+X-OriginatorOrg: aheadcomputing.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 23:25:52.4612
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9318ae50-f87f-40e5-8b53-08df525df040
+X-MS-Exchange-CrossTenant-Id: 53cf747c-7b8f-4d06-8b1e-b22383a3fabf
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53cf747c-7b8f-4d06-8b1e-b22383a3fabf;Ip=[50.45.236.54];Helo=[mail.aheadcomputing.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-BN3PEPF00022BD5.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3PPF1FBAA73E0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_225355_827838_5A790A9C 
-X-CRM114-Status: GOOD (  33.33  )
+X-CRM114-CacheID: sfid-20261204_152603_989577_A972403B 
+X-CRM114-Status: GOOD (  14.11  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -70,522 +119,114 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/opensbi>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "opensbi" <opensbi-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Zhuxu,
+On a hart warm start (HSM HART_STOP followed by HART_START),
+sbi_dbtr_init() skips the trigger probe. It disables the shared
+memory and sets available_trigs back to total_trigs, but it keeps
+every trigger of the previous supervisor instance MAPPED in the
+trigger state and armed in tdata1/tdata2/tdata3.
 
-On Wed Dec 2, 2026 at 10:30 PM CST, Zhuxu Ran wrote:
-> Add initial support for Anlogic DR1V90 SoC, including clock source
-> selection, cache initialization, and non-cacheable DMA PMA setup from
-> device tree /reserved-memory nodes. Also merge ACLINT M-mode region
-> and enable single firmware region to fit within 8 hardware PMP entries.
->
-> Signed-off-by: Zhuxu Ran <zhuxu_ran@zohomail.com>
-> ---
->  platform/generic/Kconfig            |   4 +
->  platform/generic/anlogic/dr1v90.c   | 402 ++++++++++++++++++++++++++++++++++++
->  platform/generic/anlogic/objects.mk |   8 +
->  platform/generic/configs/defconfig  |   1 +
->  4 files changed, 415 insertions(+)
->
-> diff --git a/platform/generic/Kconfig b/platform/generic/Kconfig
-> index f7ae5f0e..02090f7a 100644
-> --- a/platform/generic/Kconfig
-> +++ b/platform/generic/Kconfig
-> @@ -47,6 +47,10 @@ config PLATFORM_ANDES_QILAI
->  	select ANDES_SBI
->  	default n
->  
-> +config PLATFORM_ANLOGIC_DR1V90
-> +	bool "Anlogic DR1V90 support"
-> +	default n
-> +
->  config PLATFORM_ESWIN_EIC770X
->  	bool "ESWIN EIC770X support"
->  	default n
-> diff --git a/platform/generic/anlogic/dr1v90.c b/platform/generic/anlogic/dr1v90.c
-> new file mode 100644
-> index 00000000..ee08a157
-> --- /dev/null
-> +++ b/platform/generic/anlogic/dr1v90.c
-> @@ -0,0 +1,402 @@
-> +/*
-> + * SPDX-License-Identifier: BSD-2-Clause
-> + *
-> + * Copyright (c) 2026 Zhuxu Ran <zhuxu_ran@zohomail.com>
-> + */
-> +
-> +#include <libfdt.h>
-> +#include <nuclei/nuclei.h>
-> +#include <platform_override.h>
-> +#include <sbi/riscv_asm.h>
-> +#include <sbi/riscv_barrier.h>
-> +#include <sbi/riscv_io.h>
-> +#include <sbi/sbi_console.h>
-> +#include <sbi/sbi_csr_detect.h>
-> +#include <sbi/sbi_domain.h>
-> +#include <sbi/sbi_error.h>
-> +#include <sbi_utils/fdt/fdt_helper.h>
-> +
-> +#define CCM_SUEN_ENABLE		(CCM_SUEN_UEN | CCM_SUEN_SEN |			\
-> +				 CCM_SUEN_UINVEN | CCM_SUEN_SINVEN |		\
-> +				 CCM_SUEN_UINVLEN | CCM_SUEN_SINVLEN |		\
-> +				 CCM_SUEN_UWBALLEN | CCM_SUEN_SWBALLEN)
-> +#define CSR_CACHE_ENABLE	(MCACHE_CTL_IC_EN | MCACHE_CTL_IC_PF_EN |	\
-> +				 MCACHE_CTL_IC_CANCEL_EN | MCACHE_CTL_DC_EN)
-> +
-> +/* Timer unit */
-> +#define TIMER_ADDR		0x68030000
-> +
-> +#define TIMER_MTIMECTL_OFFSET	0xff8
-> +#define TIMER_MTIMECTL_CLKSRC	BIT(2)
-> +
-> +#define TIMER_MMODE_SIZE	0xd000
-> +#define TIMER_MMODE_ALIGN	0x1000
-> +
-> +static inline bool not_napot(unsigned long addr, unsigned long size)
-> +{
-> +	return ((size & (size - 1)) || (addr & (size - 1)));
-> +}
-> +
-> +static unsigned long read_mattri_base(unsigned int entry_id, bool *implemented)
-> +{
-> +	struct sbi_trap_info trap = { 0 };
-> +	unsigned long val = 0;
-> +
-> +	switch (entry_id) {
-> +	case 0:
-> +		val = csr_read_allowed(CSR_MATTRI0_BASE, &trap);
-> +		break;
-> +	case 1:
-> +		val = csr_read_allowed(CSR_MATTRI1_BASE, &trap);
-> +		break;
-> +	case 2:
-> +		val = csr_read_allowed(CSR_MATTRI2_BASE, &trap);
-> +		break;
-> +	case 3:
-> +		val = csr_read_allowed(CSR_MATTRI3_BASE, &trap);
-> +		break;
-> +	case 4:
-> +		val = csr_read_allowed(CSR_MATTRI4_BASE, &trap);
-> +		break;
-> +	case 5:
-> +		val = csr_read_allowed(CSR_MATTRI5_BASE, &trap);
-> +		break;
-> +	case 6:
-> +		val = csr_read_allowed(CSR_MATTRI6_BASE, &trap);
-> +		break;
-> +	case 7:
-> +		val = csr_read_allowed(CSR_MATTRI7_BASE, &trap);
-> +		break;
+The new supervisor instance did not install these triggers and does
+not know about them, but they still fire. Also, available_trigs no
+longer matches the MAPPED triggers:
+- TRIGGER_INSTALL of total_trigs triggers passes the count check
+  and then fails with SBI_ERR_FAILED.
+- TRIGGER_UNINSTALL of a stale trigger raises available_trigs above
+  total_trigs.
 
-I think this switch statement could be replaced with csr_read_num().
-You only need to put the CSR numbers in an array and access them by index.
-The same array could be shared by the read and write helpers.
+Release all triggers of the hart on a warm start: clear the hardware
+trigger with dbtr_trigger_clear() and reset the software state with
+sbi_trigger_init(), keeping the probed type mask and index. This
+matches other per-hart extensions (for example PMU), which also drop
+their configuration on a warm start.
 
-Regarding csr_read_allowed(), please see below.
+Move dbtr_trigger_clear() above sbi_dbtr_init() so that the new
+helper can use it.
 
-> +	default:
-> +		if (implemented)
-> +			*implemented = false;
-> +		return 0;
-> +	}
-> +
-> +	if (implemented)
-> +		*implemented = !trap.cause;
+Fixes: 97f234f15c96 ("lib: sbi: Introduce the SBI debug triggers extension support")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: David E. Garcia Porras <david.garcia@aheadcomputing.com>
+---
+ lib/sbi/sbi_dbtr.c | 43 +++++++++++++++++++++++++++++++------------
+ 1 file changed, 31 insertions(+), 12 deletions(-)
 
-I assume you added `implemented` because the number of MATTRI entries may
-vary between platforms (but up to a maximum of 8), so you use
-csr_read_allowed() to detect them dynamically?
-
-However, for a known hardware platform, the number of MATTRI entries is
-fixed. The platform could provide a constant to limit the number of
-entries accessed. That would allow both csr_read_allowed() and the
-`implemented` parameter to be omitted.
-
-> +
-> +	return trap.cause ? 0 : val;
-> +}
-> +
-> +static unsigned long read_mattri_mask(unsigned int entry_id, bool *implemented)
-> +{
-> +	struct sbi_trap_info trap = { 0 };
-> +	unsigned long val = 0;
-> +
-> +	switch (entry_id) {
-> +	case 0:
-> +		val = csr_read_allowed(CSR_MATTRI0_MASK, &trap);
-> +		break;
-> +	case 1:
-> +		val = csr_read_allowed(CSR_MATTRI1_MASK, &trap);
-> +		break;
-> +	case 2:
-> +		val = csr_read_allowed(CSR_MATTRI2_MASK, &trap);
-> +		break;
-> +	case 3:
-> +		val = csr_read_allowed(CSR_MATTRI3_MASK, &trap);
-> +		break;
-> +	case 4:
-> +		val = csr_read_allowed(CSR_MATTRI4_MASK, &trap);
-> +		break;
-> +	case 5:
-> +		val = csr_read_allowed(CSR_MATTRI5_MASK, &trap);
-> +		break;
-> +	case 6:
-> +		val = csr_read_allowed(CSR_MATTRI6_MASK, &trap);
-> +		break;
-> +	case 7:
-> +		val = csr_read_allowed(CSR_MATTRI7_MASK, &trap);
-> +		break;
-> +	default:
-> +		if (implemented)
-> +			*implemented = false;
-> +		return 0;
-> +	}
-> +
-> +	if (implemented)
-> +		*implemented = !trap.cause;
-> +
-> +	return trap.cause ? 0 : val;
-> +}
-
-Ditto.
-
-> +
-> +static bool write_mattri_base(unsigned int entry_id, unsigned long val)
-> +{
-> +	struct sbi_trap_info trap = { 0 };
-> +
-> +	switch (entry_id) {
-> +	case 0:
-> +		csr_write_allowed(CSR_MATTRI0_BASE, &trap, val);
-> +		break;
-> +	case 1:
-> +		csr_write_allowed(CSR_MATTRI1_BASE, &trap, val);
-> +		break;
-> +	case 2:
-> +		csr_write_allowed(CSR_MATTRI2_BASE, &trap, val);
-> +		break;
-> +	case 3:
-> +		csr_write_allowed(CSR_MATTRI3_BASE, &trap, val);
-> +		break;
-> +	case 4:
-> +		csr_write_allowed(CSR_MATTRI4_BASE, &trap, val);
-> +		break;
-> +	case 5:
-> +		csr_write_allowed(CSR_MATTRI5_BASE, &trap, val);
-> +		break;
-> +	case 6:
-> +		csr_write_allowed(CSR_MATTRI6_BASE, &trap, val);
-> +		break;
-> +	case 7:
-> +		csr_write_allowed(CSR_MATTRI7_BASE, &trap, val);
-> +		break;
-> +	default:
-> +		return false;
-> +	}
-> +
-> +	return !trap.cause;
-> +}
-
-Ditto. Use csr_write_num().
-
-> +
-> +static bool write_mattri_mask(unsigned int entry_id, unsigned long val)
-> +{
-> +	struct sbi_trap_info trap = { 0 };
-> +
-> +	switch (entry_id) {
-> +	case 0:
-> +		csr_write_allowed(CSR_MATTRI0_MASK, &trap, val);
-> +		break;
-> +	case 1:
-> +		csr_write_allowed(CSR_MATTRI1_MASK, &trap, val);
-> +		break;
-> +	case 2:
-> +		csr_write_allowed(CSR_MATTRI2_MASK, &trap, val);
-> +		break;
-> +	case 3:
-> +		csr_write_allowed(CSR_MATTRI3_MASK, &trap, val);
-> +		break;
-> +	case 4:
-> +		csr_write_allowed(CSR_MATTRI4_MASK, &trap, val);
-> +		break;
-> +	case 5:
-> +		csr_write_allowed(CSR_MATTRI5_MASK, &trap, val);
-> +		break;
-> +	case 6:
-> +		csr_write_allowed(CSR_MATTRI6_MASK, &trap, val);
-> +		break;
-> +	case 7:
-> +		csr_write_allowed(CSR_MATTRI7_MASK, &trap, val);
-> +		break;
-> +	default:
-> +		return false;
-> +	}
-> +
-> +	return !trap.cause;
-> +}
-
-Ditto.
-
-> +
-> +static inline bool is_pma_entry_implemented(unsigned int entry_id)
-> +{
-> +	bool implemented = false;
-> +
-> +	read_mattri_base(entry_id, &implemented);
-> +	return implemented;
-> +}
-
-With the entry count provided by the platform, this helper could also be omitted.
-
-> +
-> +static inline bool is_pma_entry_disable(unsigned int entry_id)
-> +{
-> +	return !(read_mattri_base(entry_id, NULL) & NUCLEI_PMA_ENA);
-> +}
-> +
-> +static void decode_pma_entry(unsigned int entry_id, unsigned long *start,
-> +			     unsigned long *size)
-> +{
-> +	unsigned long base_val, mask_val;
-> +
-> +	base_val = read_mattri_base(entry_id, NULL);
-> +	mask_val = read_mattri_mask(entry_id, NULL) & NUCLEI_PMA_ADDR_MASK;
-> +
-> +	*start = base_val & NUCLEI_PMA_ADDR_MASK;
-> +	*size = mask_val ? (mask_val & (~mask_val + 1)) : 0;
-> +}
-> +
-> +static bool has_pma_region_overlap(unsigned long start, unsigned long size)
-> +{
-> +	unsigned long _start, _size, _end, end;
-> +
-> +	end = start + size - 1;
-> +	for (unsigned int i = 0; i < NUCLEI_MAX_PMA_REGIONS; i++) {
-> +		if (!is_pma_entry_implemented(i) || is_pma_entry_disable(i))
-> +			continue;
-> +
-> +		decode_pma_entry(i, &_start, &_size);
-> +		if (!_size)
-> +			continue;
-> +		_end = _start + _size - 1;
-> +
-> +		if (MAX(start, _start) <= MIN(end, _end)) {
-> +			sbi_printf(
-> +				"ERROR %s(): %#lx ~ %#lx overlaps with PMA%u: %#lx ~ %#lx\n",
-> +				__func__, start, end, i, _start, _end);
-> +			return true;
-> +		}
-> +	}
-> +
-> +	return false;
-> +}
-> +
-> +static int dr1v90_pma_set(unsigned long addr, unsigned long size, u8 flags)
-> +{
-> +	unsigned long base_val, mask_val;
-> +	unsigned int entry_id;
-> +
-> +	if (size < NUCLEI_PMA_GRANULARITY || not_napot(addr, size) ||
-> +	    !(flags & NUCLEI_PMA_ENA))
-> +		return SBI_EINVAL;
-> +
-> +	if (has_pma_region_overlap(addr, size))
-> +		return SBI_EINVAL;
-> +
-> +	for (entry_id = 0; entry_id < NUCLEI_MAX_PMA_REGIONS; entry_id++) {
-> +		if (!is_pma_entry_implemented(entry_id))
-> +			continue;
-> +
-> +		if (is_pma_entry_disable(entry_id))
-> +			break;
-> +	}
-> +
-> +	if (entry_id == NUCLEI_MAX_PMA_REGIONS) {
-> +		sbi_printf("ERROR %s(): All PMA entries have run out\n",
-> +			   __func__);
-> +		return SBI_ENOSPC;
-> +	}
-> +
-> +	mask_val = ~(size - 1) & NUCLEI_PMA_ADDR_MASK;
-> +	base_val = (addr & NUCLEI_PMA_ADDR_MASK) |
-> +		   (flags & NUCLEI_PMA_FLAGS_MASK);
-> +
-> +	/* Nuclei PMA hardware requires writing MASK before BASE. */
-> +	if (!write_mattri_mask(entry_id, mask_val) ||
-> +	    !write_mattri_base(entry_id, base_val) ||
-> +	    read_mattri_base(entry_id, NULL) != base_val) {
-> +		sbi_printf("ERROR %s(): Failed to set MATTRI%u\n",
-> +			   __func__, entry_id);
-> +		return SBI_EINVAL;
-> +	}
-> +
-> +	return 0;
-> +}
-
-The above functions are common to Nuclei platforms. Could you move them
-into platform/generic/nuclei/nuclei_pma.c and add a NUCLEI_PMA Kconfig
-option selected by PLATFORM_ANLOGIC_DR1V90?
-
-> +
-> +static int dr1v90_pma_setup_from_fdt(const void *fdt)
-> +{
-> +	int parent, subnode, index, rc;
-> +	uint64_t addr, size;
-> +
-> +	if (!fdt)
-> +		return SBI_EINVAL;
-> +
-> +	parent = fdt_path_offset(fdt, "/reserved-memory");
-> +	if (parent < 0)
-> +		return 0;
-> +
-> +	fdt_for_each_subnode(subnode, fdt, parent) {
-> +		if (!fdt_node_is_enabled(fdt, subnode))
-> +			continue;
-> +
-> +		if (fdt_node_check_compatible(fdt, subnode, "shared-dma-pool"))
-> +			continue;
-> +
-> +		if (!fdt_getprop(fdt, subnode, "no-map", NULL))
-> +			continue;
-> +
-> +		for (index = 0;
-> +		     fdt_get_node_addr_size(fdt, subnode, index,
-> +					    &addr, &size) == 0;
-> +		     index++) {
-> +			if (!size)
-> +				continue;
-> +
-> +			rc = dr1v90_pma_set((unsigned long)addr,
-> +					    (unsigned long)size,
-> +					    NUCLEI_PMA_ENA |
-> +					    NUCLEI_PMA_TYPE_NC);
-> +			if (rc)
-> +				return rc;
-> +		}
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int dr1v90_early_init(bool cold_boot)
-> +{
-> +	int rc;
-> +
-> +	rc = generic_early_init(cold_boot);
-> +	if (rc)
-> +		return rc;
-> +
-> +	if (cold_boot) {
-> +		/* For the Timer m-mode region */
-> +		rc = sbi_domain_root_add_memrange(TIMER_ADDR, TIMER_MMODE_SIZE,
-> +						  TIMER_MMODE_ALIGN,
-> +						  (SBI_DOMAIN_MEMREGION_MMIO |
-> +						   SBI_DOMAIN_MEMREGION_M_READABLE |
-> +						   SBI_DOMAIN_MEMREGION_M_WRITABLE));
-> +		if (rc)
-> +			return rc;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int dr1v90_final_init(bool cold_boot)
-> +{
-> +	void *mtimectl = (void *)(TIMER_ADDR + TIMER_MTIMECTL_OFFSET);
-> +	u32 val;
-> +	int rc;
-> +
-> +	if (cold_boot) {
-> +		/* Configure non-cacheable DMA regions before enabling cache */
-> +		rc = dr1v90_pma_setup_from_fdt(fdt_get_address());
-> +		if (rc)
-> +			return rc;
-> +
-> +		/* Select core_aon_clk as clock source */
-> +		val = readl(mtimectl);
-> +		writel(val | TIMER_MTIMECTL_CLKSRC, mtimectl);
-> +
-> +		/* Enable cache */
-> +		mb();
-> +		csr_write(CSR_MCACHE_CTL, CSR_CACHE_ENABLE);
-> +		mb();
-
-Are these barriers required by the hardware? I couldn't find such a
-requirement in the Nuclei ISA manual. Could you explain why they are
-needed, or drop them otherwise?
-
-> +
-> +		/* Enable CCM operations in S/U mode */
-> +		csr_write(CSR_CCM_SUEN, CCM_SUEN_ENABLE);
-> +	}
-> +
-> +	return generic_final_init(cold_boot);
-> +}
-> +
-> +static bool dr1v90_single_fw_region(void)
-> +{
-> +	return true;
-> +}
-> +
-> +static int dr1v90_platform_init(const void *fdt, int nodeoff,
-> +				const struct fdt_match *match)
-> +{
-> +	generic_platform_ops.early_init = dr1v90_early_init;
-> +	generic_platform_ops.final_init = dr1v90_final_init;
-> +	generic_platform_ops.single_fw_region = dr1v90_single_fw_region;
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct fdt_match anlogic_dr1v90_match[] = {
-> +	{ .compatible = "anlogic,dr1v90" },
-> +	{ /* sentinel */ },
-> +};
-> +
-> +const struct fdt_driver anlogic_dr1v90 = {
-> +	.match_table	= anlogic_dr1v90_match,
-> +	.init		= dr1v90_platform_init,
-> +};
-> diff --git a/platform/generic/anlogic/objects.mk b/platform/generic/anlogic/objects.mk
-> new file mode 100644
-> index 00000000..23b5da84
-> --- /dev/null
-> +++ b/platform/generic/anlogic/objects.mk
-> @@ -0,0 +1,8 @@
-> +#
-> +# SPDX-License-Identifier: BSD-2-Clause
-> +#
-> +# Copyright (c) 2026 Zhuxu Ran <zhuxu_ran@zohomail.com>
-> +#
-> +
-> +carray-platform_override_modules-$(CONFIG_PLATFORM_ANLOGIC_DR1V90) += anlogic_dr1v90
-> +platform-objs-$(CONFIG_PLATFORM_ANLOGIC_DR1V90) += anlogic/dr1v90.o
-> diff --git a/platform/generic/configs/defconfig b/platform/generic/configs/defconfig
-> index 750ad5a9..d6e832e9 100644
-> --- a/platform/generic/configs/defconfig
-> +++ b/platform/generic/configs/defconfig
-> @@ -1,6 +1,7 @@
->  CONFIG_PLATFORM_ALLWINNER_D1=y
->  CONFIG_PLATFORM_ANDES_AE350=y
->  CONFIG_PLATFORM_ANDES_QILAI=y
-> +CONFIG_PLATFORM_ANLOGIC_DR1V90=y
->  CONFIG_PLATFORM_ESWIN_EIC770X=y
->  CONFIG_PLATFORM_METANOIA_MT2824=y
->  CONFIG_PLATFORM_OPENHWGROUP_ARIANE=y
-
--- 
-Best regards,
-Junhui Liu
-
+diff --git a/lib/sbi/sbi_dbtr.c b/lib/sbi/sbi_dbtr.c
+index c97e625f..63721bb1 100644
+--- a/lib/sbi/sbi_dbtr.c
++++ b/lib/sbi/sbi_dbtr.c
+@@ -229,6 +229,33 @@ static inline void sbi_free_trigger(struct sbi_dbtr_trigger *trig)
+ 	hart_state->available_trigs++;
+ }
+ 
++static void dbtr_trigger_clear(struct sbi_dbtr_trigger *trig)
++{
++	if (!trig || !(trig->state & RV_DBTR_BIT_MASK(TS, MAPPED)))
++		return;
++
++	csr_write(CSR_TSELECT, trig->index);
++	csr_write(CSR_TDATA1, 0x0);
++	tdata_write_safe(CSR_TDATA2, 0x0);
++	tdata_write_safe(CSR_TDATA3, 0x0);
++}
++
++/*
++ * Release all triggers of the hart, in software and in hardware. Used on
++ * a warm start, where the new supervisor instance did not install them.
++ */
++static void dbtr_hart_triggers_reset(struct sbi_dbtr_hart_triggers_state *hs)
++{
++	struct sbi_dbtr_trigger *trig;
++	u32 i;
++
++	for (i = 0; i < hs->total_trigs; i++) {
++		trig = &hs->triggers[i];
++		dbtr_trigger_clear(trig);
++		sbi_trigger_init(trig, trig->type_mask, trig->index);
++	}
++}
++
+ int sbi_dbtr_init(struct sbi_scratch *scratch, bool coldboot)
+ {
+ 	struct sbi_trap_info trap = {0};
+@@ -259,8 +286,11 @@ int sbi_dbtr_init(struct sbi_scratch *scratch, bool coldboot)
+ 	sbi_dbtr_disable_shmem(hart_state);
+ 
+ 	/* Skip probing triggers if already probed */
+-	if (hart_state->probed)
++	if (hart_state->probed) {
++		/* Warm start: do not keep triggers of the previous instance */
++		dbtr_hart_triggers_reset(hart_state);
+ 		goto _probed;
++	}
+ 
+ 	for (i = 0; i < RV_MAX_TRIGGERS; i++) {
+ 		csr_write_allowed(CSR_TSELECT, &trap, i);
+@@ -552,17 +582,6 @@ static void dbtr_trigger_disable(struct sbi_dbtr_trigger *trig)
+ 	csr_write(CSR_TDATA1, trig->tdata1);
+ }
+ 
+-static void dbtr_trigger_clear(struct sbi_dbtr_trigger *trig)
+-{
+-	if (!trig || !(trig->state & RV_DBTR_BIT_MASK(TS, MAPPED)))
+-		return;
+-
+-	csr_write(CSR_TSELECT, trig->index);
+-	csr_write(CSR_TDATA1, 0x0);
+-	tdata_write_safe(CSR_TDATA2, 0x0);
+-	tdata_write_safe(CSR_TDATA3, 0x0);
+-}
+-
+ static int dbtr_trigger_supported(unsigned long type)
+ {
+ 	switch (type) {
+--
+2.43.0
 
 -- 
 opensbi mailing list
