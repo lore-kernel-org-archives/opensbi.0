@@ -2,90 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1840E606A33B
-	for <opensbi@archiver.kernel.org>; Tue,  8 Dec 2026 00:29:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E77606A32F
+	for <opensbi@archiver.kernel.org>; Tue,  8 Dec 2026 00:29:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DyqoWYC9;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=TQ9jAfsv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JzQySOC2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=jMACagHY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WooCGNGVVadS07PCffPo7Ev64dKYWDwP0B7eiRKqaPY=; b=DyqoWYC9xkwW7GN/Af52xe9jBS
-	0TCo1wIUpCk50o2nEz6h8AGRLPISGp/gwPHLGbr9LQ5bpZEOtNl452VHNBIYosEfBYfExUkLSOY/O
-	9oXfgsK70PxP3s5yFk8wHtgNkckQiTwQSBAhQhOX35BKu9lL+IivLkeYgQSrcpcJSs0jQCsvlhZMh
-	499rdHNEIQwKRGsZuJfpUg/0tIZ/gnBeFfjYMF17tmhRBCMwDRHRIyrM+6PsoMIPWTHR0L6VtGqae
-	myAm+JrX5UKXTZ2UUDpxg1JwbPb3xcoN5VkAdKYfgUpM4g+I3dF51+P07rCuweVNxeZLJDMWaBCUV
-	SesqL/iw==;
+	bh=LjCnWoFk2/P3nf9/lKICxFQSAqy6eDEE0zLNl2WyGcY=; b=JzQySOC2MiAOtWl6r4S9w3+5xL
+	QnTuwUoELr7zMMmHY1Ir2dL1eatqhRbf1JktWg75vCHZiWC+bRZsvYRcg8JFji4TR6kQx1c4p8XbH
+	lGWsP4T3RhbZAvu+VA58qkWUDJKBWGcz9wTTh7yu1D/w+ru+Hyd+w/yq0TvNO0lPWDnggwg7D9L0x
+	3tIzkwurwuiBqTLRAorSJYfOx+l/A4hIwHsPjXbf4+UBqiCKyOuhY/knYipCoNOIVVreYldVqtOgG
+	i8FQZFDt5FAxAJSRywJ2Tjd5jezQEfpNTk9vtOO/38WI+xIr3K5aZlklOGqxFSqlO4nf5VeVlFxSO
+	QCAGhz8A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaj4l-00000007p43-1VX3;
-	Tue, 08 Dec 2026 00:28:59 +0000
+	id 1xaj4o-00000007p5e-37yK;
+	Tue, 08 Dec 2026 00:29:02 +0000
 Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaj4k-00000007p3U-0L6D
+	id 1xaj4k-00000007p3h-1zPy
 	for opensbi@lists.infradead.org;
 	Tue, 08 Dec 2026 00:28:59 +0000
-Received: by mail-dy1-x1329.google.com with SMTP id 5a478bee46e88-3874cf36e63so6077639eec.0
-        for <opensbi@lists.infradead.org>; Mon, 07 Dec 2026 16:28:57 -0800 (PST)
+Received: by mail-dy1-x1329.google.com with SMTP id 5a478bee46e88-386c336eab8so463394eec.0
+        for <opensbi@lists.infradead.org>; Mon, 07 Dec 2026 16:28:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1796689737; x=1797294537; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jK6OUWv4WTh4kBrQyEA3kDoE6EU94xV4MxNtzRv0ta0=;
-        b=TQ9jAfsvG50aL0b03/WMmv0gFcfrgYWTDCJe67BEPnv1Ops5hMqYYR9WA8b9xQBtaz
-         w2vpz4p/m5l++ZUWg0wdg+fec0wbR2k3VQmyHksClDHJ1VMI63w54RpENhXZIwvbcZAT
-         IA/HmKsmgi9QlM9IiwTpjOmib/ME3nIZ5yV+1APIHPpZlU/vPXaYHUHLEJsWf2+HnDOm
-         h4FcfQyl4q4fEfxZkY4xyea74Lw6eMu11e18NzNnhcx/4/C9N9mdZvJXVC0wjG6Hcs4U
-         1FT9wWoigRdOq2wfA8g6fawfybFyY2M77+we2zyuOK7WrFF2ZQikD1I63GWsEgFl9j0f
-         RxHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796689737; x=1797294537;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=sifive.com; s=google; t=1796689738; x=1797294538; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jK6OUWv4WTh4kBrQyEA3kDoE6EU94xV4MxNtzRv0ta0=;
-        b=z2uYe2ssQXN2j0HShImWD4bNX66yew2EzvJ14fAJjwB3214Yb9150EQ7P5Uzb3+S4O
-         cy+U2UMisZQz57ElZwq4RMa94Acv5uUBiEn85hGxSt0vJMwvfKD0A2quPjSauCe0In0P
-         CMbo4WeefMSXVb2LFKGYKuoAmNxCi9kSNM38XkI7AG3UkpOduqGhxiYxTP6uskH2ntUE
-         riazG9lllCAqoPMiB72t8GIkY1gVjIH9ZByu2i3+QsfiNmxqsLS/1HPOONdL/oMWqARr
-         1sNCRpoUUGz8jKMhIms5u+ps76JRmzMNeSJNJitrgEhR2Kt5QTO8abwxFSQlA5dSLUvO
-         NatA==
-X-Gm-Message-State: AB4q+uE1e+4+s1GP5gM1gC3GZ1FXURsLaMyyVGg8K4YslDbHHEJApPLD
-	pMjtvKTworLKEmXSC9c4i8sYm9lW5rI2xphqdoPlI1TLFdevAWny5cJuDzqiKh3rCpqTLYS+kM3
-	PsMfC/9mBd1Hl3Avx47GarINf7o6PZ2QYbmNsII34VJ901JFKpheJAGBk7u3KZToHlWPuqYc8AR
-	RIs71EwOTqOxT4LE87I9A1xMibwbgnCH8UiBMMeVbW0ATzweBNtUCsW20=
-X-Gm-Gg: AZFdTZc3TK9wKJnU7Qaf03LaCSHBLdeaP21UnWA061R6/8D4bP+c7RkRD2x6Zgs2jzj
-	1NHI7VhqRDctSYPc27mXKG3s2ZotZmUXWRK521wPtksgFjbMIAM4f1uplJb7SkQRxk2uPgVmC+2
-	eqXKPSClhRf10xM7iOjbxInUEQsY2v7LgkRKRj0IWUAD8zwmOSJkjGGt4naTG5F0etDwRZV9iB5
-	UQQPwMqH860el/J1aWN+g2yJek4/fFFRHJeO7k4xVCHi0pyzFGdMK6qslGsAwxHkDKOElu0PWuj
-	f9QSMTx6xn0lJd85NW23hqaJc5QLa0hxIzMHD6f2gWtT3IiOCxn0OVm5kWCz56Wt/LptprjJLZE
-	V994fyK5Md+j5OKeswTGFK5cu4ExJU3GWOWB5/9CMOEh3wllQMuE2Np4z3eZGFFIGmG6URsxvY0
-	o7rtlvYdyeV5vY1KYjG4+EiTlWwDsXNitzXUpvM9HgqyWrBJb7Vsb13MDD0vL23DfbF3fC8o1Ev
-	gjhEf58UbGLERmbAztvwsWHd/HZe5FoedAMUrr8lAq4d7xuPkvtQAGnG7UW2g5dkpjYrKgup/tX
-	ZgqM4lzZ/yNtOa+jbYIruMphzZeMtHrwL/uiVcUcrEZ1TfFzC/s=
-X-Received: by 2002:a05:693c:4150:20b0:386:a0d1:1b41 with SMTP id 5a478bee46e88-38752199c53mr13722385eec.34.1796689736477;
-        Mon, 07 Dec 2026 16:28:56 -0800 (PST)
+        bh=RpdVrWM3TDBldsGNZzSN9EkvLHcg9DwParL4g9BBx2A=;
+        b=jMACagHYPWHSyHFesKAPGD8pZakoIJBMPOG1ZN2+yvukiy5NZ0QQGWJgfW/WcztJZK
+         cgwWbCXVTT+H7LwfxO6519OxOto4OBaZsZLm8BniD/Pk95XTeZUksE0Iqr67yTChCCCi
+         8UOIdEbWho7WgD0Do8Mts8rbOyjbHBT1E3feS4XArJclIDvIr6J7r8iDso/TzmDqzB7J
+         ADFoHfH7IY3wR63z8B10kr8WV6pnnrA6ST22V5KSXDVklGJgKISx/6hQswmzOvKBcqZH
+         RXdMt/MtQFSyQJORvkyc0wnVHThZVVpG+3qDVLvKfSniwEuLnX/AUEfUvEymLPym6fHt
+         Pgdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796689738; x=1797294538;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RpdVrWM3TDBldsGNZzSN9EkvLHcg9DwParL4g9BBx2A=;
+        b=ENtveoO3GgUJyRkh9E9xYHEhkQkE6Z+vVQ5XcmB1qDNXQt1vYFO97eSjsW9n15id2D
+         1www7gkh8S48I12n9XJDhMVqko/SiE5vHnQVdbLnFZedBJvYz5UknmH2sSAWaEr+I66a
+         VsotpnWjosKn+8a+WqhKuWtBjhXiGvz6b7vgRn2RbFR+xIvCZFi/PDRXHI+Qm0VQ8CVJ
+         MNxVvmThzLSYhttAPsFZWcgecznvG0hn9BmZZ7yIZjoM+9/mZrkpfm/vUN2msgfZTgw1
+         Mmf2vGL/EBbSNnHYzH8m119LBfVm6aWLmDNTIEQcQ0AiyPaWsjNHcMMgPvoq5EP1heFJ
+         PItQ==
+X-Gm-Message-State: APuU4Z+adnOOM7uKAw+wMbGuF5hf/7NUXech1ZtMSQ2m4exTtgZy1abD
+	P4hXiR0hXKABhRZR6y8tkk9sHgvgJKX+pmZWx4rctL3nLkComel1J2jZRjKzoRoti0pWF1ut1Qn
+	rkjHGl/2ccpp6ldNjxFqtbjiPLiQeRdk9d1sEE7RHDTCRaBmhj+rggjifst9a5glo3GdQ59zali
+	TTKbBIip47MNuwgYtpErufOmJBaV5ajdHAcotXfFB9XT+Ft7mLidiIW7I=
+X-Gm-Gg: AZFdTZf5CgWg62ShW4dl5xtJWO3/f2APqPIRrli2XeCk+3nSPSCUmya4sSgxx/HQQFu
+	R57/2vl4oIbugW4OzfcAUc/RE3HlaawLDntmRNB29LcCNDHfTvSWQQDqohnFw5VKMClfUzEbYHO
+	Er/mtW7h5BjHG8rA2/tiTZ5MVSsygG1EgvVqgoDC8wjsdBip+eJFTC4uEvkxlJEOJ5pvlgzOFp+
+	gkhb4yZaiPPhDHB/DzzLE0BPbU92BL+hPMlKyIRDzx6zYf5wCfqrBfdmAasMO4XCtkJ+V16Yb+l
+	bWNBXLlfrGU+mBePTTTPU+4noxm/Kb/+19VBzGp57BUlhNI1D5DWkWPx9Yl6nJX6G31YjEWEueY
+	1rVq3RErxeRremR23u5dZJSLJ+g82IHf0ZjvYhl6eD88qwE7oAMJTIoRtAqYNCu8NX3WIAArYV+
+	RywCzyYBlULtRhKwt0Y99Obv0LY5qn9AYmzrJaAg+htx7snM9MjPYqx1oBhCch4q5SKG9lZ+xLM
+	O5FaKb2ceLJbvYaPyo6GFCkJaAfCN7Ciy21idp2NmYJvsnmjsx+M7v5K4aQlA60mjPckeo9FTaE
+	tIrtMivAQgKB9jOaVyHzjz4HHD7ePNRMxmexcHxrNoBgA7CO674=
+X-Received: by 2002:a05:7300:c01a:10b0:386:b076:a940 with SMTP id 5a478bee46e88-389ac0d06e6mr1210459eec.26.1796689737421;
+        Mon, 07 Dec 2026 16:28:57 -0800 (PST)
 Received: from sw06.internal.sifive.com ([4.53.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm53795680eec.21.2026.12.07.16.28.55
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm53795680eec.21.2026.12.07.16.28.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 16:28:56 -0800 (PST)
+        Mon, 07 Dec 2026 16:28:57 -0800 (PST)
 From: Samuel Holland <samuel.holland@sifive.com>
 To: opensbi@lists.infradead.org
 Cc: Samuel Holland <samuel.holland@sifive.com>
-Subject: [PATCH 0/5] lib: sbi_heap: Fixes and support for growing heaps
-Date: Mon,  7 Dec 2026 16:28:46 -0800
-Message-ID: <20261208002855.4002960-1-samuel.holland@sifive.com>
+Subject: [PATCH 1/5] lib: sbi_heap: Read all information with the heap locked
+Date: Mon,  7 Dec 2026 16:28:47 -0800
+Message-ID: <20261208002855.4002960-2-samuel.holland@sifive.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208002855.4002960-1-samuel.holland@sifive.com>
+References: <20261208002855.4002960-1-samuel.holland@sifive.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_162858_129434_624E1E23 
-X-CRM114-Status: UNSURE (   8.69  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261207_162858_516139_230406E9 
+X-CRM114-Status: GOOD (  13.26  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -99,40 +101,159 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/opensbi>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "opensbi" <opensbi-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The main motivation here is to support reclaiming memory used during
-cold boot as heap memory, but the patches here should be worth
-considering even if we do not do that. Smmpt is another motivation for
-dynamically sized heaps. Patch 1 fixes an existing data race. Patch 2
-keeps sbi_heap_init_new() from breaking the assumptions of the heap
-algorithm (but nothing calls this function yet). The rest are cleanup
-and new functionality.
+sbi_boot_print_general() is called after wake_coldboot_harts(), so it
+runs in a multi-threaded context. Since hpctrl->resv can be modified by
+alloc_nodes() during an allocation, both sbi_heap_used_space_from() and
+sbi_heap_reserved_space_from() have a potential data race.
 
+Since all of the information gathering functions are called together, we
+can avoid additional locking overhead by returning all four metrics from
+one function.
 
-Samuel Holland (5):
-  lib: sbi_heap: Read all information with the heap locked
-  lib: sbi_heap: Ensure backing memory is always aligned
-  lib: sbi_heap: Remove sbi_heap_control::base
-  lib: sbi_heap: Handle sbi_heap_alloc_new() allocation failure
-  lib: sbi_heap: Add support for growing heaps
+Fixes: 8dcd1448e71f ("lib: sbi_heap: Allocate list nodes dynamically")
+Signed-off-by: Samuel Holland <samuel.holland@sifive.com>
+---
 
- include/sbi/sbi_heap.h      |  40 +++++--------
- lib/sbi/sbi_heap.c          | 113 ++++++++++++++++++++++--------------
- lib/sbi/sbi_init.c          |  10 ++--
- platform/generic/platform.c |   5 +-
- 4 files changed, 91 insertions(+), 77 deletions(-)
+ include/sbi/sbi_heap.h | 33 ++++++++++-----------------------
+ lib/sbi/sbi_heap.c     | 26 ++++++++++----------------
+ lib/sbi/sbi_init.c     | 10 ++++++----
+ 3 files changed, 26 insertions(+), 43 deletions(-)
 
+diff --git a/include/sbi/sbi_heap.h b/include/sbi/sbi_heap.h
+index a4b3f0c6..dd9ed514 100644
+--- a/include/sbi/sbi_heap.h
++++ b/include/sbi/sbi_heap.h
+@@ -15,6 +15,14 @@
+ /* Opaque declaration of heap control struct */
+ struct sbi_heap_control;
+ 
++/** A snapshot of information about a heap's size and usage */
++struct sbi_heap_info {
++	unsigned long size;
++	unsigned long resv;
++	unsigned long used;
++	unsigned long free;
++};
++
+ /* Global heap control structure */
+ extern struct sbi_heap_control global_hpctrl;
+ 
+@@ -68,29 +76,8 @@ static inline void sbi_free(void *ptr)
+ 	return sbi_free_from(&global_hpctrl, ptr);
+ }
+ 
+-/** Amount (in bytes) of free space in the heap area */
+-unsigned long sbi_heap_free_space_from(struct sbi_heap_control *hpctrl);
+-
+-static inline unsigned long sbi_heap_free_space(void)
+-{
+-	return sbi_heap_free_space_from(&global_hpctrl);
+-}
+-
+-/** Amount (in bytes) of used space in the heap area */
+-unsigned long sbi_heap_used_space_from(struct sbi_heap_control *hpctrl);
+-
+-static inline unsigned long sbi_heap_used_space(void)
+-{
+-	return sbi_heap_used_space_from(&global_hpctrl);
+-}
+-
+-/** Amount (in bytes) of reserved space in the heap area */
+-unsigned long sbi_heap_reserved_space_from(struct sbi_heap_control *hpctrl);
+-
+-static inline unsigned long sbi_heap_reserved_space(void)
+-{
+-	return sbi_heap_reserved_space_from(&global_hpctrl);
+-}
++/** Get size and usage information for a given heap area */
++void sbi_heap_get_info(struct sbi_heap_control *hpctrl, struct sbi_heap_info *info);
+ 
+ /** Initialize heap area */
+ int sbi_heap_init(struct sbi_scratch *scratch);
+diff --git a/lib/sbi/sbi_heap.c b/lib/sbi/sbi_heap.c
+index cda124a4..da596ce4 100644
+--- a/lib/sbi/sbi_heap.c
++++ b/lib/sbi/sbi_heap.c
+@@ -217,29 +217,23 @@ void sbi_free_from(struct sbi_heap_control *hpctrl, void *ptr)
+ 	spin_unlock(&hpctrl->lock);
+ }
+ 
+-unsigned long sbi_heap_free_space_from(struct sbi_heap_control *hpctrl)
++void sbi_heap_get_info(struct sbi_heap_control *hpctrl, struct sbi_heap_info *info)
++	MUST_NOT_HOLD(&hpctrl->lock)
+ {
++	unsigned long free = 0;
+ 	struct heap_node *n;
+-	unsigned long ret = 0;
+ 
+ 	spin_lock(&hpctrl->lock);
+-	sbi_list_for_each_entry(n, &hpctrl->free_space_list, head)
+-		ret += n->size;
+-	spin_unlock(&hpctrl->lock);
+ 
+-	return ret;
+-}
++	sbi_list_for_each_entry(n, &hpctrl->free_space_list, head)
++		free += n->size;
+ 
+-unsigned long sbi_heap_used_space_from(struct sbi_heap_control *hpctrl)
+-	NO_THREAD_SAFETY_ANALYSIS
+-{
+-	return hpctrl->size - hpctrl->resv - sbi_heap_free_space();
+-}
++	info->size = hpctrl->size;
++	info->resv = hpctrl->resv;
++	info->used = hpctrl->size - hpctrl->resv - free;
++	info->free = free;
+ 
+-unsigned long sbi_heap_reserved_space_from(struct sbi_heap_control *hpctrl)
+-	NO_THREAD_SAFETY_ANALYSIS
+-{
+-	return hpctrl->resv;
++	spin_unlock(&hpctrl->lock);
+ }
+ 
+ int sbi_heap_init_new(struct sbi_heap_control *hpctrl, unsigned long base,
+diff --git a/lib/sbi/sbi_init.c b/lib/sbi/sbi_init.c
+index 16dd79d7..5281d3ca 100644
+--- a/lib/sbi/sbi_init.c
++++ b/lib/sbi/sbi_init.c
+@@ -81,6 +81,7 @@ static void sbi_boot_print_general(struct sbi_scratch *scratch)
+ 	const struct sbi_system_suspend_device *susp_dev;
+ 	const struct sbi_cppc_device *cppc_dev;
+ 	const struct sbi_platform *plat = sbi_platform_ptr(scratch);
++	struct sbi_heap_info heap_info;
+ 
+ 	if (scratch->options & SBI_SCRATCH_NO_BOOT_PRINTS)
+ 		return;
+@@ -131,12 +132,13 @@ static void sbi_boot_print_general(struct sbi_scratch *scratch)
+ 	sbi_printf("Firmware RW Size            : %d KB\n",
+ 		   (u32)((scratch->fw_size - scratch->fw_rw_offset) / 1024));
+ 	sbi_printf("Firmware Heap Offset        : 0x%lx\n", scratch->fw_heap_offset);
++	sbi_heap_get_info(&global_hpctrl, &heap_info);
+ 	sbi_printf("Firmware Heap Size          : "
+ 		   "%d KB (total), %d KB (reserved), %d KB (used), %d KB (free)\n",
+-		   (u32)(scratch->fw_heap_size / 1024),
+-		   (u32)(sbi_heap_reserved_space() / 1024),
+-		   (u32)(sbi_heap_used_space() / 1024),
+-		   (u32)(sbi_heap_free_space() / 1024));
++		   (u32)(heap_info.size / 1024),
++		   (u32)(heap_info.resv / 1024),
++		   (u32)(heap_info.used / 1024),
++		   (u32)(heap_info.free / 1024));
+ 	sbi_printf("Firmware Scratch Size       : "
+ 		   "%d B (total), %d B (used), %d B (free)\n",
+ 		   SBI_SCRATCH_SIZE,
 -- 
 2.56.1
 
-base-commit: d0139edf3168bb63df9b2a499e9031a1a8edd65e
-branch: up/heap-dynamic
 
 -- 
 opensbi mailing list
