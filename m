@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B64606A31A
-	for <opensbi@archiver.kernel.org>; Thu, 10 Dec 2026 05:26:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3667B606A31D
+	for <opensbi@archiver.kernel.org>; Thu, 10 Dec 2026 08:06:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3v9UpFfn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o7GAWSx9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k5iOc9Co;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=ZQbRWVK6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,76 +14,77 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nwqtE5Ca8uvsbxjBmeVhNtoiGGDCwopqPYg0N15Xwp8=; b=3v9UpFfnAFi7gOkAvu8CnIBeC6
-	gaFUtPNa0ixzzZD+8q0wjOIbVcsHYPqXYarNStKwZWVM8pvC2Cox+TpewExLVkqXu8ENzuisQ7iP5
-	9PBSTHXJdsq6jWP/nVH0fUUIPGUlhhkmy4Vw+foZ51u+suI8RpVPN0qhzsq4KuNIz+zZXnp6bI8/N
-	a10rss2jlxw1gZJmA6yh54ZJNjHvxTFlTrGHOuwH40r2LFpPL4YtYU+JUkOHKMeZCmlbNm7hy5MwH
-	JX/4Ut1NScRm0ZtMvuC5Gn4NOQza/BiSbB6y/pySG4MBx+DGAHGhHTbK/H2DgFOI8MdY9CuxXnoOj
-	yOQJCJmQ==;
+	bh=LBdD2dQ53ROWtxsAaw102jEVL2KtjbAwsMWhfma9EOk=; b=k5iOc9CojI1Nl6sif8RWog+MOm
+	p2occoG+wwdFy5yCNq6NAw0MZvLjVRBq3tP/tLR7G9pWu9FL/2wnOX0ui9cl5nhBXA1Fl44v50oXN
+	iJf+Zpbo41TQVp81PxItcNUHLGuGaTR3tRgIHTgJZh5maNlcBP5CQpcKRoz5WzdAeZgqVNfz2kPvv
+	oX9fy5Xns7FeWXS0nOh2t8LrqSIWgukIkTcuFtHrPbFWPf1e7tT9dn8e4bgPyO/5qnuKwRvNNFcn9
+	2ngG6FsLG3e9EoEroQ2Q7tZxzXR/sFbDsCTKxirv16v8vWhhsEtiAnw6gbpHJFBlMHrCBjNgp/f0X
+	9xg4yFSg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbWg4-0000000Dtlw-1vxh;
-	Thu, 10 Dec 2026 05:26:48 +0000
-Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
+	id 1xbZAh-0000000E67q-3I1K;
+	Thu, 10 Dec 2026 08:06:35 +0000
+Received: from mail-pl1-x632.google.com ([2607:f8b0:4864:20::632])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbWg1-0000000DtlV-1CXr
+	id 1xbZAf-0000000E67N-0O0z
 	for opensbi@lists.infradead.org;
-	Thu, 10 Dec 2026 05:26:46 +0000
-Received: by mail-dy1-x1335.google.com with SMTP id 5a478bee46e88-38699cf08dfso335695eec.1
-        for <opensbi@lists.infradead.org>; Wed, 09 Dec 2026 21:26:44 -0800 (PST)
+	Thu, 10 Dec 2026 08:06:34 +0000
+Received: by mail-pl1-x632.google.com with SMTP id d9443c01a7336-2f07a960666so16305715ad.1
+        for <opensbi@lists.infradead.org>; Thu, 10 Dec 2026 00:06:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796880404; x=1797485204; darn=lists.infradead.org;
+        d=sifive.com; s=google; t=1796889992; x=1797494792; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jN0BStPm19oMeEur3pbsAOFS47FKt7TwOHMWL25kF9o=;
-        b=o7GAWSx9AlYzHSHUA5gBh2TUDx5AkREcEjfevY3SjOU7ckCQ15FqJZxEdVHb3Kg5Ke
-         G31Yg+MP4/HIVMYTVsQ/XDuC6N84LVxno9NScKOytu4t9EiVexwwmv92XksoI3M1ZIHx
-         FYmMSyZ0iFKzUXqxc9gUhCOHTWiF8K6TlWvyov9OeZlhSp0Ttfr3x1IsTeNwqSDWJSEG
-         B/Yn9FYEkxTu4YdZCnKGenE4a6bd9ZcM0iQZpko/dRn4eC0ncwPtHdWqNW9cXEmDIXSe
-         WPqK64u8RwMTieS6TLoSo+Ryc+kuAPAe/9R+wiNno7lptyLfXO46KlkpkRDyS0x8UIOM
-         OysA==
+        bh=pV4I69MkaFid81uGNYQCFe9sPDXgdNng9gusPN6CMuo=;
+        b=ZQbRWVK6mI1aky+76kmH5zhbL5CqlD677kewm7zERlFbyHLBsbpdXGqZI8RAVQ9s69
+         tzAaNoxhXHOYAIcYOZ2EW9JUKD0xgrp3QD81xQ8WcFTaffp8t9VVan5sznAWTHDG6GvR
+         WWU8izkG9ErSOUfBBN0ifiH0PhjvhMPRY/38fKY1XhfdyiaAFVaG4IOPb0o6xp1HRViU
+         GPSHgtCVBzYcBnEHUARcFo+V5LOSB4BK2rRACxcSbsnWfC8G+27p53kwA/TkRUtA/auP
+         JPtBZm537C9RkyfE4Q+d3OG/UcpTpBFAHMBH3ZBQ3NaeuuHsklyGOIGielIPJQLbovhg
+         dHHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796880404; x=1797485204;
+        d=1e100.net; s=20260707; t=1796889992; x=1797494792;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jN0BStPm19oMeEur3pbsAOFS47FKt7TwOHMWL25kF9o=;
-        b=Ty9zZLd/yoAA5phqeKRFqMra+yEw1RMrJ7a+iMcIGmdZB8ys7UGd2SqSeZERHy9Wa9
-         1oTKF0mI1YS2DC1RryzQN7c18T7KclL3ULW75qmyk3WNdBznXKH1YY3aH8pb+Ly+agIf
-         JQl2OZGx5rcw9umO/zfb2qlw3QQ/0/gNoGuzBMndpbG/CC542w6oPLBE7o3U3JqasAlP
-         V/kJ2BfDyk+0ouJGaXRJK1wXaCEfFR8TfWwN0up69nvbBbmzu896D1i0MqZndmXygAxe
-         kivYXX3khrzMrXbks8jZLHWyB5lf3DQnU/8NWW3QzenzSIZu+ZUyWic9qJMYY6E7lRIF
-         g5Ag==
-X-Gm-Message-State: AB4q+uEOx6v3Qtv+SPixW+2QQGEw3cXEQc5FlwjDz3kcdHw7gv7xI/qz
-	lrQuWpNWuY5FlBgGvudjuoPmf4MJgVyT2Joed3oenZl5JUnNIWJZ+n7a08a7TA==
-X-Gm-Gg: AZFdTZeloihh05qRdM33FFGVRhwxtXJZcCOlpaKT9rJJ8IISyikalY9LnO83PA5iF5b
-	2btgp6FdWk+x+CoLOG0esgBjx0haYHdfQIVwsh8qhuC6vX/pcmXJLBwlEj6WzYiPSQC/LmPwGbd
-	/Q2lPjPS0j4COccqFz1Fh9D0pwDhBp4Qavz5VaVfT91APh27meEvZihZDqTqs5RTVJjPRL98uE0
-	tZ95iATqY1+JVr0KKK9HELygWSVjAHl+Tz/oIIU3M3dF8NksZp1vUvvNs9uWhSeBc9xo8v3+jYM
-	Y72crh7cVSYAWIkljJzup8S4EhKp+WMGX8okkVGSvDvIEWW5wgq+68f296DAmRXly/o+vg6m8Ww
-	GrZ4s29S/vuvSvA2qlCsVrnXMv4O4Py2I+qqgq1NDGLbDoTsN+o8FzL6SoqStpbYsGxzSjINylg
-	V7MUl093MKrS04dMrVttkYPG2DTKM+hHoFgT0f3kUMxEFjBTixM183FbkEVTU3u05lLChBFEaSv
-	1/eKjrJrJxNwEhYHIsKZgF4BzM1zEVZagSbuwLbRrlwnrdGAefhFkWAdo43pCEj3w9Qzva/yvlh
-	Of5pm21kdOnw54BlY7t7MIx0taXsjrm3+VA4dap0qX92k8BbWgxNv1jlIosuFekjUMf67eyJFIS
-	XJNxFAJ/xzc8=
-X-Received: by 2002:a05:7300:e910:b0:386:b99:8ff9 with SMTP id 5a478bee46e88-389bc40a53fmr4694181eec.40.1796880403841;
-        Wed, 09 Dec 2026 21:26:43 -0800 (PST)
-Received: from localhost.localdomain (109.42.148.210.bf.2iij.net. [210.148.42.109])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef98d97sm15806231eec.18.2026.12.09.21.26.42
+        bh=pV4I69MkaFid81uGNYQCFe9sPDXgdNng9gusPN6CMuo=;
+        b=PYkRXf1oQtWAaz4Dw65kyFd7+nVI5ZdUj3DPnZa3ZePhfNhUUPmMcqE1sKxGDKZ2Tj
+         NP9lBFJiiRcIXHxYRB/Spy7LJbZcQwIuy+8q8y8gtYAmDjaxDxj1u7t/PuYJYU2Krt51
+         Q7wNsdfVZ3X6Pzn6c5WIRYPRVo0yCf7s1rli54Snr2OH883NB3so5OgtGZ+/pX0tHOIb
+         uYsfNVtj2yKzBJv3xTboI5gzn6U3tZZpTOJYkjTKLpCClnpE8clsoyTDIl6U/E92Utmb
+         vVpJ7VmkH3WK54jv+mwqOlvXi/cAdZZswGMp/ZEFAVKJGnW+/VoYlnKVAyXOIFYbjDal
+         0ZHw==
+X-Gm-Message-State: AB4q+uHltnl50rwaZ0a+dShsms+tkg7Q6MxZlR2lJCAQRMy1uEDlsR54
+	0HmxxOVtF337/jd/9xusJu0P5I9Spax2S3DDR87rX5GZ3PyoQBDaNh9CIUhJpoA1S5f9c4pRcrf
+	3ovxiZWIPxj/uTGW3vzhlHriozUOHmEw0UFDtZoBUbTkzLw2E6/0Fe4yjiwHg2tQBdttZMY+co8
+	mSJzPXgEYpR4a7XkV0vxP9AiWlnSVqAdItjTYr8oRFMrM42hmrKZw=
+X-Gm-Gg: AZFdTZcShT3y5n9L7jaSMfSwom7CdBT1nwFm1Vko4MIYga6+EYvT2AdLGLQ9P4/EfOr
+	LpiJ4UKLu3Vn6U96mkFBRC2NQizuhTXLDiyyI8FvCalmCxltH4o164v1hWTriN4BDCH+UYa5uRA
+	82dzJChwgp/O+nuaDuFdIQZNHr6XEbYzuNBC2M1amEaYVi8z8lk/QV57fsk8OvH2LN0JdBP9Vjs
+	ai34dcGCSQAOezwGx0eui+hmfSD46zKE8Cbr64FKRU0oZISaNq2/tVc7kY2f8H+EP2en7aUQGGV
+	RmLFs8/hikzz0CAVSMCKpcp39kstEneEmvauxz2umOaQXP1FMTbViX+dAYv2W4w3AQL7yRHf8B3
+	G5O79NCDBtNkM/g7/BjsjqXnkBjQDsXpgvrZrGYzREOozo0ZSkvZm4FinudnRPoLnhv6yW5QW3A
+	q5QOP5bfSURZlUkoSr8ydm8eV1NFecfbxLoLrm6//aE8taNfExASPLCyvkSm7ybQ6eRsiuTot29
+	mKMArrGU2TGaPE9tZIQ3nTi6CIZw46G1peDsv/tcOF7slTbFFfb6R9uxM51W8Rl3N8q5j6bSoVZ
+	Zdu1KLrD/4/FqGPUYxfBJS81NtQ=
+X-Received: by 2002:a17:903:3c2e:b0:2ed:21fb:e764 with SMTP id d9443c01a7336-2f42c3ebd72mr54294655ad.16.1796889991707;
+        Thu, 10 Dec 2026 00:06:31 -0800 (PST)
+Received: from localhost ([136.226.240.181])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4683eb31esm4625375ad.65.2026.12.10.00.06.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 21:26:43 -0800 (PST)
-From: Naoya Hatta <dalance@gmail.com>
+        Thu, 10 Dec 2026 00:06:31 -0800 (PST)
+From: Yu-Chien Peter Lin <peter.lin@sifive.com>
 To: opensbi@lists.infradead.org
-Cc: Naoya Hatta <dalance@gmail.com>
-Subject: [PATCH] lib: htif: make the custom tohost/fromhost pointers volatile
-Date: Thu, 10 Dec 2026 14:26:36 +0900
-Message-Id: <20261210052636.458733-1-dalance@gmail.com>
-X-Mailer: git-send-email 2.29.2
+Cc: Yu-Chien Peter Lin <peter.lin@sifive.com>
+Subject: [PATCH] lib: sbi_domain: check target domain in add_memregion()
+Date: Thu, 10 Dec 2026 16:06:23 +0800
+Message-Id: <20261210080623.3570938-1-peter.lin@sifive.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_212645_329777_6BE9D0C1 
-X-CRM114-Status: GOOD (  11.98  )
+X-CRM114-CacheID: sfid-20261210_000633_487416_0FE19957 
+X-CRM114-Status: GOOD (  11.62  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -97,49 +98,47 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/opensbi>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "opensbi" <opensbi-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the HTIF base comes from the device tree (ucb,htif0 with reg),
-tohost and fromhost are accessed through htif_tohost and htif_fromhost,
-which point to non-volatile memory. htif_system_reset() only stores
-through them in an endless loop and never reads them back, so the
-compiler may drop the stores as dead. GCC 16 does: the custom path is
-compiled to a branch to itself, the reset request never reaches the
-host, and the system hangs instead of powering off.
+add_memregion() takes a target domain, but the duplicate check still
+iterates over the root domain's regions. This is a leftover from when
+the function only operated on root. Check the target domain instead.
 
-The default path is unaffected because the tohost and fromhost
-variables are already volatile. Make the custom pointers point to
-volatile memory as well.
+No functional change for root callers, since
+sbi_domain_root_add_memrange() passes &root as the target domain.
 
-Fixes: 6dde43584f18 ("lib: utils/sys: Extend HTIF library to allow custom base address")
-Signed-off-by: Naoya Hatta <dalance@gmail.com>
+Fixes: c4f098bfa316 ("lib: sbi_domain: Allow adding memrange to a particular domain from drivers")
+Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
 ---
- lib/utils/sys/htif.c | 4 ++--
+ lib/sbi/sbi_domain.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/utils/sys/htif.c b/lib/utils/sys/htif.c
-index 1360613c..f9a0044f 100644
---- a/lib/utils/sys/htif.c
-+++ b/lib/utils/sys/htif.c
-@@ -53,8 +53,8 @@ volatile uint64_t tohost
- volatile uint64_t fromhost
- 	__attribute__((section(".htif"))) GUARDED_BY(&htif_lock);
+diff --git a/lib/sbi/sbi_domain.c b/lib/sbi/sbi_domain.c
+index f92ebc2f..a234affa 100644
+--- a/lib/sbi/sbi_domain.c
++++ b/lib/sbi/sbi_domain.c
+@@ -833,12 +833,12 @@ static int add_memregion(struct sbi_domain *dom, const struct sbi_domain_memregi
+ 		return SBI_EINVAL;
  
--static uint64_t *htif_fromhost PT_GUARDED_BY(&htif_lock) = NULL;
--static uint64_t *htif_tohost PT_GUARDED_BY(&htif_lock)	 = NULL;
-+static volatile uint64_t *htif_fromhost PT_GUARDED_BY(&htif_lock) = NULL;
-+static volatile uint64_t *htif_tohost PT_GUARDED_BY(&htif_lock)	  = NULL;
- static bool htif_custom = false;
+ 	/* Check whether compatible region exists for the new one */
+-	sbi_domain_for_each_memregion(&root, nreg) {
++	sbi_domain_for_each_memregion(dom, nreg) {
+ 		if (is_region_compatible(reg, nreg))
+ 			return 0;
+ 	}
  
- static int htif_console_buf GUARDED_BY(&htif_lock);
+-	/* Append the memregion to root memregions */
++	/* Append the memregion to domain memregions */
+ 	nreg = &dom->regions[memregs_count];
+ 	sbi_memcpy(nreg, reg, sizeof(*reg));
+ 	memregs_count++;
 -- 
-2.29.2
+2.43.7
 
 
 -- 
