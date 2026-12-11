@@ -2,76 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 057D1606A31A
-	for <opensbi@archiver.kernel.org>; Fri, 11 Dec 2026 16:26:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE531606A31A
+	for <opensbi@archiver.kernel.org>; Fri, 11 Dec 2026 16:26:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=szaa94wY;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EmwSI5+/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QlD2jN5k;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G1oMzarz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=I3vD4PR2VY2BJXlXLBot3qayAzAswFFdqnG5SEiyDM0=; b=szaa94wYIsLQpe15JkO20V971e
-	1VBdTAj+UJ3hY/PQ2xTb+540y/kZxlDh61mCFf8eWZkhRIXWfYtf7cIyuAxLTe3WERf3MS65Cw5yW
-	C3SXiu76XY0soWQRHHlfVsSauwHySPeKhNTMt5sLC7qEdbdStdir/poMs9GEFsjBnC1UMPNF13XS5
-	IOo+42LvcetDsLBx8hOmEcYwl/ZOv/fHMcJp2KAbDjPamHRDdkDvwc1Phz6q4KNMDhs+NDSaoKtkO
-	XBwlSa8J4wUTUmd8Vc9zW+2ZkLA/mvcoqndVT7VZg28liM8Sux53lW++ZAJ4TUP3mNlm6Vg02xDYo
-	S6UC40Ug==;
+	bh=xafrsHXI+iHvy8bs7bi69dtyeOWw8Ww9DSEAYg6foBg=; b=QlD2jN5kulVim2EaxtsDpQjEZI
+	9GeCHnvVi8CaV2yc6Mqhe5TSO6NuBJJwI8DZI7NHbUhBLoYYjiJwcpT2l0TD40HzI0BSY0Zj0Q9nR
+	iEBsvrfD0SkVXT3pdVGet1kMolaHp4gd1aZLOPhWB8iWyqQBB4gvV4BzayjJ2AfJFD5ndAkRmEB/o
+	eRxD6HD28by3v8XRkrAz9E1MRPF6ZnTh5WsGo7Vv4wldhC+s4MmCgchpTCcAfArdEH8xXl0MbpMG3
+	iUwW/vjfyz4Bh1Y2Y8yV0ilYMpLMJlXj5FwWnK/QrqPAkRjM+o/j3pfzqMTma+zCI/utPAy8uSB1y
+	BgM0APYA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3SB-00000001J6i-0nfE;
-	Fri, 11 Dec 2026 16:26:39 +0000
-Received: from mail-qk1-x729.google.com ([2607:f8b0:4864:20::729])
+	id 1xc3SD-00000001J7e-1A1h;
+	Fri, 11 Dec 2026 16:26:41 +0000
+Received: from mail-qk1-x72c.google.com ([2607:f8b0:4864:20::72c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3S8-00000001J5E-4113
+	id 1xc3SB-00000001J6J-00U7
 	for opensbi@lists.infradead.org;
-	Fri, 11 Dec 2026 16:26:38 +0000
-Received: by mail-qk1-x729.google.com with SMTP id af79cd13be357-94959217274so124515685a.0
-        for <opensbi@lists.infradead.org>; Fri, 11 Dec 2026 08:26:36 -0800 (PST)
+	Fri, 11 Dec 2026 16:26:40 +0000
+Received: by mail-qk1-x72c.google.com with SMTP id af79cd13be357-93f20b304c0so82045185a.3
+        for <opensbi@lists.infradead.org>; Fri, 11 Dec 2026 08:26:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797006395; x=1797611195; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rdDmvrkpRIDle/5gcDfre4NO8IHujyLNqGVnPzIXNBE=;
-        b=EmwSI5+/jAejtUf00smKf9qFbrM0kZLXhc8Q1qNo3z2sOmE1JigpTBAaryFWxR5RNd
-         oVYkQceprZ0izPIHWcNsWVDi83LqQwupd3TSmXsrs2VAtCrtSXNSkxI7CFr5xI6uztRK
-         cDl3xxDlE9H/jU22X43S+m0bLeEtWxlrBIqw+LlTwh+3JTSEeXCd0j0CJIdOpOdgaoKx
-         IWrUyxQNwFQt+mNQqLAyPnzfXxvgXAI7Mtlq25gMMjRypelZgcJSJhkUEwUa0LLYQvjK
-         uvOi0BaPOL4T6/RG04AIRpTGn9NDCm7Z2Idr6das9He4esWc/oMeMVll0J40PKyhmKqJ
-         QdGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006395; x=1797611195;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797006398; x=1797611198; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rdDmvrkpRIDle/5gcDfre4NO8IHujyLNqGVnPzIXNBE=;
-        b=079HlA7YxqRA3NfsGQLmasbfLvgAowpW7YmR7kLS9ArJVPo+iObJeWGvWcIvjExWb6
-         TsSsQHW87JRwabwZRTAaV9RvaDjxCPyGQiE+qZBKvzz+vAAjCadAwsG0AEbroNECGdrc
-         lOtYS73mnduVAGEZSELr7NmLqlY7D8NoqkJ2K6AHd2bMnw9G5K42ske1FbFlOWh7QCCu
-         w2/p8xE1Al0Mrnw9Wf88wfR3Ico4FDkxWTWAJrOMgQfXd8WhVN/0HhVRUDuQuoFStvSl
-         HeLHuLNbSN5MIU/Ydok4ozTYe1gOb/LaQt/1nCNxnk+K5ROb89/FOtSWtLD3SZgna4aT
-         fd5A==
-X-Gm-Message-State: APuU4Z8qUZtAwc8o6gAdtCFG03I7CaaomDftPVglfbI/P7uR6IkdaDrC
-	69BU1+rCVGkCHUzke4iK3wPYrjIkp6xFX1by/llRoUm+Acu9VVo5CtLJopu3/Q==
-X-Gm-Gg: AZFdTZcoRK+eGqVTQc3CS5EtFnjoi0iKt+d+11u6seulXnV0mHVMGcvHgIUrN0PYbMG
-	ziRVdrfpJTvs/Wj1ks5fdAc028sq0khJYGd9sn2Ui9K87gMCqjs81LrjIcqEwVZ4UuBC+30vaHZ
-	6gNOXwtGGLWOM8pVdpFmubNcT8vz5nzj2voagksM5cvkQT5R613HQQT6Evkt67f9whu9CTQCCTJ
-	RwtCh4pxD98+9gpk0t9sbqq896wMd7UjkP08FCP63WnWGwK3EN2iq/Dnm5EFcn+M5KE2Gc2q503
-	Xv7gCwy+P61RR0KK45VGkCaFK6dH+A5P/OIxZpva0sTfSmclofLGax4bU3KX0y5fq0fbmfvH66Y
-	4EITJQ7mHj/FYdu5s1WjonT/qBmiXz//yMLun7Ni49FyzqNOILeDRt5wqyIWquYc915/Pet1p1x
-	yK2+N9rxWq4NH9OFY/z9bd/UXB0OAtZGKrYf+yIKN4s2hE/uocJ+7je8shPXFk1g9K3qiLOGqG8
-	jfIv9vMBIwfHhq1AXBebg8qpVE0F3v9s0toN0y6Zaf2beMYp/+VGxxRxvPA24oPUMeidcHCkIva
-	uLJfGUBmrPTaLkRCRwMNsTb70/x3rqU810VkpF7HUmwXL9g1BVwXRC/8sx97/Lu6LoaA5pY9NYl
-	okea7UP6UdCpB5d2CghwUaCwGXId3Oa2tDs++t0VzhBDF9sDTugFh6AeE
-X-Received: by 2002:a05:620a:44c8:b0:944:d7b:e7a with SMTP id af79cd13be357-94ae6f046f7mr486179985a.52.1797006395058;
-        Fri, 11 Dec 2026 08:26:35 -0800 (PST)
+        bh=clg6UqLa26/9pOp/Q5RCSz6vsHHGQ0BgVS2fGTsI6zc=;
+        b=G1oMzarzh27l/iP1rD09ym0OBnAuE8RVEDoCF+cRkcLv1/ARIdnAFDHF1gJ24utzvs
+         l7Xo9ju40d8C3bd182hmT+z+M+R+3ONgXiImtOvHwNCrlnGQGQVwwt5d7XpI3XnjHgLu
+         G5/Yn1A8NotYA/nvpvkttejX896LDt7jMNoAJWBK92/O1H4XJ1woU0NAT+g7aq16kCtI
+         ut0ES2VRC6yGdmeIChxLI/A/r4WizCuvRFuxd3yEnqngx+oBVPG2kDUJPI3raWJX8Hup
+         zKhSkVPuBYfGtmOD3+tla9/gj1uqBIjmZkyxyV6jK4sy1yzrx0q0x6qCFw3o8NobOI3w
+         VTUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797006398; x=1797611198;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=clg6UqLa26/9pOp/Q5RCSz6vsHHGQ0BgVS2fGTsI6zc=;
+        b=fL1/OP5B/9m0x2vkQRMIZGO/hMEJ7oxaxRtw4wT1ETVB557EPWCeWPLipWhtrD6/LQ
+         20p9X5vQkeSLmVr+sZD3B9vV46zpReJ+XJjiOfKHIqNJGIKau54WLjmAp7X3WwOhJHx4
+         tWHp1wbp9DMa1AczN4Du5yEEzHxiEaUE8vvSXVrJKJ9qkKda314Hl8QaexPZ14q0TytV
+         ckWmBviY3KPeCzZT+8A1aaibTw60aop7En4d8lfGaDjXsig3BMOc9+jO/k6Q1Uidg3HA
+         bdEGaP//WZCt9GmyVGFVtlSsB/WDyxo2nI14/EjJyPYQ1rtlSnG3gGgP9FuwtUyKkVhs
+         J50w==
+X-Gm-Message-State: APuU4Z9qayE1KLGZrXLakyPB/eLXulLuyfeoplB1tb+BqQ1g/nlbUfO+
+	JcpMCWYubbr1HnJDIvEE7c2YeKbNIfnscrDugoALM7rrfPxOuC4ILPYB0EKSUA==
+X-Gm-Gg: AZFdTZcpHVIfiLtn2mx+2GPcJd+BCiprMIlqdDdh40ZqZm1xmpr9dAn4fFuq3mfUNZr
+	iRNgvKZSRTzdmHXcBS7L1BKwdYIwQtNLHD2afsz9go2vamka6wsaZsQdkurmeyiEP5npkkYx8tv
+	zB2k7mI6fXMQR3rnEuETI+1Lbikg1xlOtSvs33g55IrFMvykC7aShugJgxZr3ooE5ATo3It6NEO
+	938GV+FagpnR1v0WQLu3ApjdEDL3mMY3BUmRIxf/m2YAyrzl/U0NwDn065WUttXTMsJgdEGsMCi
+	HRPlob940hx27vGukyN3yFQtxTI0K2pvwxS5+vQNd+RoDmlqoxGxewkM4iTNPiXPNAwf7FFaiOj
+	Rr1Yhv0QxAs5GlSlPj94czDl6v9Kx3l3xnBqDmPLE3Hbn64F4PQQRc7M1Wdb04OSyPIAMzwZTeH
+	sgWgAsSOm2yJX+tysjUbYzNaNl40TRWwcgIoxXP6p+acNFP19vKPp8lQtnto8+y8ArU9AijabSw
+	G0ojKCfsmhz2v9CogUPD+Wi0kReVs612qid3PL+v/YbnlZTAN8y7SooOja2vmPakcbskP0cc+IW
+	njO/xwta2pEhWw5TiboL16GBT5WxPbg4opykHyFhN1Kpd1J3ErE5jXNr1FVSLjMDykeps6gr78L
+	8AddR7jYkGBAHyRtFJwHfIXW3K/QqTDf7lZyHbdwgix/gWBMj73HZwjlt
+X-Received: by 2002:a05:620a:3945:b0:93e:8614:bbe7 with SMTP id af79cd13be357-94ae6a84b73mr471208485a.12.1797006397759;
+        Fri, 11 Dec 2026 08:26:37 -0800 (PST)
 Received: from ubuntu.localdomain (bras-base-mankon0407w-grc-23-65-95-109-35.dsl.bell.ca. [65.95.109.35])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4be1aafsm267141885a.9.2026.12.11.08.26.34
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4be1aafsm267141885a.9.2026.12.11.08.26.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:26:34 -0800 (PST)
+        Fri, 11 Dec 2026 08:26:37 -0800 (PST)
 From: Raymond Mao <raymondmaoca@gmail.com>
 To: opensbi@lists.infradead.org
 Cc: anup@brainfault.org,
@@ -81,15 +82,17 @@ Cc: anup@brainfault.org,
 	robin.randhawa@sifive.com,
 	samuel.holland@sifive.com,
 	peter.lin@sifive.com
-Subject: [PATCH v4 0/7] Add WorldGuard support with SiFive WG checker
-Date: Fri, 11 Dec 2026 11:26:18 -0500
-Message-Id: <20261211162625.47298-1-raymondmaoca@gmail.com>
+Subject: [PATCH v4 1/7] lib: utils: fdt: match domain node names exactly
+Date: Fri, 11 Dec 2026 11:26:19 -0500
+Message-Id: <20261211162625.47298-2-raymondmaoca@gmail.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261211162625.47298-1-raymondmaoca@gmail.com>
+References: <20261211162625.47298-1-raymondmaoca@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_082637_009776_9F40F0E7 
-X-CRM114-Status: GOOD (  11.99  )
+X-CRM114-CacheID: sfid-20261211_082639_050049_D3F1D899 
+X-CRM114-Status: GOOD (  10.40  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,100 +109,59 @@ Sender: "opensbi" <opensbi-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Raymond Mao <raymond.mao@riscstar.com>
 
-This series adds WorldGuard support according to the wgchecker2 DT
-binding proposal from SiFive [1] with QEMU virt integration.
+Match the complete domain node name during device-tree fixup instead
+of accepting a prefix match. Check that the node name is available
+before comparing it, and remove an unused forward declaration.
 
-At boot, the generic platform code invokes a QEMU virt WorldGuard
-setup path which:
-- parses wgchecker2 checker instances and their provider partition@N
-  entries, rejecting overlapping partitions before programming any
-  checker;
-- selects NAPOT or TOR for each range, sharing TOR boundaries where
-  possible to reduce slot usage;
-- programs checker MMIO, verifies the slot registers, applies the
-  requested locks and prints the resulting slot layout and usage.
+Signed-off-by: Raymond Mao <raymond.mao@riscstar.com>
+---
+ include/sbi_utils/fdt/fdt_domain.h | 3 ---
+ lib/utils/fdt/fdt_domain.c         | 3 ++-
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
-Checker programming is provider-driven. The checker rules are set up
-once at cold boot. During domain transitions, the existing Worlds hart
-protection backend switches the hart's WID state without reprogramming
-the checkers.
-
-Changes since v3:
-- Rebase on the RISC-V Worlds support now in OpenSBI. Use wid and
-  widdeleg directly under the domain nodes instead of hw-isolation;
-  drop the duplicate CSR definitions and per-domain WID handling.
-- Rework slot allocation for the single-slot peripheral, disjoint
-  peripheral ranges and partitioned DRAM cases. On QEMU, a TOR rule
-  can start at the decoded end of the preceding NAPOT rule, so the
-  three DRAM partitions in the test configuration use three slots.
-- Separate the domain node name fix from the scalar FDT helpers. Add
-  QEMU virt documentation and hart protection SBIUNIT tests.
-
-Patch 6 is included for test reproduction only and is not intended for
-merging.
-
-Tested with:
-- QEMU riscv-wg-v4-260821 [2] with 'worlds=on', CONFIG_SBIUNIT=y
-  and the merged WorldGuard test DTB. The boot, denied-store and
-  domain-switch tests passed with both unlocked and locked slots.
-  The multi-slot checker's fixed-end TOR case is covered by a slot
-  planning test, not by an end-to-end MMIO test on this QEMU model.
-
-[1] dt-bindings: riscv: Add RISC-V Worlds and SiFive WorldGuard DT
-    bindings
-    https://lore.kernel.org/linux-devicetree/20260812122131.1534906-1-peter.lin@sifive.com/
-[2] https://github.com/cwshu/qemu/tree/riscv-wg-v4-260821
-
-Raymond Mao (7):
-  lib: utils: fdt: match domain node names exactly
-  lib: utils: fdt: add scalar property parsing helpers
-  platform: generic: add WorldGuard checker support
-  test: add generic hart protection SBIUNIT plumbing
-  docs: platform: document QEMU virt WorldGuard testing
-  [NOT-FOR-UPSTREAM] platform: virt: add WorldGuard test overlay
-  platform: virt: add WorldGuard SBIUNIT tests
-
- docs/platform/qemu_virt.md                    |  31 +
- include/sbi/sbi_hart_protection_test.h        |  35 +
- include/sbi/sbi_unit_test.h                   |   7 +
- include/sbi_utils/fdt/fdt_domain.h            |   3 -
- include/sbi_utils/fdt/fdt_helper.h            |   6 +
- lib/sbi/objects.mk                            |   3 +
- lib/sbi/sbi_hart_protection_test.c            | 119 +++
- lib/sbi/sbi_hart_protection_testlib.c         | 115 +++
- lib/sbi/tests/sbi_unit_test.c                 |  15 +-
- lib/utils/fdt/fdt_domain.c                    |   3 +-
- lib/utils/fdt/fdt_helper.c                    |  38 +
- .../generic/include/qemu_virt_worldguard.h    |  19 +
- platform/generic/include/wgchecker.h          | 106 +++
- platform/generic/include/worldguard.h         |  16 +
- platform/generic/objects.mk                   |   4 +
- platform/generic/platform.c                   |  15 +-
- .../generic/virt/qemu-virt-wg-overlay.dts     | 196 ++++
- .../generic/virt/qemu_virt_wgchecker_test.c   | 533 +++++++++++
- platform/generic/virt/qemu_virt_worldguard.c  |  46 +
- platform/generic/wgchecker.c                  | 855 ++++++++++++++++++
- platform/generic/worldguard.c                 |  24 +
- 21 files changed, 2179 insertions(+), 10 deletions(-)
- create mode 100644 include/sbi/sbi_hart_protection_test.h
- create mode 100644 lib/sbi/sbi_hart_protection_test.c
- create mode 100644 lib/sbi/sbi_hart_protection_testlib.c
- create mode 100644 platform/generic/include/qemu_virt_worldguard.h
- create mode 100644 platform/generic/include/wgchecker.h
- create mode 100644 platform/generic/include/worldguard.h
- create mode 100644 platform/generic/virt/qemu-virt-wg-overlay.dts
- create mode 100644 platform/generic/virt/qemu_virt_wgchecker_test.c
- create mode 100644 platform/generic/virt/qemu_virt_worldguard.c
- create mode 100644 platform/generic/wgchecker.c
- create mode 100644 platform/generic/worldguard.c
-
+diff --git a/include/sbi_utils/fdt/fdt_domain.h b/include/sbi_utils/fdt/fdt_domain.h
+index a366b271..3dceeee0 100644
+--- a/include/sbi_utils/fdt/fdt_domain.h
++++ b/include/sbi_utils/fdt/fdt_domain.h
+@@ -15,8 +15,6 @@
+ 
+ #ifdef CONFIG_FDT_DOMAIN
+ 
+-struct sbi_domain;
+-
+ /**
+  * Iterate over each domains in device tree
+  *
+@@ -75,7 +73,6 @@ int fdt_domains_populate(const void *fdt);
+ 
+ static inline void fdt_domain_fixup(void *fdt) { }
+ static inline int fdt_domains_populate(const void *fdt) { return 0; }
+-
+ #endif
+ 
+ #endif /* __FDT_DOMAIN_H__ */
+diff --git a/lib/utils/fdt/fdt_domain.c b/lib/utils/fdt/fdt_domain.c
+index 295587b0..e1335f94 100644
+--- a/lib/utils/fdt/fdt_domain.c
++++ b/lib/utils/fdt/fdt_domain.c
+@@ -118,8 +118,9 @@ struct __fixup_find_domain_offset_info {
+ static int __fixup_find_domain_offset(void *fdt, int doff, void *p)
+ {
+ 	struct __fixup_find_domain_offset_info *fdo = p;
++	const char *name = fdt_get_name(fdt, doff, NULL);
+ 
+-	if (!strncmp(fdo->name, fdt_get_name(fdt, doff, NULL), strlen(fdo->name)))
++	if (name && !strcmp(fdo->name, name))
+ 		*fdo->doffset = doff;
+ 
+ 	return 0;
 -- 
 2.25.1
 
