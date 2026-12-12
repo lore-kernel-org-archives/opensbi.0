@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7EF8606A325
-	for <opensbi@archiver.kernel.org>; Sat, 12 Dec 2026 11:50:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21522606A31A
+	for <opensbi@archiver.kernel.org>; Sat, 12 Dec 2026 11:50:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Aar0gMJu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f8UJcFOT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,29 +13,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6ME6c1R0Af2BUGs1hRZIVhnZd3JmD2dPtr+LqN7d3QA=; b=Aar0gMJuw6pM1ZkE5OitliC7H3
-	omNKDW3fRY3DWZF0yyrJWcMDrOBGPEghVkXqZ6G02hlhNcqxOh5AxmCyGinHPwgu9J52larOnMEql
-	CzZkub3XAg5xqHzH3wEGbVBCHgTlJ0DDYn0WoBGnUGvTXSyjfRizO53AnMeuz3F0w2D+r3F4Z0/xV
-	+khDhWC1H/0T6mgcObTt5MfB9/FXQ7CY9xhvXKhHntekwr6ekNrlrBqPMU5djDPuN7peeZM04Wq9V
-	8Ar85ej6S4J77OhL2hq2LmiizAVGHJqz7110cgtkIdgDlfosjLUTfz9Za7m90qp3dG//tmlJylUIN
-	6uOOWH7w==;
+	bh=sddjOQeYyE4I1MATwbequ/cb0k3S7+Q0wbbIQy11r2Q=; b=f8UJcFOTrwXaW40zOvag3T/4PO
+	18qSsxITC1gF3i8qZPX5bpsVwtW0bC3V3j85bfiS+yGXNkKOR3YkE1KQECzbWodJo3580R6DD7GSf
+	/DWpvfq/YY/DV+wQYiB94ERgENXhCSn5ZoNApb//VjnKBMeTl7TjieU27KtSFSPoCB7mgXZzKvnt+
+	OYoKJoKXu9WLC5iBKcoYr5kjjgKi1yp1H17746+tHAM5H9WvKFFePJDWFrHmq4wHzEi58DWczv8BM
+	sX6RnnSLTgeJqJ7X0JPmOO6xx1+pnmLAsfyLJch1h7OxuckckKXEBegv9AbfzVE7ZEwj24ogNuVpq
+	FoUSxP6A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcLcj-00000002zBo-3Bc8;
-	Sat, 12 Dec 2026 11:50:45 +0000
-Received: from smtpbguseast1.qq.com ([54.204.34.129])
+	id 1xcLck-00000002zCI-2p4O;
+	Sat, 12 Dec 2026 11:50:46 +0000
+Received: from smtpbgbr1.qq.com ([54.207.19.206])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcLcd-00000002z6q-2Wvy
+	id 1xcLce-00000002z5u-0Ww0
 	for opensbi@lists.infradead.org;
-	Sat, 12 Dec 2026 11:50:41 +0000
-X-QQ-mid: zesmtpgz3t1797076199t71822985
-X-QQ-Originating-IP: FJOttxKrTQWVYsSG7BDnbKzdBpvafufdLtQVCPt445Y=
+	Sat, 12 Dec 2026 11:50:42 +0000
+X-QQ-mid: zesmtpgz3t1797076194tabfc1a4d
+X-QQ-Originating-IP: MzUw5f8Ivfp0q2WCEy3+8knMCAl8dfkFzwCl703sql4=
 Received: from LAPTOP-H63V2Q11 ( [36.110.52.2])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 12 Dec 2026 19:49:58 +0800 (CST)
+	id ; Sat, 12 Dec 2026 19:49:52 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 1227834000480856344
+X-BIZMAIL-ID: 11914690828116757571
 EX-QQ-RecipientCnt: 12
 From: Zhouqi Jiang <luojia@rustsbi.com>
 To: opensbi@lists.infradead.org
@@ -50,9 +50,9 @@ Cc: Anup Patel <anup@brainfault.org>,
 	Bo Gan <ganboing@gmail.com>,
 	Yu-Chien Peter Lin <peter.lin@sifive.com>,
 	contact@rustsbi.com
-Subject: [RFC PATCH 4/6] rust: Add console, domain and error interfaces
-Date: Sat, 12 Dec 2026 19:49:40 +0800
-Message-ID: <1D9ADF7F8ABBED02+20261212114943.586-5-luojia@rustsbi.com>
+Subject: [RFC PATCH 2/6] Makefile: Add experimental Rust build support
+Date: Sat, 12 Dec 2026 19:49:38 +0800
+Message-ID: <1322F023A7C75C86+20261212114943.586-3-luojia@rustsbi.com>
 X-Mailer: git-send-email 2.53.0.windows.2
 In-Reply-To: <20261212114943.586-1-luojia@rustsbi.com>
 References: <20261212114943.586-1-luojia@rustsbi.com>
@@ -60,27 +60,27 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpgz:rustsbi.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: NG63YEgwc4yzu68eh61+GMPS8/a1gW0a5lt6A4kfIvrCOeCYvY/XVi1H
-	Yy2kCpuBTAEHzzg9efBHuENN4/Z77gs2Ds4GULBiaCcmgrtafbF0vXUglSESCGBcXMT2mVX
-	nbQO/8RQitN/DAPO8kh1PGK1OVJUXhNlMHutUBnBBqLeC62QBbBHGw8x292Z7Y8GLV++DnR
-	YIGpz78Xy420bisQ9BbSQ9H18nVWN6ZuAuYpgch8F1SF5rtre6mK2FelGkY6iNlQU2kbngu
-	g9ou8HllUi7ijAikxjMh8PVq9b26T+RGNFty8X8BVESe+iPvaMtsny/gbLGu7u224LvQcH/
-	I5W7DgQRAatS5D+A1mVTD4SSceO8SbEu3lWPpPF0L5lG6ObbqKHP/Up0OsS9h74EOwK8I67
-	Bb7c1otKF1NcuOgxqS42wPcuKoCATWZ0kEgRyiHi79acBB+79ia/NY5OdDM2Std7xoTEnVi
-	C+2+V1alED5gQ0xrQJ8YmyAWcDnhW9YXG4Je6BaY1BvdMsX1vnAIX3KMGPUlXTZZ6s36szv
-	3VF3RFftjivIfOAAElmZqYTZZy8ZzlZdfyxrRXKNO06J4flqf5xxBtvcil8HI5cxJwP0kVI
-	wu9L3QcjRlEEXDBhqACqtcrjHETL2N9LuF2lOfYyKJ7lKBPGYeH89V+6gLl8yvZenfa4Ic1
-	rA3SgpoSOmXl99eS4gE8uEgSFsUFgJRjPm476GKSnCWWY7t87YiMhrA7blssDen5up+y6Vs
-	/Fy0f6w2KuRa7LrZQ04xVWADdcCdLSrVmvfKxBGpAwps4lL8vu5VRWm0usYhBHNpN/Z5+OS
-	ftGWTYFgI7e5MGxmimUwLNW7mCE6NX9zjkgbcrTVL1P+B6r+no9iQ2eUVPMoH73rAtr6Jlj
-	SE9PkZAxT+fpr68Kf4nRtoZUdSvCwhooa1lQFDIGpsVT3/VswvByWN1cc7chLby3Xg2je+y
-	G9L+JUUb0uNhyb40VAipY4AylnovhGHnUJLxcqAlm83XmZAxGeyVs07+DiN7r157mfNqhc7
-	3l9OiXwaX9JAoQG4z4CkWiSLqjLP5srhD2ezmOz2nRK4qHo2eA
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-XMAILINFO: Mh0xRtMdhgZRWH845V81x9p8VUqr8UEc83M+aIR6vkLs7L0yhW2abMbd
+	/zfb8wIyklfXkdckoOxQnyNkIo158Abpix5Pdzeeer80VXN4U/nfhCbENKuli2kpDzJl1mG
+	g/x/TlzfPYhH4zTJjAYPg6cdyXP9SgWsBGbA4t0vg2JGRoiTDFZYKr8io/QTIXM6U4IjbaN
+	ZQIDWiUEsf3t8oypY3/H8r4iPnQTgzRdjym271pQcbEOukcW65EqnobYTssskZ+gH59Ycn6
+	BjylAdoh0KtSBhcF7ta5p7EXmb6q6/Vue3GpdNHKf5IUYWeJ7+bAcqa45ZobQ8dqXss7nkj
+	D4jXocNlLoKA1FjekHzu56RFbrnU+OQDlUlQQMgjU9DgX7ObtRq99L4F/rJ/UIspuNNiBAa
+	25+hv2Os4Ek2t+J9jfqGAf1yhAu3H1gqjnkhmZniSSu9nZR/SyLkJteAwSqz8hnPUCEEU5x
+	Hcn/TcXofPL/oRIV0eqcDgtUIvC3Qtq9Y+XLsTgih3krVkCVkTKe1N3NeRtDQoHpyKKWKkO
+	SsdOVExThubty0SAop4bbph3w8TWDEVFdh1QpA41OxOYxD1OQQxtCULw/r9oHCJKLSDZI2O
+	CZFj0Dubb9NyUGz3sPR6CvGij3ktgpbUou/K+4T2k4SSoHZronuBaMAKUICoijXqJ96pom3
+	M0pIV5ZYp9RPr9AXWdMSiiYI+Mlirosyoc7i+iwb1cZDY3eabE0uJFodfYJyHQ+OC5P+JZx
+	2KbxNvpYGeCow5knAMlGOKVdayePt4pZeYK0ntokn8NlIAmAKooKu7BZzRI++6+Iq2qNlGZ
+	JKygp3klWVtIf31dED/lrXqp9GB6w/l7kCkHHQLmCudd20OkhUyWx9FlAAb3Y1STvySHUdg
+	gzi7dFXBuNTY7hYHgsa3uab+MsvNRJhWHG2UINhGiVGP46UwCMK15VLuNe6ZSKR/9Zvin4s
+	n0V3VbugP+AXHY9MOxD7z6IAQPLy+4sBHLk8rGzrpCbq30oAg1mTaWR0W+n9X76+VWN5XPY
+	BClfDNAX4TJlajkGNIuZF1tmK4s7PzNSK0QBsYIw==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
 X-QQ-RECHKSPAM: 0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_035040_399090_DB8FEB6B 
-X-CRM114-Status: GOOD (  13.41  )
+X-CRM114-CacheID: sfid-20261212_035041_046185_3F2F15E7 
+X-CRM114-Status: GOOD (  12.75  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -101,159 +101,122 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Provide a console trait and a C-compatible console descriptor for
-Rust drivers. Expose the domain memory range registration interface
-and the SBI error codes needed during device initialization.
+Introduce CONFIG_RUST to build a no_std opensbi crate with rustc.
+Use the RISC-V IMAC bare-metal targets for the ilp32 and lp64 ABIs
+and emit dependency files alongside the objects.
+
+Include the crate in libsbi.a and libplatsbi.a. The initial crate is
+empty so enabling the option alone adds no code to the firmware.
+Leave the option disabled by default so existing builds do not need
+a Rust toolchain.
 
 Signed-off-by: Zhouqi Jiang <luojia@rustsbi.com>
 ---
- rust/opensbi/console.rs | 58 +++++++++++++++++++++++++++++++++++++++++
- rust/opensbi/domain.rs  | 41 +++++++++++++++++++++++++++++
- rust/opensbi/error.rs   |  8 ++++++
- rust/opensbi/lib.rs     |  5 ++++
- 4 files changed, 112 insertions(+)
- create mode 100644 rust/opensbi/console.rs
- create mode 100644 rust/opensbi/domain.rs
- create mode 100644 rust/opensbi/error.rs
+ Makefile            | 21 +++++++++++++++++++++
+ lib/sbi/Kconfig     | 10 ++++++++++
+ rust/objects.mk     |  3 +++
+ rust/opensbi/lib.rs |  5 +++++
+ 4 files changed, 39 insertions(+)
+ create mode 100644 rust/objects.mk
+ create mode 100644 rust/opensbi/lib.rs
 
-diff --git a/rust/opensbi/console.rs b/rust/opensbi/console.rs
-new file mode 100644
-index 00000000..be761337
---- /dev/null
-+++ b/rust/opensbi/console.rs
-@@ -0,0 +1,58 @@
-+// SPDX-License-Identifier: BSD-2-Clause
-+
-+//! OpenSBI console registration.
-+
-+use core::ffi::{c_char, c_int, c_ulong};
-+
-+/// OpenSBI callbacks take no context pointer. Drivers manage their own state.
-+pub trait Console {
-+    /// NUL-padded name for `struct sbi_console_device`.
-+    const NAME: [c_char; 32];
-+
-+    fn putc(ch: u8);
-+    fn getc() -> Option<u8>;
-+}
-+
-+/// C layout of `struct sbi_console_device`.
-+#[repr(C)]
-+pub struct ConsoleDevice {
-+    name: [c_char; 32],
-+    console_putc: extern "C" fn(c_char),
-+    console_puts: Option<extern "C" fn(*const c_char, c_ulong) -> c_ulong>,
-+    console_getc: extern "C" fn() -> c_int,
-+}
-+
-+extern "C" {
-+    fn sbi_console_set_device(console: *const ConsoleDevice);
-+}
-+
-+impl ConsoleDevice {
-+    /// Build a static console descriptor for a driver.
-+    pub const fn new<T: Console>() -> Self {
-+        extern "C" fn putc<T: Console>(ch: c_char) {
-+            T::putc(ch);
-+        }
-+
-+        extern "C" fn getc<T: Console>() -> c_int {
-+            T::getc().map_or(-1, c_int::from)
-+        }
-+
-+        const { assert!(T::NAME[31] == 0) };
-+        Self {
-+            name: T::NAME,
-+            console_putc: putc::<T>,
-+            console_puts: None,
-+            console_getc: getc::<T>,
-+        }
-+    }
-+
-+    /// Register the console and flush any buffered output.
-+    ///
-+    /// # Safety
-+    ///
-+    /// Call during exclusive cold boot after initializing the device.
-+    pub unsafe fn register(&'static self) {
-+        // SAFETY: Registration is exclusive and the descriptor is static.
-+        unsafe { sbi_console_set_device(self) };
-+    }
-+}
-diff --git a/rust/opensbi/domain.rs b/rust/opensbi/domain.rs
-new file mode 100644
-index 00000000..08ec5e2e
---- /dev/null
-+++ b/rust/opensbi/domain.rs
-@@ -0,0 +1,41 @@
-+// SPDX-License-Identifier: BSD-2-Clause
-+
-+//! Root domain memory regions.
-+
-+use core::ffi::{c_int, c_ulong, c_void};
-+use core::ptr;
-+
-+pub const PAGE_SIZE: c_ulong = 1 << 12;
-+
-+// SBI_DOMAIN_MEMREGION_* in sbi/sbi_domain.h.
-+const MMIO: c_ulong = 1 << 31;
-+const SHARED_SURW_MRW: c_ulong = (3 << 3) | 3;
-+
-+extern "C" {
-+    static mut root: c_void;
-+    fn sbi_domain_add_memrange(
-+        domain: *mut c_void,
-+        base: c_ulong,
-+        size: c_ulong,
-+        align: c_ulong,
-+        flags: c_ulong,
-+    ) -> c_int;
-+}
-+
-+/// Share one MMIO page with the root domain.
-+///
-+/// # Safety
-+///
-+/// The caller must have exclusive domain access and permission to share the page.
-+pub unsafe fn share_mmio_page(base: c_ulong) -> c_int {
-+    // SAFETY: The caller authorizes this range and exclusive root domain update.
-+    unsafe {
-+        sbi_domain_add_memrange(
-+            ptr::addr_of_mut!(root),
-+            base,
-+            PAGE_SIZE,
-+            PAGE_SIZE,
-+            MMIO | SHARED_SURW_MRW,
-+        )
-+    }
-+}
-diff --git a/rust/opensbi/error.rs b/rust/opensbi/error.rs
-new file mode 100644
-index 00000000..fb010e7b
---- /dev/null
-+++ b/rust/opensbi/error.rs
-@@ -0,0 +1,8 @@
-+// SPDX-License-Identifier: BSD-2-Clause
-+
-+//! OpenSBI error codes.
-+
-+use core::ffi::c_int;
-+
-+/// Invalid parameter, as defined in `sbi/sbi_ecall_interface.h`.
-+pub const SBI_ERR_INVALID_PARAM: c_int = -3;
-diff --git a/rust/opensbi/lib.rs b/rust/opensbi/lib.rs
-index 5b0fdf15..acc7d587 100644
---- a/rust/opensbi/lib.rs
-+++ b/rust/opensbi/lib.rs
-@@ -3,3 +3,8 @@
- //! The `opensbi` crate.
+diff --git a/Makefile b/Makefile
+index ec29697a..315a1ff6 100644
+--- a/Makefile
++++ b/Makefile
+@@ -285,11 +285,13 @@ ifdef PLATFORM
+ include $(platform-object-mks)
+ endif
+ include $(libsbi-object-mks)
++include $(src_dir)/rust/objects.mk
+ include $(libsbiutils-object-mks)
+ include $(firmware-object-mks)
  
- #![no_std]
-+#![deny(unsafe_op_in_unsafe_fn, improper_ctypes, improper_ctypes_definitions)]
+ # Setup list of objects
+ libsbi-objs-path-y=$(foreach obj,$(libsbi-objs-y),$(build_dir)/lib/sbi/$(obj))
++libsbi-objs-path-y+=$(addprefix $(build_dir)/rust/,$(rust-objs-y))
+ ifdef PLATFORM
+ libsbiutils-objs-path-y=$(foreach obj,$(libsbiutils-objs-y),$(platform_build_dir)/lib/utils/$(obj))
+ platform-objs-path-y=$(foreach obj,$(platform-objs-y),$(platform_build_dir)/$(obj))
+@@ -408,6 +410,16 @@ CFLAGS		+=	$(platform-cflags-y)
+ CFLAGS		+=	-fPIE -pie
+ CFLAGS		+=	$(firmware-cflags-y)
+ 
++ifeq ($(CONFIG_RUST),y)
++  ifeq ($(filter ilp32 lp64,$(PLATFORM_RISCV_ABI)),)
++    $(error Rust support requires the ilp32 or lp64 ABI)
++  endif
++RUSTC		?=	rustc
++RUSTFLAGS	=	--target riscv$(PLATFORM_RISCV_XLEN)imac-unknown-none-elf
++RUSTFLAGS	+=	--edition=2021 --crate-type=lib -C panic=abort -C opt-level=s
++RUSTFLAGS	+=	-C code-model=medium -C relocation-model=pic
++endif
 +
-+pub mod console;
-+pub mod domain;
-+pub mod error;
+ CPPFLAGS	+=	$(GENFLAGS)
+ CPPFLAGS	+=	$(platform-cppflags-y)
+ CPPFLAGS	+=	$(firmware-cppflags-y)
+@@ -540,6 +552,10 @@ compile_cc_dep = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
+ compile_cc = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
+ 	     $(pretty_echo) " CC        $(subst $(build_dir)/,,$(1))"; \
+ 	     $(CC) $(CFLAGS) $(call dynamic_flags,$(1),$(2)) -c $(2) -o $(1)
++compile_rust = $(CMD_PREFIX)mkdir -p $(dir $(1)); \
++	     $(pretty_echo) " RUSTC     $(subst $(build_dir)/,,$(1))"; \
++	     MAKEFLAGS= $(RUSTC) $(RUSTFLAGS) --crate-name $(3) --out-dir $(dir $(1)) \
++	       --emit=obj=$(1),dep-info=$(1:.o=.dep) $(2)
+ compile_as_dep = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
+ 	     $(pretty_echo) " AS-DEP    $(subst $(build_dir)/,,$(1))"; \
+ 	     printf %s `dirname $(1)`/ > $(1) && \
+@@ -608,6 +624,11 @@ $(build_dir)/%.dep: $(src_dir)/%.c $(KCONFIG_AUTOHEADER)
+ $(build_dir)/%.o: $(src_dir)/%.c
+ 	$(call compile_cc,$@,$<)
+ 
++ifeq ($(CONFIG_RUST),y)
++$(build_dir)/rust/%.o: $(src_dir)/rust/%/lib.rs $(KCONFIG_AUTOHEADER)
++	$(call compile_rust,$@,$<,$*)
++endif
++
+ $(build_dir)/%.o: $(build_dir)/%.c
+ 	$(call compile_cc,$@,$<)
+ 
+diff --git a/lib/sbi/Kconfig b/lib/sbi/Kconfig
+index 24132eaa..29c7e16f 100644
+--- a/lib/sbi/Kconfig
++++ b/lib/sbi/Kconfig
+@@ -95,4 +95,14 @@ config SBI_ECALL_SSE
+ config SBI_ECALL_MPXY
+ 	bool "MPXY extension"
+ 	default y
++
++config RUST
++	bool "Experimental Rust support"
++	help
++	  Enable building OpenSBI components written in Rust.
++	  This requires rustc with the appropriate RISC-V IMAC
++	  bare-metal target installed.
++
++	  If unsure, say N.
++
+ endmenu
+diff --git a/rust/objects.mk b/rust/objects.mk
+new file mode 100644
+index 00000000..aa93f9aa
+--- /dev/null
++++ b/rust/objects.mk
+@@ -0,0 +1,3 @@
++# SPDX-License-Identifier: BSD-2-Clause
++
++rust-objs-$(CONFIG_RUST) += opensbi.o
+diff --git a/rust/opensbi/lib.rs b/rust/opensbi/lib.rs
+new file mode 100644
+index 00000000..5b0fdf15
+--- /dev/null
++++ b/rust/opensbi/lib.rs
+@@ -0,0 +1,5 @@
++// SPDX-License-Identifier: BSD-2-Clause
++
++//! The `opensbi` crate.
++
++#![no_std]
 -- 
 2.53.0.windows.2
 
