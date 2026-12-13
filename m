@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8B5606A31D
-	for <opensbi@archiver.kernel.org>; Sun, 13 Dec 2026 06:39:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382C0606A31D
+	for <opensbi@archiver.kernel.org>; Sun, 13 Dec 2026 06:40:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=23R9hFtf;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=EUUiv02T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=swtZv8y3;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=UYdHbrQa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,53 +14,53 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kWb/k8aMv3uB7mJVgiX4v+gdvqMknoubcln74OdFeeg=; b=23R9hFtfJ8LqdzpGOgavEHM1Yr
-	Zn1oVuAwKeaWIEGBwtJPKMO+vRWzPnonm6YyDcl7JPUE6CiDc4bd+VdsdtmJ2NLZcgJMe9VUPtqHJ
-	4NwvWlvATLPIo+OOkL2zU7Wn6g4SSYd6iIw0t5Wcg3LcUh7Htp/5qsWRb3t2lYoFsLvLmkw59tsbg
-	4LkwpRq+8Qv1jxDGyDpobFXsF1GUhJW7VD1QEYhLkoRn/9mGhZCV6WHlOgd1E2l603mnOO3NOPWz6
-	DxWdTXGlTew6He7klWM/icGxPRoQguSoRaXENa4Sny7vrVjxMi/3rBB9UPMo/xAehAa9XyCtoJyac
-	OB2/VxNQ==;
+	bh=Pg9L5Wg+s+Y/OZQLliy1+MZ/zcrATkG/+SfNX1I2AIg=; b=swtZv8y3iu5SKQfi9tNtyB8A0+
+	HXXRPZRECmcSsItOCHVRrmBnuPdfv99vrDq5uMJzRRumI2Nw70DiMzagbP0ckyVOJwMz5V4gVTP/S
+	vT24fMFr7OJ7Sdopbyg8PIfhhQ6zvx0gA6QsGE7alooNaYRKK4kMzXon6+e1upOw/x7FCLvUzQOcI
+	IWwbZu2vXPfHHIOMy7liYabGjzIsIuq0255Kzs0/s/gNuGdPzAdmssw9NEN0zmeMNBotgTZ+vYXkz
+	lFDaKmMamqTfXIpWafjtM1lZkDrNL4g9+o4A7Dxpjc4gD+GqjnQz++A1g5z7S7dYus4WeFURGGbzo
+	I1ShQuWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcdFU-000000041UD-2qFL;
-	Sun, 13 Dec 2026 06:39:56 +0000
-Received: from sender5-pp-o94.zoho.com ([165.173.182.94])
+	id 1xcdFW-000000041W8-3wV5;
+	Sun, 13 Dec 2026 06:39:58 +0000
+Received: from sender6-pp-o97.zoho.com ([165.173.180.97])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcdFS-000000041Sh-0D0X
+	id 1xcdFV-000000041UE-0pfc
 	for opensbi@lists.infradead.org;
-	Sun, 13 Dec 2026 06:39:55 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797143981; cv=none; 
+	Sun, 13 Dec 2026 06:39:58 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797143984; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=G+0y1KlVl97yvfs6WWORwG0qWhzJJGcrDEXXhfh+PwV37PxWxs88+SxyOoKyhfgoFe4Et47TZVhAPH7rvvI2fY875rHBdCpG1i1sJnfxZi309He0ZA/IVj8S2yerIhUOdcXpElD4OBd0IRGTlkWozCRaUdvLqkirW3JlBVjc9Ps=
+	b=oKAynZlSNX0S3VRwFeFcQVQqtPk1xM1nt2Auqwbq4i7pG30GEtZkwq3/86SELV9939Hu+7c042uuOBgzVHUdAseqlR6UFiTbS+y28emK17Dt2WoSyOiB+QE4sOawAsTZcBQ5/+0UzsvT0iuB00pYmN2DDVVZ37Qye34yEJCU+Lk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797143981; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=rzOCZ3nRRQWfU6fcohQe077qA/wnKD5LgvIgItF1OZw=; 
-	b=MGVCqeQErdtGwaDsPtWw9vox53+im2TdbLCIrAr9raHo+TGrx3C5GcdHSuhb99xKbDt//pYYvDCCSGZHZzJcrtlfA/FBZuH8fXZhEA9UchbZBzkZzO2L5dPLVMR7bR+YBzQ0aj0IajYjWDiVRQ4NwDBmxX8WllyvHTZaM3VZ8zU=
+	t=1797143984; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=AO9YOYEv3IZe18CS4+5FVKYL1Kwbi0IHJXgaYltEZuY=; 
+	b=LK/C3VpOLkZGivH6oQ+nsXaYse9vU9NKKTIVKjZhTsyUd2CC5uCfXRuGBO6OPlbKAxZ/cRtEj5c3/NHCZUygd3RBr1ZuhhydbLR21jVRZSfZU/+k+61StM77VL3lsPoXS6DIcZpCqxLuCOo5RGXyJZZSN17SDGkXXfKDpcSs7IM=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=zohomail.com;
 	spf=pass  smtp.mailfrom=zhuxu_ran@zohomail.com;
 	dmarc=pass header.from=<zhuxu_ran@zohomail.com>
-DKIM-Signature: a=rsa-sha256; b=EUUiv02T9aaurjiak4vyYXYiDnbfyiMj/jqLKK6Us4ZAk8PRhVI/69N1NE4SFlVLQT0EBm0gFdaWNFnMrvfX6V0drIOuGt+iaHwa0X9CljTQin+fsPdayVs9WVVdBGDO4Esk2GexGuJrM2DuUdgWn9LIMolI6O+vYFIj09rY95g=; c=relaxed/relaxed; s=zm2022; d=zohomail.com; v=1; bh=rzOCZ3nRRQWfU6fcohQe077qA/wnKD5LgvIgItF1OZw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797143978616145.40851688348846;
-	Sat, 12 Dec 2026 22:39:38 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=UYdHbrQaHptq37ujGuW9eFZetxaQxR3V5dfErgmE0P7+2MftBkkaHEElRQTS3NbEomWo9uVurOBT1/DJFV4atXD4ElHWO5zlEwMrOYpn243TjU7EgULyafAxnbghZRYXa/2cCBEkF207KpFTuyVw1v1ARkHzJJXIF82zUGj69dU=; c=relaxed/relaxed; s=zm2022; d=zohomail.com; v=1; bh=AO9YOYEv3IZe18CS4+5FVKYL1Kwbi0IHJXgaYltEZuY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797143980547865.7089587784654;
+	Sat, 12 Dec 2026 22:39:40 -0800 (PST)
 From: Zhuxu Ran <zhuxu_ran@zohomail.com>
-Date: Sun, 13 Dec 2026 14:38:59 +0800
-Subject: [PATCH v2 4/5] platform: generic: nuclei: Add MATTRI PMA support
+Date: Sun, 13 Dec 2026 14:39:00 +0800
+Subject: [PATCH v2 5/5] platform: generic: anlogic: Add DR1V90 support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261213-dr1v90-non-cacheable-wip-v2-4-76fa0bb1b4b7@zohomail.com>
+Message-Id: <20261213-dr1v90-non-cacheable-wip-v2-5-76fa0bb1b4b7@zohomail.com>
 References: <20261213-dr1v90-non-cacheable-wip-v2-0-76fa0bb1b4b7@zohomail.com>
 In-Reply-To: <20261213-dr1v90-non-cacheable-wip-v2-0-76fa0bb1b4b7@zohomail.com>
 To: opensbi@lists.infradead.org
 Cc: Junhui Liu <junhui.liu@pigmoral.tech>, 
  Zhuxu Ran <zhuxu_ran@zohomail.com>
 X-Mailer: b4 0.15.2
-Feedback-ID: zu08011227d0a06d6d528bcf9727c9759e00007ea7b2322c8419b57e98b43a7b52b6577feb538864ceb30379:ZohoMail
+Feedback-ID: zu0801122706c0ba0688d56ed004db0520000069de7d1d47d73666e433596f0ba62ae91d19d0c012a77f5965:ZohoMail
 X-Zoho-CM-AccountID: 475a6e82b6074d1cdb8624e432e1257a5f0812bb6089f487c4846d9f660201e2
 X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_223954_455382_93A53E9B 
-X-CRM114-Status: GOOD (  15.94  )
+X-CRM114-CacheID: sfid-20261212_223957_301197_8F54F22E 
+X-CRM114-Status: GOOD (  13.02  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -82,194 +82,163 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Nuclei Memory Attribute Tag Registers (MATTRI) let M-mode firmware
-configure physical memory attributes for address ranges. Marking
-reserved DMA pools as non-cacheable keeps CPU accesses to those
-buffers out of the cache on platforms without hardware DMA
-coherency.
-
-Use MATTRI to configure non-cacheable DMA pools described in
-the boot device tree.
+Select the ACLINT clock source and limit PMP usage to eight entries.
+Configure non-cacheable DMA pools, enable caches, and allow S-mode
+cache maintenance.
 
 Signed-off-by: Zhuxu Ran <zhuxu_ran@zohomail.com>
 ---
- platform/generic/Kconfig                     |   1 +
- platform/generic/include/nuclei/nuclei_pma.h |  11 +++
- platform/generic/nuclei/Kconfig              |   9 +++
- platform/generic/nuclei/nuclei_pma.c         | 107 +++++++++++++++++++++++++++
- platform/generic/nuclei/objects.mk           |   7 ++
- 5 files changed, 135 insertions(+)
+ platform/generic/Kconfig            |  5 ++
+ platform/generic/anlogic/dr1v90.c   | 97 +++++++++++++++++++++++++++++++++++++
+ platform/generic/anlogic/objects.mk |  8 +++
+ platform/generic/configs/defconfig  |  1 +
+ 4 files changed, 111 insertions(+)
 
 diff --git a/platform/generic/Kconfig b/platform/generic/Kconfig
-index f7ae5f0e..6f040034 100644
+index 6f040034..2c2a54f3 100644
 --- a/platform/generic/Kconfig
 +++ b/platform/generic/Kconfig
-@@ -137,6 +137,7 @@ config PLATFORM_MIPS_P8700_BOSTON
+@@ -47,6 +47,11 @@ config PLATFORM_ANDES_QILAI
+ 	select ANDES_SBI
+ 	default n
  
- source "$(OPENSBI_SRC_DIR)/platform/generic/andes/Kconfig"
- source "$(OPENSBI_SRC_DIR)/platform/generic/eswin/Kconfig"
-+source "$(OPENSBI_SRC_DIR)/platform/generic/nuclei/Kconfig"
- source "$(OPENSBI_SRC_DIR)/platform/generic/tenstorrent/Kconfig"
- source "$(OPENSBI_SRC_DIR)/platform/generic/thead/Kconfig"
- 
-diff --git a/platform/generic/include/nuclei/nuclei_pma.h b/platform/generic/include/nuclei/nuclei_pma.h
-new file mode 100644
-index 00000000..58750fef
---- /dev/null
-+++ b/platform/generic/include/nuclei/nuclei_pma.h
-@@ -0,0 +1,11 @@
-+/* SPDX-License-Identifier: BSD-2-Clause */
-+/*
-+ * Copyright (c) 2026 Zhuxu Ran <zhuxu_ran@zohomail.com>
-+ */
-+
-+#ifndef __RISCV_NUCLEI_PMA_H__
-+#define __RISCV_NUCLEI_PMA_H__
-+
-+int nuclei_pma_setup_dma_from_fdt(const void *fdt, unsigned int max_entries);
-+
-+#endif /* __RISCV_NUCLEI_PMA_H__ */
-diff --git a/platform/generic/nuclei/Kconfig b/platform/generic/nuclei/Kconfig
-new file mode 100644
-index 00000000..560c2c90
---- /dev/null
-+++ b/platform/generic/nuclei/Kconfig
-@@ -0,0 +1,9 @@
-+# SPDX-License-Identifier: BSD-2-Clause
-+
-+config NUCLEI_PMA
-+	bool "Nuclei PMA support"
++config PLATFORM_ANLOGIC_DR1V90
++	bool "Anlogic DR1V90 support"
++	select NUCLEI_PMA
 +	default n
-+	help
-+	  Nuclei processors provide Memory Attribute Tag Registers (MATTRI)
-+	  to configure physical memory attributes (such as non-cacheable
-+	  regions for coherent DMA) in M-mode.
-diff --git a/platform/generic/nuclei/nuclei_pma.c b/platform/generic/nuclei/nuclei_pma.c
++
+ config PLATFORM_ESWIN_EIC770X
+ 	bool "ESWIN EIC770X support"
+ 	default n
+diff --git a/platform/generic/anlogic/dr1v90.c b/platform/generic/anlogic/dr1v90.c
 new file mode 100644
-index 00000000..09e7b1e7
+index 00000000..3fb00335
 --- /dev/null
-+++ b/platform/generic/nuclei/nuclei_pma.c
-@@ -0,0 +1,107 @@
++++ b/platform/generic/anlogic/dr1v90.c
+@@ -0,0 +1,97 @@
 +/*
 + * SPDX-License-Identifier: BSD-2-Clause
 + *
 + * Copyright (c) 2026 Zhuxu Ran <zhuxu_ran@zohomail.com>
 + */
 +
-+#include <libfdt.h>
 +#include <nuclei/nuclei.h>
 +#include <nuclei/nuclei_pma.h>
++#include <platform_override.h>
 +#include <sbi/riscv_asm.h>
-+#include <sbi/sbi_console.h>
-+#include <sbi/sbi_error.h>
++#include <sbi/riscv_io.h>
++#include <sbi/sbi_domain.h>
 +#include <sbi_utils/fdt/fdt_helper.h>
++#include <sbi_utils/timer/fdt_timer.h>
 +
-+#define MATTRI_MAX_REGIONS	8
-+#define MATTRI_MIN_REGION_SIZE	0x1000UL
++#define CCM_SUEN_ENABLE         (CCM_SUEN_SEN | CCM_SUEN_SINVEN |             \
++                                 CCM_SUEN_SINVLEN | CCM_SUEN_SWBALLEN)
++#define MCACHE_CTL_ENABLE       (MCACHE_CTL_IC_EN | MCACHE_CTL_IC_PF_EN |     \
++                                 MCACHE_CTL_IC_CANCEL_EN | MCACHE_CTL_DC_EN)
 +
-+static const int mattri_base_csrs[MATTRI_MAX_REGIONS] = {
-+	CSR_MATTRI0_BASE, CSR_MATTRI1_BASE, CSR_MATTRI2_BASE, CSR_MATTRI3_BASE,
-+	CSR_MATTRI4_BASE, CSR_MATTRI5_BASE, CSR_MATTRI6_BASE, CSR_MATTRI7_BASE,
-+};
++#define DR1V90_MATTRI_COUNT     2
 +
-+static const int mattri_mask_csrs[MATTRI_MAX_REGIONS] = {
-+	CSR_MATTRI0_MASK, CSR_MATTRI1_MASK, CSR_MATTRI2_MASK, CSR_MATTRI3_MASK,
-+	CSR_MATTRI4_MASK, CSR_MATTRI5_MASK, CSR_MATTRI6_MASK, CSR_MATTRI7_MASK,
-+};
++#define TIMER_ADDR              0x68030000
 +
-+static bool not_napot(unsigned long addr, unsigned long size)
++#define TIMER_MTIMECTL_OFFSET   0xff8
++#define TIMER_MTIMECTL_CLKSRC   BIT(2)
++
++#define TIMER_MMODE_SIZE        0xd000
++#define TIMER_MMODE_ALIGN       0x1000
++
++static int dr1v90_timer_init(void)
 +{
-+	return ((size & (size - 1)) || (addr & (size - 1)));
++	void *mtimectl = (void *)(TIMER_ADDR + TIMER_MTIMECTL_OFFSET);
++	int rc;
++
++	/* Select core_aon_clk to match the DT timebase-frequency */
++	writel(readl(mtimectl) | TIMER_MTIMECTL_CLKSRC, mtimectl);
++
++	rc = fdt_timer_init();
++	if (rc)
++		return rc;
++
++	/* Merge Timer M-mode regions to save PMP entries */
++	return sbi_domain_root_add_memrange(TIMER_ADDR, TIMER_MMODE_SIZE,
++					    TIMER_MMODE_ALIGN,
++					    SBI_DOMAIN_MEMREGION_MMIO |
++					    SBI_DOMAIN_MEMREGION_M_READABLE |
++					    SBI_DOMAIN_MEMREGION_M_WRITABLE);
 +}
 +
-+static bool pma_entry_is_enabled(unsigned int entry_id)
++static int dr1v90_early_init(bool cold_boot)
 +{
-+	return csr_read_num(mattri_base_csrs[entry_id]) & MATTRI_BASE_ENA;
-+}
++	int rc;
 +
-+static int nuclei_pma_set(unsigned long addr, unsigned long size, u8 flags,
-+			  unsigned int max_entries)
-+{
-+	unsigned long base_val, mask_val;
-+	unsigned int entry_id;
++	rc = generic_early_init(cold_boot);
++	if (rc)
++		return rc;
 +
-+	if (size < MATTRI_MIN_REGION_SIZE || not_napot(addr, size))
-+		return SBI_EINVAL;
++	if (!cold_boot)
++		return 0;
 +
-+	for (entry_id = 0; entry_id < max_entries; entry_id++) {
-+		if (!pma_entry_is_enabled(entry_id))
-+			break;
-+	}
++	/* Configure non-cacheable DMA regions before enabling cache */
++	rc = nuclei_pma_setup_dma_from_fdt(fdt_get_address(),
++					   DR1V90_MATTRI_COUNT);
++	if (rc)
++		return rc;
 +
-+	if (entry_id == max_entries) {
-+		sbi_printf("%s: all MATTRI entries have run out\n", __func__);
-+		return SBI_ENOSPC;
-+	}
-+
-+	mask_val = ~(size - 1) & MATTRI_ADDR_MASK;
-+	base_val = (addr & MATTRI_ADDR_MASK) |
-+		   (flags & MATTRI_BASE_FLAGS_MASK) | MATTRI_BASE_ENA;
-+
-+	csr_write_num(mattri_mask_csrs[entry_id], mask_val);
-+	csr_write_num(mattri_base_csrs[entry_id], base_val);
++	csr_set(CSR_MCACHE_CTL, MCACHE_CTL_ENABLE);
++	csr_write(CSR_CCM_SUEN, CCM_SUEN_ENABLE);
 +
 +	return 0;
 +}
 +
-+int nuclei_pma_setup_dma_from_fdt(const void *fdt, unsigned int max_entries)
++static bool dr1v90_single_fw_region(void)
 +{
-+	int parent, subnode, rc;
-+	uint64_t addr, size;
-+
-+	if (!fdt || !max_entries || max_entries > MATTRI_MAX_REGIONS)
-+		return SBI_EINVAL;
-+
-+	parent = fdt_path_offset(fdt, "/reserved-memory");
-+	if (parent == -FDT_ERR_NOTFOUND)
-+		return 0;
-+	if (parent < 0)
-+		return SBI_EINVAL;
-+
-+	fdt_for_each_subnode(subnode, fdt, parent) {
-+		if (!fdt_node_is_enabled(fdt, subnode))
-+			continue;
-+
-+		if (fdt_node_check_compatible(fdt, subnode, "shared-dma-pool"))
-+			continue;
-+
-+		if (!fdt_getprop(fdt, subnode, "no-map", NULL))
-+			continue;
-+
-+		rc = fdt_get_node_addr_size(fdt, subnode, 0, &addr, &size);
-+		if (rc) {
-+			sbi_printf("%s: invalid DMA pool reg in %s\n", __func__,
-+				   fdt_get_name(fdt, subnode, NULL));
-+			return SBI_EINVAL;
-+		}
-+
-+		rc = nuclei_pma_set(addr, size, MATTRI_BASE_NOC, max_entries);
-+		if (rc) {
-+			sbi_printf("%s: failed to configure PMA for %s (%d)\n",
-+				   __func__, fdt_get_name(fdt, subnode, NULL), rc);
-+			return rc;
-+		}
-+	}
-+
-+	return subnode == -FDT_ERR_NOTFOUND ? 0 : SBI_EINVAL;
++	return true;
 +}
-diff --git a/platform/generic/nuclei/objects.mk b/platform/generic/nuclei/objects.mk
++
++static int dr1v90_platform_init(const void *fdt, int nodeoff,
++				const struct fdt_match *match)
++{
++	generic_platform_ops.early_init = dr1v90_early_init;
++	generic_platform_ops.timer_init = dr1v90_timer_init;
++	generic_platform_ops.single_fw_region = dr1v90_single_fw_region;
++
++	return 0;
++}
++
++static const struct fdt_match anlogic_dr1v90_match[] = {
++	{ .compatible = "anlogic,dr1v90" },
++	{ /* sentinel */ },
++};
++
++const struct fdt_driver anlogic_dr1v90 = {
++	.match_table	= anlogic_dr1v90_match,
++	.init		= dr1v90_platform_init,
++};
+diff --git a/platform/generic/anlogic/objects.mk b/platform/generic/anlogic/objects.mk
 new file mode 100644
-index 00000000..9efca52a
+index 00000000..23b5da84
 --- /dev/null
-+++ b/platform/generic/nuclei/objects.mk
-@@ -0,0 +1,7 @@
++++ b/platform/generic/anlogic/objects.mk
+@@ -0,0 +1,8 @@
 +#
 +# SPDX-License-Identifier: BSD-2-Clause
 +#
 +# Copyright (c) 2026 Zhuxu Ran <zhuxu_ran@zohomail.com>
 +#
 +
-+platform-objs-$(CONFIG_NUCLEI_PMA) += nuclei/nuclei_pma.o
++carray-platform_override_modules-$(CONFIG_PLATFORM_ANLOGIC_DR1V90) += anlogic_dr1v90
++platform-objs-$(CONFIG_PLATFORM_ANLOGIC_DR1V90) += anlogic/dr1v90.o
+diff --git a/platform/generic/configs/defconfig b/platform/generic/configs/defconfig
+index 750ad5a9..d6e832e9 100644
+--- a/platform/generic/configs/defconfig
++++ b/platform/generic/configs/defconfig
+@@ -1,6 +1,7 @@
+ CONFIG_PLATFORM_ALLWINNER_D1=y
+ CONFIG_PLATFORM_ANDES_AE350=y
+ CONFIG_PLATFORM_ANDES_QILAI=y
++CONFIG_PLATFORM_ANLOGIC_DR1V90=y
+ CONFIG_PLATFORM_ESWIN_EIC770X=y
+ CONFIG_PLATFORM_METANOIA_MT2824=y
+ CONFIG_PLATFORM_OPENHWGROUP_ARIANE=y
 
 -- 
 2.56.1
