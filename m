@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA479606A31A
-	for <opensbi@archiver.kernel.org>; Tue, 22 Dec 2026 05:03:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AABD606A31A
+	for <opensbi@archiver.kernel.org>; Tue, 22 Dec 2026 05:03:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rMrUNFA8;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HRhThkZX;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PrCXS9cR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E92ymmMo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=X7/OJKju;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=haQjD5uh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,125 +15,127 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rLDJcvdzvuBdItaAFcRbIyFDiGZWqlEAcdm+EeMpiqo=; b=rMrUNFA8LgSv9NBMVt2y+wACok
-	1VGPt8T3tRPM287TPLV1zAFG6hqvdlWabkjaCHO7rTmLOQKY4t4F+LUZVHr3QQz8UuDRv9oIf/BHR
-	6tONNI3M/VT79X+CXvWoXe7hlhiw41qWpQsQodSdx2d4YC+H+NIRANymAUCO7wxhiOQyXkqJwht5q
-	iTHZ3Ylkc1csfjcOAD379uEvHagbXukTFEICVjod42kx9tHC5qu5vpX2tY2AftSXNpxTpnW1eenXh
-	fk6hM/kMLRzScamx5qcwpRIv0DYTeDuY/hqJMoApsTTC6LUFQFxxdmCW8Msw7oDDteWJsmCgyYu43
-	X+lZBz4w==;
+	bh=iwrhFcrnwtb74vlL/JCBlUF/s1X9Izo1YEVU02ZuUH0=; b=E92ymmMoB1b+lfrCWfpPBIqpCf
+	WIH3I1bDoxN2s5WZ9WkwaryHy/t+Vxh9SzwUuPejio/JoECokHJcqbBjUtf2TzisRZ2iS4zSaOGXi
+	TFXbPPMFDN/5Mwhj9ZzwKjwXgJajUS/duz0loe1myBnT1V9NJE0EFjq7ZNGd9vORJbAlkU98MTfEh
+	bkQu32pUko1i6QpeHlMBkj2roX66HSC6cJx+hdnOc9mRS3XN61XtaJGiORlp7Nh+9bbY48M2YXuew
+	L98693iOgKuzUOrXU55QUa5elv2pnOV8quHeg+dyWdanUX8ypE45mVscw8GT8kkwgAlGiTaBi0IQd
+	zzn0gg3Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfs1d-00000009iAx-2yaj;
-	Tue, 22 Dec 2026 05:03:01 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xfs2B-00000009iGN-3igY;
+	Tue, 22 Dec 2026 05:03:35 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfs1a-00000009iAb-3bPa
+	id 1xfs29-00000009iFh-38Gm
 	for opensbi@lists.infradead.org;
-	Tue, 22 Dec 2026 05:03:00 +0000
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM0kdLN881991
-	for <opensbi@lists.infradead.org>; Tue, 22 Dec 2026 05:02:57 GMT
+	Tue, 22 Dec 2026 05:03:35 +0000
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM0kGUs2122994
+	for <opensbi@lists.infradead.org>; Tue, 22 Dec 2026 05:03:33 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=6PXF0P4K7bj7JTo7lFK6sC1d
-	aD3EugS/miZjiv46YY8=; b=HRhThkZXGon7NoWpsdZJiPWV603Fr9peycGj+7k+
-	yJJ+vWsro3nW0BWCROSb0Dvqjk6ol79Fy+6AqgQ/7uZij993bk7Op2Nmd3noUoL0
-	5gtf54+iduBFHe4YOTvqrgFohFP4T2GkrJ7R7SisbWkMJkf2lGjGo7GRER+Wx2gx
-	hB1CxvEoYiaXaywJkauSWytdh/jerakDFe8jufzOjE0NQ06o0hqm4Nha7feZ5TaJ
-	wFbHNRRypPYLVCvUgibT0FsOLJZh+oUq6nOxGvWCR1spw2YhKnFTRVv6Qrar58Ju
-	bWGtkeUKPi0quHKmBl0ccsSSb1qt60ZN2uSAlNz0JaigBg==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqbvas71g-1
+	:references:subject:to; s=qcppdkim1; bh=Ql8QxqnPDdk9NZMQ1op2DuAX
+	XILezbMmqZ11HstHzV0=; b=X7/OJKju3Qyv5GWl0OsqvJ0wjQtFs2jpujvJ1ClQ
+	ywkbf0sA9PBM4cEs0Ii6Qu02rOveGJGSmtUgQcanlBB7eLsxtt9IiX/emyLjOnDA
+	QDnfYpeVjmJa+kzHNHarqKHyEI3wwr+jm1PHUxcffkqpK/NtkA+tBuw1iAvBkG+Y
+	bZ027GNW3yndOXppcdo8fO4sKuOhxmA8zSurOF/OnUc0iBN2+Pw81NIY0/ttWJY6
+	Izko87Pe1xfIO8znEOiwK0eZEA/U2muXOReX1sbVF4KbHPLU86UVwOqikp0UjTwW
+	kKLeezqs3o+o7ZSnAYkkO3jESbfhD2I8EUxSOF0hrCtwow==
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqbug974h-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <opensbi@lists.infradead.org>; Tue, 22 Dec 2026 05:02:57 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38ab6e9c69bso800255eec.0
-        for <opensbi@lists.infradead.org>; Mon, 21 Dec 2026 21:02:57 -0800 (PST)
+	for <opensbi@lists.infradead.org>; Tue, 22 Dec 2026 05:03:33 +0000 (GMT)
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-139b62317d0so1154384c88.0
+        for <opensbi@lists.infradead.org>; Mon, 21 Dec 2026 21:03:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797915777; x=1798520577; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1797915812; x=1798520612; darn=lists.infradead.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=6PXF0P4K7bj7JTo7lFK6sC1daD3EugS/miZjiv46YY8=;
-        b=PrCXS9cR+FXxKw4xIzA+u8mt3ymv8qeW2O6eh7oAKVR1jkuD0B9sBSGuIm7m0F7A9H
-         Mf5h/q5sU3sDqeVc1KYHn7ecHzbUPJq7YHmj05dZzzRfd4Jb4Ulq/8Z1JcgsgDje2weD
-         2I/jbOXhjAwRjYkq3AkdhiK8z9EH9BS7rCbMulLu0fcz6hEo6m2mspf2If+hq+0hnrOT
-         a/Gqmlg4A166MsEKiygMwDDT+FPJSx7ugc40atjrVC0V1oDl/KWa/PS06OKXB0uGTt/T
-         yY0JMmZzKTed/c6bAnTIufPBbvNITf9CfpNT7yUF2GRSyw7rMJqQpU4tEYgrJvPIZOe0
-         ffNw==
+        bh=Ql8QxqnPDdk9NZMQ1op2DuAXXILezbMmqZ11HstHzV0=;
+        b=haQjD5uhIDosJzRlt+/ZRr2D5Uk0INECdjKvGDqPh0DCzFAq0lQ5iDVeoPVROShg3Z
+         qHZdwiPhIZX8+QNKRDnZwtsHSEb36CR3bITn1r2xATXaZj9QZYryZ5MOXHbMrx0ULM/s
+         EiUlv+B1IxPfnPgBz3Nz0rnXOoArvSalRhAUaC85na2soujkxRI4sSzahrqB8Tp6JWRM
+         wIDoqkQy7siAVhI6G2+3owYhLFCNGgVNBMM43pDhAMjXPFrVpojL8PUaBvIibW1gb+8t
+         z80NekMevFErMWBTLKbQWWfEKNWfHc6P4TKiuEPFjBwJKmhS0CPIi4MlSh4rCzlnClQj
+         ey7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797915777; x=1798520577;
+        d=1e100.net; s=20260707; t=1797915812; x=1798520612;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6PXF0P4K7bj7JTo7lFK6sC1daD3EugS/miZjiv46YY8=;
-        b=O58J6sh5UjDe1IvUcmZAeXY1UpBDj/7L6v4CNyFiDc/6ggXGth4mz/nP9V1cUuyOj9
-         C/ak0tuM+ZGhAwFCtvIPLkfWhIlDpIzbE3hqRoTcdtdYaEAjlj3EcFQK2eJm3tYKuh+q
-         ZWZmzczYe1gA8vWDHzE5hDbKeV9Jrx/2ALTHgaWa+eBtgMudE0hyZsGb8zaMAQdxh5X0
-         yjwfEiKljR53zkADjv7I8EgG4IBz4BE7ginqsGOddbkHLNdlOFMK4cXzukNZwUKUwJkL
-         S9PVsgPyciUefXCr767XYj0DouyX4cS+Q3BeVX/6YD/5LnQ0S/kkdLeZVyMKnnkxATF/
-         h1UQ==
-X-Gm-Message-State: AB4q+uHo+jzngt09YyfLn/N7Z6XBKa7caOkKw6qWJKBmTw12wSHAKzYr
-	UjrF4z+BVKnp5Gnrt2nlxOaQM9w0+AOqxNVNr7JMlQVT1LFPTJEJVGUtl+JDkDYC9Yo00P+u7RU
-	n9hdU24iznSxfZUmyFU/Vi9WAoen5FL9ic1GqYUxVEaAvQOl7rN+cAZgHWXN30eNuiQ==
-X-Gm-Gg: AZFdTZe4XpFZWwm9Fxd5tNPgh0r2h0tNlbnO6Pt1mKA3LSv0xdvoVT9KhAICj64VNwU
-	AkuLUOZIHqiqgo/fhuSTPYvmH2vlxE7ceGuD1i/YaGls7Z31l156iNHQHnFi1zHL81tQR26kKUv
-	DjphWwsJ0kkZgyGF3nUfqlEtXgkNA9w3nPxwfb7mvI9/0peqksMnGCh0PxFzxgapFPVteaDzsEQ
-	14VQYafeDchLrmvporO+osSsUZBY6MxqvATgH10LlseJmFqUa8JhwFzCbBf5olsvItF1I20o+ec
-	CEYuU7edwot3IvltUEByjWhXvSk7y/tLAYQiQEjDSK02gqUbFejeQvDdZYN4U5WVbhK9+ulIjiO
-	RT/Pbsm/M6dW3zj2TguCMPBOOs/gz1jaCQB6dLPQi9cZY5y778ALGHuzry0z+YOZ7qNvqodCJ6R
-	yrgYSheZ9wnY4KdfNortChj4JyViLVv+yY8tkNf1x2dSrVVI91eZOJjw330B7s2n0OF3sA00+zw
-	GL30JEpwjs=
-X-Received: by 2002:a05:7300:1888:b0:389:c27a:e550 with SMTP id 5a478bee46e88-38b27835666mr1266506eec.25.1797915776694;
-        Mon, 21 Dec 2026 21:02:56 -0800 (PST)
-X-Received: by 2002:a05:7300:1888:b0:389:c27a:e550 with SMTP id 5a478bee46e88-38b27835666mr1266479eec.25.1797915776134;
-        Mon, 21 Dec 2026 21:02:56 -0800 (PST)
+        bh=Ql8QxqnPDdk9NZMQ1op2DuAXXILezbMmqZ11HstHzV0=;
+        b=Z3OqpE7iDE9fKvqehVf7vIV9wWCOSVpl0QGdW2xJVyujp9huuBkTHPFAV8+he1qA29
+         WQpHOl3Pupg1o5iWH+oQ4bznEPwBfDqSN8KxAt6uPnZzimSEy/VKzMrUEJpbZDhstHyr
+         64P3Kiq/MHBpQiQbxhD7CWxkehOcliPYKCCrw5mdsJHulftoheV2yjodzslMJppPoCWA
+         jWMEOtLOyk40WeXJTGDreFaPl2Ng0hm2UmqYczRSXfSaCN9+dD22ISzDqnLjFrJZgvke
+         mzfc8c5vcSn/pFV+61zv6tixA+pOXNPZWtj/TuHUszjbyoR3meLE3y6C+q9KXbZlmor2
+         tZIg==
+X-Gm-Message-State: AB4q+uFa5ItjcTFHGkwtNUhitQ+JDT3JbFgMBAA8ws57bqnVL0s2zNKC
+	NjiJ2dkNlKeFar3OhOSaGU8JG8vAaoWtHm6QfcTivuh2/wVX21y0M6/NT0fqxK6dwT0QRPTBajv
+	0slkr6p5jZEeVAimZNmECiXuiZPwWHFm2RC89tR6fsRv1hZ1wXnpNRh6X3kF2RIS8qg==
+X-Gm-Gg: AZFdTZc6rC4deqjy22PZvX4yn65phEcVERn8fLKQSHcyad41WQ5b2W088pQp1hEMj0p
+	B+6XPZYefDkqqjF7Tw9iFkc7n68vEaV94KRIpp5H8kA8PGhh7jmBTgud+hXJQ7ZIFtpkUXJa2pn
+	uRgw4PPuNE2GlUU7kKI42bVIVySV3qDpHzpGu236RfwYrCTzjesX/lHgbttaOR+dCTrUO3gtT8+
+	W1LQxpCni6+PnYa0TsUNHwfUqQdv+B/UK76ZpL7oxbH8Cp7YhFJ7pGuIQBMim7D1sYi8uxzGC3C
+	5vXN+iaLqa2RYYimsf4SF0W/6o5zpMaYI47xnACUJ2P3sM6l+gQR/DuNisjW34qEA9GgMfAD1Ho
+	mjZvne1sI3zcB68fuVfTXujjQwH+eVISsFZExOzhcaJi/H4rEIYFVkfKYBVg/wCMmVFq4YigEVd
+	BhAVUdzfnTGGRCIy2dp7N1fxd04IO6dUsPCgCJqdpsdoa7LLhUVahy8gex00Knp7L0vTIxoRGPu
+	Xb6Jyc7Leye
+X-Received: by 2002:a05:701a:cc8b:20b0:1b6:2db5:7882 with SMTP id a92af1059eb24-1c9b74152abmr848397c88.9.1797915812347;
+        Mon, 21 Dec 2026 21:03:32 -0800 (PST)
+X-Received: by 2002:a05:701a:cc8b:20b0:1b6:2db5:7882 with SMTP id a92af1059eb24-1c9b74152abmr848379c88.9.1797915811813;
+        Mon, 21 Dec 2026 21:03:31 -0800 (PST)
 Received: from hu-himchau-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a2ffc12sm31936019eec.7.2026.12.21.21.02.54
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm28767819c88.9.2026.12.21.21.03.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 21:02:55 -0800 (PST)
-Date: Tue, 22 Dec 2026 10:32:51 +0530
+        Mon, 21 Dec 2026 21:03:31 -0800 (PST)
+Date: Tue, 22 Dec 2026 10:33:27 +0530
 From: Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
 To: Pawandeep Oza <pawandeep.oza@oss.qualcomm.com>
 Cc: opensbi@lists.infradead.org, Anup Patel <anup@brainfault.org>
-Subject: Re: [PATCH 1/2] lib: utils/mpxy: Make RPMI bridge message token
- increment atomic
-Message-ID: <ayoEe6PO-mPZ5Dla@hu-himchau-blr.qualcomm.com>
+Subject: Re: [PATCH 2/2] lib: utils/mpxy: Remove unused domain field and tidy
+ RPMI bridge code
+Message-ID: <ayoEn0NN1Rib7212@hu-himchau-blr.qualcomm.com>
 References: <20261222001222.466434-1-pawandeep.oza@oss.qualcomm.com>
+ <20261222001222.466434-2-pawandeep.oza@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261222001222.466434-1-pawandeep.oza@oss.qualcomm.com>
-X-Authority-Analysis: v=2.4 cv=NZtzRGD4 c=1 sm=1 tr=0 ts=6b2a0481 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+In-Reply-To: <20261222001222.466434-2-pawandeep.oza@oss.qualcomm.com>
+X-Proofpoint-GUID: EkAEx61xVLG05zptWJStVbYT94esyk7e
+X-Proofpoint-ORIG-GUID: EkAEx61xVLG05zptWJStVbYT94esyk7e
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxNCBTYWx0ZWRfX9BAYNidbbpgc
+ Sa+Bv7DyVikfR5NLzv8rUZS419C6d6It70WWAPRj8zcx3zeNLN7JL6SZn1+6MGYTmCmgZyp0cmO
+ 5/DTis3bgvl7C0CTAkqUZ9ZN2I2kiBo=
+X-Authority-Analysis: v=2.4 cv=R4KWitRX c=1 sm=1 tr=0 ts=6b2a04a5 cx=c_pps
+ a=JYo30EpNSr/tUYqK9jHPoA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=JfrnYn6hAAAA:8 a=EUspDBNiAAAA:8 a=Tvd3GlW6z3_vvh5jRh0A:9 a=CjuIK1q_8ugA:10
- a=PxkB5W3o20Ba91AHUih5:22 a=1CNFftbPRP8L7MoqJWF3:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxNCBTYWx0ZWRfX+CPs0+ueVuD9
- xb1G2NDydUB9AJByV+5wNRnc12wQD6LlMUNFSCPPOJrPr5Mzzh/vWtu4qDwoLBgaUbEYb3Np+v0
- R2t4sgupvJ++pBTRPU7BNCEEPVDNfrDKe9TQpn2vvPszH178a3Yj44OP4RVAe6aqo+ZaLBSVgSs
- RPmtFnb1re54izrLw6MIPkSMVd9K3Aif/3r1Mqrco0d0JG0n7ohB+Ua5Wkc02G8GpwUWBC8TGWd
- UrqYDxXItF2QaWwF8rM2JIf8Hvgkc2m6SYXm6YTgUx2j0R7bk5am2qojivnBvLkdDelGu22qR1D
- EOAQp2nYL/tENYXc3L0H8aiQFBcAYT3xqIVK4oT0U18Ti2xzX7afGEy0VjWPf+ZUkyseI2SNUNy
- TcihCRlCXqLj4y2vfSIBZU7q/x8Jx/uF6CYdgFgvic5T22I6TZJuCEFvcqUH0KU8nuoDUL5Nbsy
- Uj1UeN13K1Gyy2WRB9w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxNCBTYWx0ZWRfX7+mj7O+OXeTr
- 9M1jRJnJOSjTu7Bv7cAESf4n1aWq8Zetg6ZTlbGdk7Pp+8d2j/No9PFKxYjQDPexf+ZUyUDytKl
- 2Ww6448ej7FuttfK6G85uFWQMEa3fZs=
-X-Proofpoint-GUID: NoC8QJHSz0FjRn2FnM_2ecPh-cHPqzwS
-X-Proofpoint-ORIG-GUID: NoC8QJHSz0FjRn2FnM_2ecPh-cHPqzwS
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=JfrnYn6hAAAA:8 a=EUspDBNiAAAA:8 a=NqBaRVdXwU4aOqTL4VIA:9 a=CjuIK1q_8ugA:10
+ a=Fk4IpSoW4aLDllm1B1p-:22 a=1CNFftbPRP8L7MoqJWF3:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxNCBTYWx0ZWRfX2D/yTF4r5Bow
+ zlOtocceCleuFzZ+GQoeB5DxEaRnIjGRiEMeg2t1hk48CT4cZ9pzlmUbcg6DcS4uJ6IrzUcasy6
+ h/Wgd7wGqT6RkfVjmZxEvR3ggylXlkbKaMeJWFELaitwJBotqSU9rN7mWOc8zneBYGhkNSFgC0c
+ r6Sfsf8dlC7mP+7oZuvYSfkZdFfMa/H4rFcdJVpwngABch/0cey7MqjDWu8x0Qhaz2QWthGiRP9
+ 4YN0C3OcGVH9vjRM6ZBYnkiNQX0elrOUR1+ICBHz68Sp/47Bnj73w94uOoOuwp5D4rbp2NxdByi
+ vOF24eEDdIrNzM7tzqMVo9jfov+EQOM9iAbkZ96R9rAOuvQgkABe2D8EJ94o7IwtEN/Z9EU5V6f
+ xO8uU4qcYSgvgtlKaVUhkdGaRFypRGRshlAILU271FLFuqDvLwLwGlzhXktPCol1PS4AwB31mZ7
+ b+0NbkYW36iPOSeApxA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_01,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 adultscore=0 spamscore=0 bulkscore=0
- malwarescore=0 clxscore=1015 priorityscore=1501 suspectscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220014
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 phishscore=0
+ adultscore=0 priorityscore=1501 malwarescore=0 clxscore=1015
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220014
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_210259_026481_D7A3BA30 
-X-CRM114-Status: GOOD (  23.41  )
+X-CRM114-CacheID: sfid-20261221_210333_808417_446009DE 
+X-CRM114-Status: GOOD (  23.93  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -154,51 +156,88 @@ X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 04:12:21PM -0800, Pawandeep Oza wrote:
+On Mon, Dec 21, 2026 at 04:12:22PM -0800, Pawandeep Oza wrote:
 > From: Oza Pawandeep <pawandeep.oza@oss.qualcomm.com>
 > 
-> The MPXY RPMI bridge assigns a token to every message a source sends,
-> using a file-scope counter that is incremented with "++token". The
-> bridge can be entered from several harts at the same time, and "++token"
-> is a plain load/add/store. Two harts can read the same value, so two
-> messages can get the same token and one increment is lost.
+> Clean up the MPXY RPMI bridge with no functional change.
 > 
-> Use __atomic_add_fetch() so each caller gets a unique value from the
-> increment. Relaxed ordering is enough because only uniqueness is needed,
-> not ordering against other memory accesses.
+> Remove the "domain" member of struct bridge_rpmi_endpoint. It was only
+> written in bridge_rpmi_setup_group() and never read, because the owning
+> domain is already tracked in the source/destination endpoint
+> (ep.dom). Drop the store and the now-unneeded "(void)chan" statement
+> in bridge_rpmi_setup_group().
+> 
+> Also fix cosmetic issues: remove a stray extra semicolon after the
+> header member in struct mpxy_bridge_src_ctx, and normalize the
+> alignment of active_source in struct mpxy_bridge_hart_slot.
 > 
 > Signed-off-by: Oza Pawandeep <pawandeep.oza@oss.qualcomm.com>
 > ---
->  lib/utils/mpxy/fdt_mpxy_rpmi_bridge.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
+>  include/sbi_utils/mpxy/fdt_mpxy_bridge.h | 2 +-
+>  lib/utils/mpxy/fdt_mpxy_rpmi_bridge.c    | 8 +-------
+>  2 files changed, 2 insertions(+), 8 deletions(-)
 > 
+> diff --git a/include/sbi_utils/mpxy/fdt_mpxy_bridge.h b/include/sbi_utils/mpxy/fdt_mpxy_bridge.h
+> index c86fb6ae..91cb3045 100644
+> --- a/include/sbi_utils/mpxy/fdt_mpxy_bridge.h
+> +++ b/include/sbi_utils/mpxy/fdt_mpxy_bridge.h
+> @@ -28,7 +28,7 @@ struct mpxy_bridge_dst_ctx {
+>  };
+>  
+>  struct mpxy_bridge_src_ctx {
+> -	struct rpmi_message_header header;;
+> +	struct rpmi_message_header header;
+>  	bool occupied;
+>  	bool retrieved;
+>  	bool completed;
 > diff --git a/lib/utils/mpxy/fdt_mpxy_rpmi_bridge.c b/lib/utils/mpxy/fdt_mpxy_rpmi_bridge.c
-> index 717bc082..836d858a 100644
+> index 836d858a..377a81a8 100644
 > --- a/lib/utils/mpxy/fdt_mpxy_rpmi_bridge.c
 > +++ b/lib/utils/mpxy/fdt_mpxy_rpmi_bridge.c
-> @@ -29,7 +29,7 @@
->  #define SBI_MPXY_BRIDGE_PROP_CHAN "riscv,sbi-mpxy-channel-id"
->  
->  extern struct sbi_rpmi_bridge_src *const fdt_mpxy_rpmi_bridge_sources[];
-> -static uint16_t token = 0;
-> +static uint32_t token = 0;
+> @@ -32,7 +32,7 @@ extern struct sbi_rpmi_bridge_src *const fdt_mpxy_rpmi_bridge_sources[];
+>  static uint32_t token = 0;
 >  
 >  struct mpxy_bridge_hart_slot {
->  	int                        active_source;
-> @@ -364,7 +364,8 @@ static int bridge_send_message_with_response(struct sbi_mpxy_channel *channel,
->  					src->header.datalen =
->  						cpu_to_le16(sizeof(src->header)) +
->  						msg_len;
-> -					src->header.token = cpu_to_le16(++token);
-> +					src->header.token = cpu_to_le16((uint16_t)
-> +							(__atomic_add_fetch(&token, 1, __ATOMIC_RELAXED)));
+> -	int                        active_source;
+> +	int active_source;
+>  	struct mpxy_bridge_src_ctx *src_ctx;
+>  	struct mpxy_bridge_dst_ctx  dst_resp;
+>  };
+> @@ -45,7 +45,6 @@ struct mpxy_bridge_slot_store {
+>  struct bridge_rpmi_endpoint {
+>  	struct mpxy_rpmi_data rpmi_data;
+>  	struct mpxy_bridge *bridge;
+> -	struct sbi_domain *domain;
+>  	struct sbi_mpxy_channel *channel;
+>  };
+>  
+> @@ -468,14 +467,10 @@ static int bridge_rpmi_setup_group(void **context,
+>  	struct bridge_rpmi_endpoint *ep;
+>  	int ret = SBI_OK;
+>  
+> -	(void)chan;
+> -
+>  	if (!context || !dom || !data)
+>  		return SBI_EINVAL;
+>  
+>  	ep = container_of(data, struct bridge_rpmi_endpoint, rpmi_data);
+> -
+> -	ep->domain = dom;
+>  	*context = ep;
+>  	return ret;
+>  }
+> @@ -531,7 +526,6 @@ static int bridge_register_destination(struct mpxy_bridge *br,
+>  	ep             = &br->dst.ep.rpmi_endpoint;
+>  	ep->rpmi_data  = bridge_dst_rpmi_data_template;
+>  	ep->bridge     = br;
+> -	ep->domain     = dom;
+>  
+>  	bridge_init_internal_channel(&br->dst.ep.ch, dom,
+>  				     br->dst.ep.channel_id);
 Looks good.
+
 Reviewed-by: Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
 
-P.S: IMO, We should have macros for the atomics.
->  
->  					bridge_src_ctx_set(src, msgbuf, msg_len,
->  							   respbuf, resp_bufsize,
 > -- 
 > 2.43.0
 > 
