@@ -2,101 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F652606A31A
-	for <opensbi@archiver.kernel.org>; Tue, 22 Dec 2026 00:12:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A669606A31A
+	for <opensbi@archiver.kernel.org>; Tue, 22 Dec 2026 00:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l6sJBvfQ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fi3l24ez
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G9ZK2jCI;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aheadcomputing.com header.i=@aheadcomputing.com header.a=rsa-sha256 header.s=selector1 header.b=Epuxoc74
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dL7s0q68IwcG7EQOb0QLY6fMuBLSH9SiTH6gJf907yQ=; b=l6sJBvfQY7f5bz5goIxZhSScIO
-	FAw8KPgwyU21NWCXtbcbvjiNom4MzwgzQvYRBwQFccJL0cKtQtfSEYliqQY1Y01sHTUkRkoJSZt7S
-	vlIzpn1OsCFONic6J/R75rYx7b3mDK0pqTNydIRLQxr/7BQCpVvi4/qRSKu+IplmV3NwcgwsvCL49
-	6sa5wUSew29W+qdMBZ4KcjY4rAJHfkOTloQOvhni6tvz+SgXWWkEbVeyU7RWnOC8ox8uEqRzJ13CT
-	7qNwMbleZPw/voBKnAApCZ2GXT3t9kxfKSkBK062y5EZBiwdLEspJjXcXOBnEgEeT7LJcWbfEje/h
-	+Wtd1o0A==;
+	bh=W9X2hKNhZhXW5MhF7daxmcd01gkyfXE0gmuRjLlKqBA=; b=G9ZK2jCIJkFtSajpspCaRCkH/h
+	AMJeovQvQyGyPeQBbWIMxLS6UHGnusU1YjXnhPC51yV/Y7fAEoKuIVJysReU4HMOS2vCH/ZJt+OsG
+	44dGp+I7ibn++U61rn+GTpFfr+Fa+LlQsSJXciU4LmB8SaSFNRGUXTkMhOIloCTl70Ni2e/C1plZt
+	Q7nO3F/08gstYlgVtAoW0R8Twi03wXCkUreaWZyJcAoYpK0LUPZtYjUW/85zZ5ofcuxCwevzoBsWa
+	0Mv9uOwbVN3RBJVLHZvGFN5zvLu87Se4nUNm0iXNoQv9KvlFfpzdYeBNhVz+Z05dTPyTtk8Lf63fn
+	C/x5Z2Vw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfnUU-00000009NAV-3HMO;
-	Tue, 22 Dec 2026 00:12:30 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xfoBj-00000009POe-21Bd;
+	Tue, 22 Dec 2026 00:57:11 +0000
+Received: from mail-southcentralusazlp170120001.outbound.protection.outlook.com ([2a01:111:f403:c10d::1] helo=SN4PR2101CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfnUS-00000009N9p-2C0f
+	id 1xfoBg-00000009POF-3ffy
 	for opensbi@lists.infradead.org;
-	Tue, 22 Dec 2026 00:12:29 +0000
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLJcxvS158218;
-	Tue, 22 Dec 2026 00:12:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=h2pZXdf3/Ze
-	ZtEraQfhhWKBWJ0fn/zKQJ0doimlhDCE=; b=fi3l24eziXfWgTm9s8pqlC0jxrC
-	/x1DU1d8SKH1JLrEChqDKRpKzldpkdTXjX356dsB77Og0MIsTr9l9Q9jMbKkH9+0
-	OkpkQ6ifgPRHUDEKKF/WusY6fKIRMM2C5s1GT3JrYKNH0Eqdbiva6UAjkVAU8UbK
-	cRk9RBVUfnKjX0rNDCEVLeSI+DLIdLY1lX5rdM+zliFAmXzP2MQ6J0f8XYkKfOHr
-	fFQsRcA4zQl4TvmWkt6loZum38r8vjSLW8OrR5HdBudqk9QLM5ysD8n7b5Tq9g5g
-	u2+LikJjbjEg38P8Ek70SoYDpDXkIO+vHAPGeR+zp+Mt1Ps+f0ezWu2UDkg==
-Received: from nalasppmta05.qualcomm.com (Global_NAT1.qualcomm.com [129.46.96.20])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq64s1yv7-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 00:12:26 +0000 (GMT)
-Received: from pps.filterd (nalasppmta05.qualcomm.com [127.0.0.1])
-	by NALASPPMTA05.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM0COOK182204;
-	Tue, 22 Dec 2026 00:12:25 GMT
-Received: from hu-devc-lv-u24-a.qualcomm.com (hu-poza-lv.qualcomm.com [10.81.92.230])
-	by NALASPPMTA05.qualcomm.com (PPS) with ESMTPS id 6BM0CPL6182449
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 00:12:25 +0000 (GMT)
-Received: by hu-devc-lv-u24-a.qualcomm.com (Postfix, from userid 467151)
-	id 2FCCE20B6C; Mon, 21 Dec 2026 16:12:25 -0800 (PST)
-From: Pawandeep Oza <pawandeep.oza@oss.qualcomm.com>
-To: opensbi@lists.infradead.org, Anup Patel <anup@brainfault.org>
-Cc: Oza Pawandeep <pawandeep.oza@oss.qualcomm.com>
-Subject: [PATCH 2/2] lib: utils/mpxy: Remove unused domain field and tidy RPMI bridge code
-Date: Mon, 21 Dec 2026 16:12:22 -0800
-Message-ID: <20261222001222.466434-2-pawandeep.oza@oss.qualcomm.com>
+	Tue, 22 Dec 2026 00:57:10 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ad6x02vUh4LgupcXhwHR/oGSmxokXzW3hG092xDZY+IIifjgdQIeNn4oatiWulIuETBK7faBbx9zlhesxhvAVPqjge2DD5gv8IxsmOS6sr8EarruTFtiIg3/qIISWshtqLycNWB5h96WX41hE8oNNb1oJ03LaEshJxDsQGdW10gbx4/D7NqKf4AvGnMxBCNENjYcoyhDpUsIXaApOIbHlLn9eLIKmfexYT3vygHj1eGqt1LWegPeH1AMiJKxAVmK5gkAQZfHDLj6luvSknqYAtypSr7OX5Gi2ZsnkH46Wb40dgTPPqiGMM1dbwr3oBxDXqmu9iHzjsi+1jHW1Hebnw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Jp3JFCdWePd+Plf+r7GRpzQBTQr3prgmrFvMtC55lXY=;
+ b=moeh6vAktF/eHCWTeFFfZXxfrN5rfKIcxYSeZ4h0i80Zm6WjxlVPbVlaLZcMLZ7dKAsBrFWut+IylB6zTwIC/lNJQxKL3h7bCNLEhQGhGi0cdATrfgE7TrNs62ToLtxJoBiVspTIJJFrWIbGFugpNNk0seCaii1E8iZKQMl2o0hIX5QK0Wldx6Mh95SNwCFeIWBIJmGm/301JUt+75tDGhQ1QUc36GD+c7mRH5TLurVNIzdcTC0VCPEpC5k+hZkxJ9PtwK6EwlmzzjQ7OnFMK7ayH4RgST92yCLLIg+jpBCd/nCKfws7twJkwM/5QMjHPFf/v+NzqzUyMdI5b2Etbw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 50.45.236.54) smtp.rcpttodomain=aheadcomputing.com
+ smtp.mailfrom=aheadcomputing.com; dmarc=fail (p=none sp=none pct=100)
+ action=none header.from=aheadcomputing.com; dkim=none (message not signed);
+ arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aheadcomputing.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Jp3JFCdWePd+Plf+r7GRpzQBTQr3prgmrFvMtC55lXY=;
+ b=Epuxoc743wYPRgYoCOffjGEd4KNEYPqPZD0J5TjkPYjYLHvbvFKpGH3VOAdLW0EXErnmXQ6hfKlQkzirudOk+nWviwRtLDe7LOTBntp14SVBfHtI79Z3FRL3Rvnf6wwuCe3VtUh5eIb4s4X4iDG30XiRO2O0uBE1zzpCqTTocze0jZgJ0knILs79XiPDwZ3THo9RtwostlkOGvGrfmUJfMlSHOptRogW8jtPFh1PasXgZ/PDj2lL8FA2gu3zZuBR9Z4HKngeFVsRoTwQFbmueK82cl2JUatBUEV1nTY/h0BlN0kvIYa6JbnSpRZlCgC+m3JHxLJwLB3YILeS7VmVlA==
+Received: from CH5PR05CA0002.namprd05.prod.outlook.com (2603:10b6:610:1f0::8)
+ by DM4PR22MB3742.namprd22.prod.outlook.com (2603:10b6:8:41::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.11; Tue, 22 Dec
+ 2026 00:57:00 +0000
+Received: from CH2PEPF000166BE.namprd04.prod.outlook.com
+ (2603:10b6:610:1f0:cafe::86) by CH5PR05CA0002.outlook.office365.com
+ (2603:10b6:610:1f0::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.5 via Frontend Transport; Tue, 22
+ Dec 2026 00:57:00 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 50.45.236.54) smtp.mailfrom=aheadcomputing.com; dkim=none (message not
+ signed) header.d=none;dmarc=fail action=none header.from=aheadcomputing.com;
+Received-SPF: Fail (protection.outlook.com: domain of aheadcomputing.com does
+ not designate 50.45.236.54 as permitted sender)
+ receiver=protection.outlook.com; client-ip=50.45.236.54;
+ helo=mail.aheadcomputing.com;
+Received: from mail.aheadcomputing.com (50.45.236.54) by
+ CH2PEPF000166BE.mail.protection.outlook.com (10.167.252.8) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
+ via Frontend Transport; Tue, 22 Dec 2026 00:57:00 +0000
+Received: from davidAhead.lan (unknown [10.8.0.35])
+	by mail.aheadcomputing.com (Postfix) with ESMTP id DAA188002B;
+	Mon, 21 Dec 2026 16:56:58 -0800 (PST)
+From: "David E. Garcia Porras" <david.garcia@aheadcomputing.com>
+To: opensbi@lists.infradead.org
+Cc: anup@brainfault.org,
+	ramiro.rubio@aheadcomputing.com,
+	"David E . Garcia Porras" <david.garcia@aheadcomputing.com>
+Subject: [PATCH] lib: sbi_tlb: Process pending requests on hart warm start
+Date: Mon, 21 Dec 2026 17:56:55 -0700
+Message-ID: <20261222005655.1710093-1-david.garcia@aheadcomputing.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222001222.466434-1-pawandeep.oza@oss.qualcomm.com>
-References: <20261222001222.466434-1-pawandeep.oza@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAwMCBTYWx0ZWRfX+ckcYxmLaAEZ
- QnotXu2epnH9oJFs5bi75ebhw8y6FGeaKegvhppy0XbVNv1YFY8YjI+FqBdJKb1jWs7UBT2UgWc
- 62hF3uLDXXwOsfE9JFZ27Li5YcSGocxYjcgo9zDFiSfUlmaDrEZRsmeQ/963W7cmiBi4EknDPxb
- w3lXzrK8FICNXupbZW/OOTOTXIHRqhuKRIbww4oBC3M0nj3rfMnjDRr0hEB07aVn6fu1zLmn/K/
- hYuPueXQsj2KQYyytXhdD2U0MBPEzbjZ6Kw1xAG5wX3O9q9OBeWCXyKITeOAO4IMbDF0HMDible
- 04E1QiSQYASQb4MvVr4L/xDWqDNC4dkw5L7Gv9dt6dVsJYgfyacAr2qc3Xg2Uqtcm5FjxogZEVE
- +0m+66Z0AmHI+cgrYwFQAyoJ6KgEbUpionCocbfRFx9fE0iPmkmUHWDglJUIYV0vMRchRtoojsb
- n1GBOmuHW+lcGQur7lQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAwMCBTYWx0ZWRfXxgNEBHPg6Uru
- qc9/SRuf/+Ur7rHoxnVimko72r7R+L+uDy0UZukZcANzd1peQMKixMd6d0Bvt4mh8k8F36NpoRa
- m6i85jNaS8LDhdksOTzr6fQa+CApbJ4=
-X-Proofpoint-ORIG-GUID: _b_LdZX-Yq1JUeOuxxanmYrYVOm7kF7h
-X-Proofpoint-GUID: _b_LdZX-Yq1JUeOuxxanmYrYVOm7kF7h
-X-Authority-Analysis: v=2.4 cv=Yb8odARf c=1 sm=1 tr=0 ts=6b29c06a cx=c_pps
- a=ouPCqIW2jiPt+lZRy3xVPw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8 a=zn18VIOqQQmu3a1h_WkA:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_06,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 clxscore=1015 impostorscore=0 phishscore=0
- priorityscore=1501 adultscore=0 lowpriorityscore=0 suspectscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220000
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF000166BE:EE_|DM4PR22MB3742:EE_
+X-MS-Office365-Filtering-Correlation-Id: 650e6d18-3815-4d15-68f0-08df5fc67c62
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|36860700016|82310400026|376014|18002099003|55112099003|10067099003|261009223027099003|261022105027099003|261102123227099003|261021123027099003|261026140227099003|261026121527099003|261028144727099003|261021121427099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: NzHYx0qlWrLSseWWe41+n36imv/zpVmKAn2wTQW5u4PFzwbwqB5cUWUIWoXtp5qU772hx+cMbg2XLvyF92zqgGuOgyQpBBOGkpD386fOUPEqIghIbSEcu+OepV6dqfcZJWuXM93eDMe6SudbolFu1tDFUlkxAOLADcbLh0s80vhYBYqJLiKaVSeLOjw5NFBSxZYwmub0yG7AYWywAxnBrCdVB924MCVOmYbYQbzf0F0ouSyF/Bq+qxpvSsSa9aJ5Uv88a84fu7G0GJoJeceryB2gvYDdDZkGFzfX0KGL1YwR/e/UMnuhXvLurbwqLWnO3wNBcq9l1X7wmjuBBsmOJ0aDJkGUpTADNTnKfzVTBCSGXSWBKrrt9vtlrxgkcr/uLB/diZ8lMFDj4FIT2cSYQKzIJpWKi8TfDOl+lFymNDmyCXfWqO2dIVG1dVnUjYNIDbadEkqG4iHIhs7hoz4ocTL3pbxJrJcHqjueM3TqrNW4ZwenTStfDhQ5A8F5INsseKEMrH6PbOfgTQO+sVMx7hCAll3DcP9PvK2cE6lePungw4bTmMjgbOB9TLMt8lWtfvPzkBvkbQrzdLjYhiN2nObmZNBqspu9wIXqrkzAqZmJAe9w3heg4YnTEpFHtJ+fmQgMLZ7uM4Wv+fzlV1W/ZicYTn4L0lf1VUuExPqOCNOVuCPrN3CuXZVMe1f4SF2iKjflZDjPeDRz1EwxHMIO3g==
+X-Forefront-Antispam-Report: CIP:50.45.236.54;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.aheadcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(36860700016)(82310400026)(376014)(18002099003)(55112099003)(10067099003)(261009223027099003)(261022105027099003)(261102123227099003)(261021123027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(56012099006)(11063799006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: d1pyHSg5DG+iiCfyP8BqtK++ZG8kJWXPNWF5ALyK5mWvjBFMwoo0sIPPz1syGal9t5McPWSHjBUBIphyRb5EgqX8VZhIZZm80Crm+HxP1PovYss/430nt0xcawImRFLmFcGyBf25m7XjK11EwuASyo52gKJHx6oLkRo+PSFrMZYkxR8P/oR8b1PRZKhddVH+TKsJqlXIOjt+kMPvqmd9CzOeqLzABbQ7o1Kf3cMrtQgu/LN1O6iPJUzWKiCFDV8eEv4OEQxehl0efLelS+IocOrXqkzzZvkEt/L/O23WMPQ5JevFAgPlzubTaSrMCSfLBr+WUw6Xgyiu+6VZKGho3i3z9mNKQ3LObqbx3EqsavUtfyhX9rtgF5hdapMDZCrQ7Fp67//pcGIFxyhlzOudXCTOY+mgWKWA9RZ0dDy1pZJpVCVPbGbn0yGsqxPhkCnr
+X-OriginatorOrg: aheadcomputing.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 00:57:00.3841
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 650e6d18-3815-4d15-68f0-08df5fc67c62
+X-MS-Exchange-CrossTenant-Id: 53cf747c-7b8f-4d06-8b1e-b22383a3fabf
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53cf747c-7b8f-4d06-8b1e-b22383a3fabf;Ip=[50.45.236.54];Helo=[mail.aheadcomputing.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-CH2PEPF000166BE.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR22MB3742
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_161228_562510_7D1367A0 
-X-CRM114-Status: GOOD (  14.01  )
-X-Spam-Score: -2.7 (--)
+X-CRM114-CacheID: sfid-20261221_165708_977359_42664E10 
+X-CRM114-Status: GOOD (  12.13  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,83 +126,64 @@ X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Oza Pawandeep <pawandeep.oza@oss.qualcomm.com>
+From: Ramiro Rubio <ramiro.rubio@aheadcomputing.com>
 
-Clean up the MPXY RPMI bridge with no functional change.
+sbi_ipi_send_many() reads the state of the target harts only once. If a
+target hart does HART_STOP after that read, the sender can queue its TLB
+request after the target ran its pending IPIs for the last time in
+sbi_ipi_exit().
 
-Remove the "domain" member of struct bridge_rpmi_endpoint. It was only
-written in bridge_rpmi_setup_group() and never read, because the owning
-domain is already tracked in the source/destination endpoint
-(ep.dom). Drop the store and the now-unneeded "(void)chan" statement
-in bridge_rpmi_setup_group().
+On the next HART_START, sbi_tlb_init() re-initializes the FIFO of the
+target hart and drops the request. The tlb_sync counter of the sender is
+never decremented, so the sender spins in tlb_sync() forever. The
+re-init can also reset the FIFO lock while a late sender holds it.
 
-Also fix cosmetic issues: remove a stray extra semicolon after the
-header member in struct mpxy_bridge_src_ctx, and normalize the
-alignment of active_source in struct mpxy_bridge_hart_slot.
+Fix this by keeping the FIFO on a warm start and processing the queued
+requests. A sender still waits until the target hart is started again if
+the platform does not process IPIs while the hart is stopped.
 
-Signed-off-by: Oza Pawandeep <pawandeep.oza@oss.qualcomm.com>
+Tested on QEMU virt with 4 harts: two harts send remote_fence_i in a
+loop while a third hart is repeatedly stopped and restarted.
+
+Fixes: b677a9b8d641 ("lib: Implement hart hotplug")
+Signed-off-by: Ramiro Rubio <ramiro.rubio@aheadcomputing.com>
+Signed-off-by: David E. Garcia Porras <david.garcia@aheadcomputing.com>
 ---
- include/sbi_utils/mpxy/fdt_mpxy_bridge.h | 2 +-
- lib/utils/mpxy/fdt_mpxy_rpmi_bridge.c    | 8 +-------
- 2 files changed, 2 insertions(+), 8 deletions(-)
+ lib/sbi/sbi_tlb.c |   19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/include/sbi_utils/mpxy/fdt_mpxy_bridge.h b/include/sbi_utils/mpxy/fdt_mpxy_bridge.h
-index c86fb6ae..91cb3045 100644
---- a/include/sbi_utils/mpxy/fdt_mpxy_bridge.h
-+++ b/include/sbi_utils/mpxy/fdt_mpxy_bridge.h
-@@ -28,7 +28,7 @@ struct mpxy_bridge_dst_ctx {
- };
+diff --git a/lib/sbi/sbi_tlb.c b/lib/sbi/sbi_tlb.c
+index ab1e3a9..9890bf5 100644
+--- a/lib/sbi/sbi_tlb.c
++++ b/lib/sbi/sbi_tlb.c
+@@ -488,14 +488,21 @@ int sbi_tlb_init(struct sbi_scratch *scratch, bool cold_boot)
+ 	tlb_sync = sbi_scratch_offset_ptr(scratch, tlb_sync_off);
+ 	tlb_q = sbi_scratch_offset_ptr(scratch, tlb_fifo_off);
+ 	tlb_mem = sbi_scratch_read_type(scratch, void *, tlb_fifo_mem_off);
+-	if (!tlb_mem) {
+-		tlb_mem = sbi_malloc(
+-				sbi_platform_tlb_fifo_num_entries(plat) * SBI_TLB_INFO_SIZE);
+-		if (!tlb_mem)
+-			return SBI_ENOMEM;
+-		sbi_scratch_write_type(scratch, void *, tlb_fifo_mem_off, tlb_mem);
++	if (tlb_mem) {
++		/*
++		 * Warm start: run the requests queued after the last IPI
++		 * drain of the stop path, their senders wait in tlb_sync().
++		 */
++		tlb_process(scratch);
++		return 0;
+ 	}
  
- struct mpxy_bridge_src_ctx {
--	struct rpmi_message_header header;;
-+	struct rpmi_message_header header;
- 	bool occupied;
- 	bool retrieved;
- 	bool completed;
-diff --git a/lib/utils/mpxy/fdt_mpxy_rpmi_bridge.c b/lib/utils/mpxy/fdt_mpxy_rpmi_bridge.c
-index 836d858a..377a81a8 100644
---- a/lib/utils/mpxy/fdt_mpxy_rpmi_bridge.c
-+++ b/lib/utils/mpxy/fdt_mpxy_rpmi_bridge.c
-@@ -32,7 +32,7 @@ extern struct sbi_rpmi_bridge_src *const fdt_mpxy_rpmi_bridge_sources[];
- static uint32_t token = 0;
++	tlb_mem = sbi_malloc(
++			sbi_platform_tlb_fifo_num_entries(plat) * SBI_TLB_INFO_SIZE);
++	if (!tlb_mem)
++		return SBI_ENOMEM;
++	sbi_scratch_write_type(scratch, void *, tlb_fifo_mem_off, tlb_mem);
++
+ 	ATOMIC_INIT(tlb_sync, 0);
  
- struct mpxy_bridge_hart_slot {
--	int                        active_source;
-+	int active_source;
- 	struct mpxy_bridge_src_ctx *src_ctx;
- 	struct mpxy_bridge_dst_ctx  dst_resp;
- };
-@@ -45,7 +45,6 @@ struct mpxy_bridge_slot_store {
- struct bridge_rpmi_endpoint {
- 	struct mpxy_rpmi_data rpmi_data;
- 	struct mpxy_bridge *bridge;
--	struct sbi_domain *domain;
- 	struct sbi_mpxy_channel *channel;
- };
- 
-@@ -468,14 +467,10 @@ static int bridge_rpmi_setup_group(void **context,
- 	struct bridge_rpmi_endpoint *ep;
- 	int ret = SBI_OK;
- 
--	(void)chan;
--
- 	if (!context || !dom || !data)
- 		return SBI_EINVAL;
- 
- 	ep = container_of(data, struct bridge_rpmi_endpoint, rpmi_data);
--
--	ep->domain = dom;
- 	*context = ep;
- 	return ret;
- }
-@@ -531,7 +526,6 @@ static int bridge_register_destination(struct mpxy_bridge *br,
- 	ep             = &br->dst.ep.rpmi_endpoint;
- 	ep->rpmi_data  = bridge_dst_rpmi_data_template;
- 	ep->bridge     = br;
--	ep->domain     = dom;
- 
- 	bridge_init_internal_channel(&br->dst.ep.ch, dom,
- 				     br->dst.ep.channel_id);
+ 	sbi_fifo_init(tlb_q, tlb_mem,
 -- 
 2.43.0
 
