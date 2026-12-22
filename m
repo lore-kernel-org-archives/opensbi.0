@@ -2,111 +2,139 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A669606A31A
-	for <opensbi@archiver.kernel.org>; Tue, 22 Dec 2026 00:57:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8766606A687
+	for <opensbi@archiver.kernel.org>; Tue, 22 Dec 2026 04:02:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G9ZK2jCI;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aheadcomputing.com header.i=@aheadcomputing.com header.a=rsa-sha256 header.s=selector1 header.b=Epuxoc74
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AG35I0Ee;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IWQrxbs1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dkjRZrz/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=W9X2hKNhZhXW5MhF7daxmcd01gkyfXE0gmuRjLlKqBA=; b=G9ZK2jCIJkFtSajpspCaRCkH/h
-	AMJeovQvQyGyPeQBbWIMxLS6UHGnusU1YjXnhPC51yV/Y7fAEoKuIVJysReU4HMOS2vCH/ZJt+OsG
-	44dGp+I7ibn++U61rn+GTpFfr+Fa+LlQsSJXciU4LmB8SaSFNRGUXTkMhOIloCTl70Ni2e/C1plZt
-	Q7nO3F/08gstYlgVtAoW0R8Twi03wXCkUreaWZyJcAoYpK0LUPZtYjUW/85zZ5ofcuxCwevzoBsWa
-	0Mv9uOwbVN3RBJVLHZvGFN5zvLu87Se4nUNm0iXNoQv9KvlFfpzdYeBNhVz+Z05dTPyTtk8Lf63fn
-	C/x5Z2Vw==;
+	bh=9Qs7QdypQBae9zPTck7IgUHBsDjueGQbDsMK2/HpMiM=; b=AG35I0EeWIoM3zH6UTClqE5ZWL
+	M05riidSPqVyS9nOTRZSlqkWHG85uHTQ/0VL5MCnzlEQ3hFF6kgZ7kJARRKzJ5BmYXUaIf/MfhkH/
+	l74Team0dKSz1SZpVuF8OiyYnwvsaHbQ3TPpcmwKEooMYzGtona3Hm1Y4w4iKJLaB+ZLKxvJlPq6S
+	r2MdE7hiWiZSDCdtffmlDQUr8juMDWLKrbpCrOh65Qm0NJprl4BD4zpfAp6nZqZtENnms7EEdfvOc
+	W1UV+5wDSIe+4535i/gGrYDHYvyd+HvPZiwl7HN/gaLPNjnZeE8lPLbpI6Yxj3BxC12UFIuxvGdTr
+	7dS5/eaA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfoBj-00000009POe-21Bd;
-	Tue, 22 Dec 2026 00:57:11 +0000
-Received: from mail-southcentralusazlp170120001.outbound.protection.outlook.com ([2a01:111:f403:c10d::1] helo=SN4PR2101CU001.outbound.protection.outlook.com)
+	id 1xfr4k-00000009dZg-0Gpm;
+	Tue, 22 Dec 2026 04:02:10 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfoBg-00000009POF-3ffy
+	id 1xfr4g-00000009dYn-2q6n
 	for opensbi@lists.infradead.org;
-	Tue, 22 Dec 2026 00:57:10 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ad6x02vUh4LgupcXhwHR/oGSmxokXzW3hG092xDZY+IIifjgdQIeNn4oatiWulIuETBK7faBbx9zlhesxhvAVPqjge2DD5gv8IxsmOS6sr8EarruTFtiIg3/qIISWshtqLycNWB5h96WX41hE8oNNb1oJ03LaEshJxDsQGdW10gbx4/D7NqKf4AvGnMxBCNENjYcoyhDpUsIXaApOIbHlLn9eLIKmfexYT3vygHj1eGqt1LWegPeH1AMiJKxAVmK5gkAQZfHDLj6luvSknqYAtypSr7OX5Gi2ZsnkH46Wb40dgTPPqiGMM1dbwr3oBxDXqmu9iHzjsi+1jHW1Hebnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Jp3JFCdWePd+Plf+r7GRpzQBTQr3prgmrFvMtC55lXY=;
- b=moeh6vAktF/eHCWTeFFfZXxfrN5rfKIcxYSeZ4h0i80Zm6WjxlVPbVlaLZcMLZ7dKAsBrFWut+IylB6zTwIC/lNJQxKL3h7bCNLEhQGhGi0cdATrfgE7TrNs62ToLtxJoBiVspTIJJFrWIbGFugpNNk0seCaii1E8iZKQMl2o0hIX5QK0Wldx6Mh95SNwCFeIWBIJmGm/301JUt+75tDGhQ1QUc36GD+c7mRH5TLurVNIzdcTC0VCPEpC5k+hZkxJ9PtwK6EwlmzzjQ7OnFMK7ayH4RgST92yCLLIg+jpBCd/nCKfws7twJkwM/5QMjHPFf/v+NzqzUyMdI5b2Etbw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 50.45.236.54) smtp.rcpttodomain=aheadcomputing.com
- smtp.mailfrom=aheadcomputing.com; dmarc=fail (p=none sp=none pct=100)
- action=none header.from=aheadcomputing.com; dkim=none (message not signed);
- arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aheadcomputing.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Jp3JFCdWePd+Plf+r7GRpzQBTQr3prgmrFvMtC55lXY=;
- b=Epuxoc743wYPRgYoCOffjGEd4KNEYPqPZD0J5TjkPYjYLHvbvFKpGH3VOAdLW0EXErnmXQ6hfKlQkzirudOk+nWviwRtLDe7LOTBntp14SVBfHtI79Z3FRL3Rvnf6wwuCe3VtUh5eIb4s4X4iDG30XiRO2O0uBE1zzpCqTTocze0jZgJ0knILs79XiPDwZ3THo9RtwostlkOGvGrfmUJfMlSHOptRogW8jtPFh1PasXgZ/PDj2lL8FA2gu3zZuBR9Z4HKngeFVsRoTwQFbmueK82cl2JUatBUEV1nTY/h0BlN0kvIYa6JbnSpRZlCgC+m3JHxLJwLB3YILeS7VmVlA==
-Received: from CH5PR05CA0002.namprd05.prod.outlook.com (2603:10b6:610:1f0::8)
- by DM4PR22MB3742.namprd22.prod.outlook.com (2603:10b6:8:41::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.11; Tue, 22 Dec
- 2026 00:57:00 +0000
-Received: from CH2PEPF000166BE.namprd04.prod.outlook.com
- (2603:10b6:610:1f0:cafe::86) by CH5PR05CA0002.outlook.office365.com
- (2603:10b6:610:1f0::8) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.5 via Frontend Transport; Tue, 22
- Dec 2026 00:57:00 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 50.45.236.54) smtp.mailfrom=aheadcomputing.com; dkim=none (message not
- signed) header.d=none;dmarc=fail action=none header.from=aheadcomputing.com;
-Received-SPF: Fail (protection.outlook.com: domain of aheadcomputing.com does
- not designate 50.45.236.54 as permitted sender)
- receiver=protection.outlook.com; client-ip=50.45.236.54;
- helo=mail.aheadcomputing.com;
-Received: from mail.aheadcomputing.com (50.45.236.54) by
- CH2PEPF000166BE.mail.protection.outlook.com (10.167.252.8) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Tue, 22 Dec 2026 00:57:00 +0000
-Received: from davidAhead.lan (unknown [10.8.0.35])
-	by mail.aheadcomputing.com (Postfix) with ESMTP id DAA188002B;
-	Mon, 21 Dec 2026 16:56:58 -0800 (PST)
-From: "David E. Garcia Porras" <david.garcia@aheadcomputing.com>
-To: opensbi@lists.infradead.org
-Cc: anup@brainfault.org,
-	ramiro.rubio@aheadcomputing.com,
-	"David E . Garcia Porras" <david.garcia@aheadcomputing.com>
-Subject: [PATCH] lib: sbi_tlb: Process pending requests on hart warm start
-Date: Mon, 21 Dec 2026 17:56:55 -0700
-Message-ID: <20261222005655.1710093-1-david.garcia@aheadcomputing.com>
-X-Mailer: git-send-email 2.43.0
+	Tue, 22 Dec 2026 04:02:07 +0000
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM0k5P92183715
+	for <opensbi@lists.infradead.org>; Tue, 22 Dec 2026 04:02:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=b4/pl0KF6KhMA27gLOc7otGZ
+	ebftCxFeAWW2/ZBm8QU=; b=IWQrxbs1eZFMP1GaPsAqBlQKDDLatlGYYemhBrNI
+	AtsBm/CXgmWXP9zdRo0xDgvaa680y7XGmE6Za3DQ2bYz+06o1AV4+PRbimh+KW39
+	z/Xod2dpkjFgNhPpL0cDsEmEyG/Z6ZM4u565JSPgWRD8lyJnUoKFT8reW0D9pHuR
+	M6WHKEInHjtVFuwHeVAN5vKWJzv5FWG6FMbphUYJl51+aL+xQK7nLqEIWds2nsh5
+	zf7V/ve/8VplBhtIUn1x5pAp+ZMQNX5Nie7OY00ZpeuM5t595oIHkOrAA4wpclWn
+	xl3GjyQJ+zvQWtmUjtZDPu2COmqbdXrxr/zOpRlOxLGb/g==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq3geb5da-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <opensbi@lists.infradead.org>; Tue, 22 Dec 2026 04:02:04 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38ab6e9c69bso719482eec.0
+        for <opensbi@lists.infradead.org>; Mon, 21 Dec 2026 20:02:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797912124; x=1798516924; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=b4/pl0KF6KhMA27gLOc7otGZebftCxFeAWW2/ZBm8QU=;
+        b=dkjRZrz/dozm7Qxt781pWuTB+TlygBsszFNDwNMW1D3jokvLoSIW4Tav/6jJeYfMTt
+         sKQVBWwxy3b7RqjW/5PhUFuRutq5vywr8ouNAexfQ9/jVuIsQmGPTb41H8rXmYq8yGwJ
+         9y5ZqP6AAfegp/YdgLhwd2Q5knLzmDhKrBKxjaVbHqVOon+nIOQVBJI88ERCNI1EKJWP
+         DVYRjMdRSbYW4yw/gL6CuLicCQyfMwVyC+vCcpE8w6P29pechoJeW3Z7unlC1Owd9CFW
+         BGb38YKEYMl8PSQZtGDClD/zFc9kOa8NKN6MWsEBogGMCuU0SnFdK5pfnZ2/ysqKzLqq
+         iFSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797912124; x=1798516924;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=b4/pl0KF6KhMA27gLOc7otGZebftCxFeAWW2/ZBm8QU=;
+        b=2Yst8zvBNuyxjJI51dKakyEea6fqiodfjz5Nz9d/dvY67AGyyNbtCo9r/AelXuSv9r
+         3yPZYGdTRqlAvDJOvllCh0gyO7F3B7xu4bPVLjTBsZ6i6neRPZ4nF6j11m2+X0aMtVa1
+         xcBon8a22hH3RT8yi0DYPhMejoUhJ5psPGnFuwguROW21SIb8qWDrnTbMkKDwX4KyuxI
+         SsLQWEYlwudUJ5e/A9+m9/sL62ifobsPPVI9k2+TeB2f9jMo99JPRQTeEbJb/9P9m2vL
+         33VgkV0JZuD/JxOHMd23r04dKQbk4w793GGkjMyxyPQFtuHsvDzSOdt1MLaoCfpunsyN
+         Aszg==
+X-Gm-Message-State: AB4q+uEl+o+8trlvBe/WFAspY7zgL08lGcsKgkEXTaxXtEtVoLaSdA14
+	fcFajxDeyDePBAcWTtwgDvpq1/SYASuOSSrqo+DtEpGnQtYYVJf38tijMmpWzsgYPnmQ3gtBnnO
+	Yxu8xXt2bDo9Bg5WoKEzyAPQVjMbLpzmom1VjOGca5HPvUPAalCskJjML3fTsK8R1pw==
+X-Gm-Gg: AZFdTZc5JvYDN022h+jlyuRK21k6oTwUU6zUmD8/rqzNci+JJlIzOL1oh8ber/joxd5
+	IPDGG3Y5MeH8/48TkIzeLaR9LjNGoTmFQZ6vspQeAnvMSzYrdFXy06BdQD11Yg3DS6AduRtIxOw
+	RjChMIicmmAEHmlINhoBTLVdIcm5DWe94fYqpDprF995OF38CVJsv+UB3tqDAQdK9aJsfzfB/BE
+	CgzpN0SamihluhW/oS/u2l7GZ2KTpaBovy8ZdcZzb++j7X0mirkGroJn2Vzug3DL8k18X5kkQqH
+	tbCwlf+m1TdgaN3Rwb9/zjRUC4Gbf9PfbzZgBTv9HLUD+uee5kbTFJFbwRtxnttFLW4BT7hhBOL
+	rXtQjkDvSKbn6NhtRq019VOH9OTDwv5+voQRtMxrBNcc1V9To2ITIr4m7lEJJ/DzCuwEbqoyvlx
+	0RgTkKiu6DLJ+SF2A5sMpKiKdlRYw9j28JJtTQ0WOTta3H4XyOw8ZMWl1WnuvRa5LE0Lb/CN3QE
+	21mjO8tBiIC
+X-Received: by 2002:a05:701b:4506:20b0:1b7:7c3d:5521 with SMTP id a92af1059eb24-1c9b7f9c489mr777864c88.15.1797912123574;
+        Mon, 21 Dec 2026 20:02:03 -0800 (PST)
+X-Received: by 2002:a05:701b:4506:20b0:1b7:7c3d:5521 with SMTP id a92af1059eb24-1c9b7f9c489mr777841c88.15.1797912122962;
+        Mon, 21 Dec 2026 20:02:02 -0800 (PST)
+Received: from hu-himchau-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm28606666c88.15.2026.12.21.20.02.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 20:02:02 -0800 (PST)
+Date: Tue, 22 Dec 2026 09:31:58 +0530
+From: Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
+To: "David E. Garcia Porras" <david.garcia@aheadcomputing.com>
+Cc: opensbi@lists.infradead.org, Anup Patel <anup@brainfault.org>
+Subject: Re: [PATCH] lib: sbi: dbtr: release all triggers on hart warm start
+Message-ID: <ayn2NuFhOTtsYeDs@hu-himchau-blr.qualcomm.com>
+References: <20261204232538.736152-1-david.garcia@aheadcomputing.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF000166BE:EE_|DM4PR22MB3742:EE_
-X-MS-Office365-Filtering-Correlation-Id: 650e6d18-3815-4d15-68f0-08df5fc67c62
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|36860700016|82310400026|376014|18002099003|55112099003|10067099003|261009223027099003|261022105027099003|261102123227099003|261021123027099003|261026140227099003|261026121527099003|261028144727099003|261021121427099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: NzHYx0qlWrLSseWWe41+n36imv/zpVmKAn2wTQW5u4PFzwbwqB5cUWUIWoXtp5qU772hx+cMbg2XLvyF92zqgGuOgyQpBBOGkpD386fOUPEqIghIbSEcu+OepV6dqfcZJWuXM93eDMe6SudbolFu1tDFUlkxAOLADcbLh0s80vhYBYqJLiKaVSeLOjw5NFBSxZYwmub0yG7AYWywAxnBrCdVB924MCVOmYbYQbzf0F0ouSyF/Bq+qxpvSsSa9aJ5Uv88a84fu7G0GJoJeceryB2gvYDdDZkGFzfX0KGL1YwR/e/UMnuhXvLurbwqLWnO3wNBcq9l1X7wmjuBBsmOJ0aDJkGUpTADNTnKfzVTBCSGXSWBKrrt9vtlrxgkcr/uLB/diZ8lMFDj4FIT2cSYQKzIJpWKi8TfDOl+lFymNDmyCXfWqO2dIVG1dVnUjYNIDbadEkqG4iHIhs7hoz4ocTL3pbxJrJcHqjueM3TqrNW4ZwenTStfDhQ5A8F5INsseKEMrH6PbOfgTQO+sVMx7hCAll3DcP9PvK2cE6lePungw4bTmMjgbOB9TLMt8lWtfvPzkBvkbQrzdLjYhiN2nObmZNBqspu9wIXqrkzAqZmJAe9w3heg4YnTEpFHtJ+fmQgMLZ7uM4Wv+fzlV1W/ZicYTn4L0lf1VUuExPqOCNOVuCPrN3CuXZVMe1f4SF2iKjflZDjPeDRz1EwxHMIO3g==
-X-Forefront-Antispam-Report: CIP:50.45.236.54;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.aheadcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(36860700016)(82310400026)(376014)(18002099003)(55112099003)(10067099003)(261009223027099003)(261022105027099003)(261102123227099003)(261021123027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(56012099006)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: d1pyHSg5DG+iiCfyP8BqtK++ZG8kJWXPNWF5ALyK5mWvjBFMwoo0sIPPz1syGal9t5McPWSHjBUBIphyRb5EgqX8VZhIZZm80Crm+HxP1PovYss/430nt0xcawImRFLmFcGyBf25m7XjK11EwuASyo52gKJHx6oLkRo+PSFrMZYkxR8P/oR8b1PRZKhddVH+TKsJqlXIOjt+kMPvqmd9CzOeqLzABbQ7o1Kf3cMrtQgu/LN1O6iPJUzWKiCFDV8eEv4OEQxehl0efLelS+IocOrXqkzzZvkEt/L/O23WMPQ5JevFAgPlzubTaSrMCSfLBr+WUw6Xgyiu+6VZKGho3i3z9mNKQ3LObqbx3EqsavUtfyhX9rtgF5hdapMDZCrQ7Fp67//pcGIFxyhlzOudXCTOY+mgWKWA9RZ0dDy1pZJpVCVPbGbn0yGsqxPhkCnr
-X-OriginatorOrg: aheadcomputing.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 00:57:00.3841
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 650e6d18-3815-4d15-68f0-08df5fc67c62
-X-MS-Exchange-CrossTenant-Id: 53cf747c-7b8f-4d06-8b1e-b22383a3fabf
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53cf747c-7b8f-4d06-8b1e-b22383a3fabf;Ip=[50.45.236.54];Helo=[mail.aheadcomputing.com]
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-CH2PEPF000166BE.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR22MB3742
+Content-Disposition: inline
+In-Reply-To: <20261204232538.736152-1-david.garcia@aheadcomputing.com>
+X-Proofpoint-ORIG-GUID: 5Mdvhvsj2V-I4JcDssVeVDBSG4dd_y_0
+X-Proofpoint-GUID: 5Mdvhvsj2V-I4JcDssVeVDBSG4dd_y_0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxMSBTYWx0ZWRfX2DohWsZSIuMw
+ J6+chVjtAsBtuKdDP1zQNvBBVhTMdVd597xJYt5zE6tTYJACzBN/U/ibqwPVgf/MHfCIxmrbhVI
+ 2/KV4wz6OPqyUtWYSyIYrD7+cPjqmjMIyz/u814akoFn61UVnN7oCA+JGKm8LNTUuO3C9wKsulm
+ 9hhx1KnLJw8xF1XXN11FM+bWqFpH1EN3KNzjBvWCpE1nmhp46Fmb//sm81hKc/271muO+MoB8RN
+ 199s/vRBrQafW5Z2TmV85h8ysJUhF3BB+ucKA+TzZ6RHkHoPF+kyLjS6voBZDDLf8T1Y7GsiXma
+ rEEUZOzkXEh4tbKCvruCL+GRjcZP4orM2unche9h3TI31xa0koQ0ywqymIA8HZJJTlmwRn0YQIZ
+ rxoKl8IiRoYtE3dNmZCxEONf1BAWmw9akHfMh2EDXVUze1ID0EUtaj2xVSlJjLzANuiLZDTyeOA
+ pkm2MSXvEhotTWhtlBw==
+X-Authority-Analysis: v=2.4 cv=RecFmFtv c=1 sm=1 tr=0 ts=6b29f63c cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=mlbbMAg2AAAA:8 a=EUspDBNiAAAA:8 a=4Odzc2nYKDZtwTEIxlsA:9
+ a=+jEqtf1s3R9VXZ0wqowq2kgwd+I=:19 a=CjuIK1q_8ugA:10 a=PxkB5W3o20Ba91AHUih5:22
+ a=MVgJjSScqoDYXLft4fpg:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxMSBTYWx0ZWRfX2hsUM60Nwndj
+ 8W21wUsGH/VD3EzplIrSvuoC9QV0c4gqAk9t8/SuC9r2dq1CmjHQf8OAee+oS3QnT7mJzG1uv9T
+ 0enMVt/FY1V+250C6OGmOcEvSB0ZRLU=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_01,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 lowpriorityscore=0 adultscore=0 malwarescore=0 clxscore=1015
+ phishscore=0 impostorscore=0 priorityscore=1501 suspectscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220011
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_165708_977359_42664E10 
-X-CRM114-Status: GOOD (  12.13  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261221_200206_866088_50B15124 
+X-CRM114-Status: GOOD (  30.46  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,74 +147,119 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/opensbi>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "opensbi" <opensbi-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ramiro Rubio <ramiro.rubio@aheadcomputing.com>
+On Fri, Dec 04, 2026 at 04:25:38PM -0700, David E. Garcia Porras wrote:
+> On a hart warm start (HSM HART_STOP followed by HART_START),
+> sbi_dbtr_init() skips the trigger probe. It disables the shared
+> memory and sets available_trigs back to total_trigs, but it keeps
+> every trigger of the previous supervisor instance MAPPED in the
+> trigger state and armed in tdata1/tdata2/tdata3.
+> 
+> The new supervisor instance did not install these triggers and does
+> not know about them, but they still fire. Also, available_trigs no
+> longer matches the MAPPED triggers:
+> - TRIGGER_INSTALL of total_trigs triggers passes the count check
+>   and then fails with SBI_ERR_FAILED.
+> - TRIGGER_UNINSTALL of a stale trigger raises available_trigs above
+>   total_trigs.
+> 
+> Release all triggers of the hart on a warm start: clear the hardware
+> trigger with dbtr_trigger_clear() and reset the software state with
+> sbi_trigger_init(), keeping the probed type mask and index. This
+> matches other per-hart extensions (for example PMU), which also drop
+> their configuration on a warm start.
+> 
+> Move dbtr_trigger_clear() above sbi_dbtr_init() so that the new
+> helper can use it.
+> 
+> Fixes: 97f234f15c96 ("lib: sbi: Introduce the SBI debug triggers extension support")
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: David E. Garcia Porras <david.garcia@aheadcomputing.com>
+> ---
+>  lib/sbi/sbi_dbtr.c | 43 +++++++++++++++++++++++++++++++------------
+>  1 file changed, 31 insertions(+), 12 deletions(-)
+> 
+> diff --git a/lib/sbi/sbi_dbtr.c b/lib/sbi/sbi_dbtr.c
+> index c97e625f..63721bb1 100644
+> --- a/lib/sbi/sbi_dbtr.c
+> +++ b/lib/sbi/sbi_dbtr.c
+> @@ -229,6 +229,33 @@ static inline void sbi_free_trigger(struct sbi_dbtr_trigger *trig)
+>  	hart_state->available_trigs++;
+>  }
+>  
+> +static void dbtr_trigger_clear(struct sbi_dbtr_trigger *trig)
+> +{
+> +	if (!trig || !(trig->state & RV_DBTR_BIT_MASK(TS, MAPPED)))
+> +		return;
+> +
+> +	csr_write(CSR_TSELECT, trig->index);
+> +	csr_write(CSR_TDATA1, 0x0);
+> +	tdata_write_safe(CSR_TDATA2, 0x0);
+> +	tdata_write_safe(CSR_TDATA3, 0x0);
+> +}
+> +
+> +/*
+> + * Release all triggers of the hart, in software and in hardware. Used on
+> + * a warm start, where the new supervisor instance did not install them.
+> + */
+> +static void dbtr_hart_triggers_reset(struct sbi_dbtr_hart_triggers_state *hs)
+> +{
+> +	struct sbi_dbtr_trigger *trig;
+> +	u32 i;
+> +
+> +	for (i = 0; i < hs->total_trigs; i++) {
+> +		trig = &hs->triggers[i];
+> +		dbtr_trigger_clear(trig);
+> +		sbi_trigger_init(trig, trig->type_mask, trig->index);
+> +	}
+> +}
+> +
+>  int sbi_dbtr_init(struct sbi_scratch *scratch, bool coldboot)
+>  {
+>  	struct sbi_trap_info trap = {0};
+> @@ -259,8 +286,11 @@ int sbi_dbtr_init(struct sbi_scratch *scratch, bool coldboot)
+>  	sbi_dbtr_disable_shmem(hart_state);
+>  
+>  	/* Skip probing triggers if already probed */
+> -	if (hart_state->probed)
+> +	if (hart_state->probed) {
+> +		/* Warm start: do not keep triggers of the previous instance */
+> +		dbtr_hart_triggers_reset(hart_state);
+>  		goto _probed;
+> +	}
+>  
+>  	for (i = 0; i < RV_MAX_TRIGGERS; i++) {
+>  		csr_write_allowed(CSR_TSELECT, &trap, i);
+> @@ -552,17 +582,6 @@ static void dbtr_trigger_disable(struct sbi_dbtr_trigger *trig)
+>  	csr_write(CSR_TDATA1, trig->tdata1);
+>  }
+>  
+> -static void dbtr_trigger_clear(struct sbi_dbtr_trigger *trig)
+> -{
+> -	if (!trig || !(trig->state & RV_DBTR_BIT_MASK(TS, MAPPED)))
+> -		return;
+> -
+> -	csr_write(CSR_TSELECT, trig->index);
+> -	csr_write(CSR_TDATA1, 0x0);
+> -	tdata_write_safe(CSR_TDATA2, 0x0);
+> -	tdata_write_safe(CSR_TDATA3, 0x0);
+> -}
+> -
+>  static int dbtr_trigger_supported(unsigned long type)
+>  {
+>  	switch (type) {
+Looks good.
 
-sbi_ipi_send_many() reads the state of the target harts only once. If a
-target hart does HART_STOP after that read, the sender can queue its TLB
-request after the target ran its pending IPIs for the last time in
-sbi_ipi_exit().
+Reviewed-by: Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
 
-On the next HART_START, sbi_tlb_init() re-initializes the FIFO of the
-target hart and drops the request. The tlb_sync counter of the sender is
-never decremented, so the sender spins in tlb_sync() forever. The
-re-init can also reset the FIFO lock while a late sender holds it.
-
-Fix this by keeping the FIFO on a warm start and processing the queued
-requests. A sender still waits until the target hart is started again if
-the platform does not process IPIs while the hart is stopped.
-
-Tested on QEMU virt with 4 harts: two harts send remote_fence_i in a
-loop while a third hart is repeatedly stopped and restarted.
-
-Fixes: b677a9b8d641 ("lib: Implement hart hotplug")
-Signed-off-by: Ramiro Rubio <ramiro.rubio@aheadcomputing.com>
-Signed-off-by: David E. Garcia Porras <david.garcia@aheadcomputing.com>
----
- lib/sbi/sbi_tlb.c |   19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
-
-diff --git a/lib/sbi/sbi_tlb.c b/lib/sbi/sbi_tlb.c
-index ab1e3a9..9890bf5 100644
---- a/lib/sbi/sbi_tlb.c
-+++ b/lib/sbi/sbi_tlb.c
-@@ -488,14 +488,21 @@ int sbi_tlb_init(struct sbi_scratch *scratch, bool cold_boot)
- 	tlb_sync = sbi_scratch_offset_ptr(scratch, tlb_sync_off);
- 	tlb_q = sbi_scratch_offset_ptr(scratch, tlb_fifo_off);
- 	tlb_mem = sbi_scratch_read_type(scratch, void *, tlb_fifo_mem_off);
--	if (!tlb_mem) {
--		tlb_mem = sbi_malloc(
--				sbi_platform_tlb_fifo_num_entries(plat) * SBI_TLB_INFO_SIZE);
--		if (!tlb_mem)
--			return SBI_ENOMEM;
--		sbi_scratch_write_type(scratch, void *, tlb_fifo_mem_off, tlb_mem);
-+	if (tlb_mem) {
-+		/*
-+		 * Warm start: run the requests queued after the last IPI
-+		 * drain of the stop path, their senders wait in tlb_sync().
-+		 */
-+		tlb_process(scratch);
-+		return 0;
- 	}
- 
-+	tlb_mem = sbi_malloc(
-+			sbi_platform_tlb_fifo_num_entries(plat) * SBI_TLB_INFO_SIZE);
-+	if (!tlb_mem)
-+		return SBI_ENOMEM;
-+	sbi_scratch_write_type(scratch, void *, tlb_fifo_mem_off, tlb_mem);
-+
- 	ATOMIC_INIT(tlb_sync, 0);
- 
- 	sbi_fifo_init(tlb_q, tlb_mem,
--- 
-2.43.0
-
+> --
+> 2.43.0
 
 -- 
 opensbi mailing list
