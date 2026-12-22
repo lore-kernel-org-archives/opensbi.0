@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F8FD606A31A
-	for <opensbi@archiver.kernel.org>; Tue, 22 Dec 2026 12:43:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D63C8606A31A
+	for <opensbi@archiver.kernel.org>; Tue, 22 Dec 2026 18:02:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AqEJtHRy;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rb0yhVp9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sqETwx0J;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aheadcomputing.com header.i=@aheadcomputing.com header.a=rsa-sha256 header.s=selector1 header.b=LdgIUOh8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,81 +14,102 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=l9Hn50V5RYFotrKtW5uHumRLcw8tTOomihh1ylfblO0=; b=AqEJtHRynB3GhAH9f5aFgJn7sk
-	uaS+NEEyW9kkc9nfJd4qpKFMg1lAuXcnhCRKJ++Jys4HkbUshX+8ymuRV57j9QiFCk1TmhKHvJtlJ
-	yhN6h88hXCMi2paDPQKVAhDrZCr6SUahKdsBXDgWhGM2Xe0UULVmUDlywkjdUwOsciJ+1iLZSjBk5
-	Bnb1IleBzmpoG2VNJCg9z5BKVIsvNukY4HZYV//surKIXhmlQBr1ZcA4mImoMhTqdEEP2HZhiff2r
-	ssa79mJFhX8BTDEuv+fw9ufVl//IsSpGhKv+zms6q5qXb91BqsNnAEbLEEW6Qh7we6YH14EHBP6Ze
-	bBXqHmvw==;
+	bh=hO5G8OVnJOeVldcMGw0BofFjSLT0UebThSI7i5RE+EQ=; b=sqETwx0JIqXYqwt5V405Gj4ucu
+	Jh4NpTz7i7PvyBKPmLiAexUoIbTB0RZg+nyPMfLqbKU6tayV8LP9w0AWu8eMeNcUvl/xUtZDuM10v
+	2cDdDy5CyVQKMbt3zV67E8rbwcLLb3sVAo922Htyc6/EOD/54dJan+zIIeehvtbAQ/FpP6pk7Cwaw
+	BzkhHSRzXyKRLwL1csVPlp3wjOym0XvgXcD6zzB4feMuh6Kqp3aZW2zDkjSRHC+Nqm1Qi6ro4r95A
+	GYhyOj1UQf0685v6HVJGBFIRAkub/oOok8zeXqkh+SIGIWhMBNtMv2NILp0I/yJKgrM0zG3oapfeG
+	WvTEVxXw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfzCq-0000000AgAD-0Kmt;
-	Tue, 22 Dec 2026 12:43:04 +0000
-Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
+	id 1xg4BW-0000000BHKz-2NgM;
+	Tue, 22 Dec 2026 18:02:02 +0000
+Received: from mail-southcentralusazlp170120001.outbound.protection.outlook.com ([2a01:111:f403:c10d::1] helo=SN4PR2101CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfzCn-0000000Ag9B-3zMd
+	id 1xg4BU-0000000BHKA-11Sl
 	for opensbi@lists.infradead.org;
-	Tue, 22 Dec 2026 12:43:03 +0000
-Received: by mail-dy1-x132a.google.com with SMTP id 5a478bee46e88-38431138772so928075eec.1
-        for <opensbi@lists.infradead.org>; Tue, 22 Dec 2026 04:43:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797943381; x=1798548181; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IFpvT5XoCwyKypLqAES2/ZwUbZgSW+HQf8oRtOgDv+E=;
-        b=rb0yhVp9zXHWZlTUkzYB1N9WR8X387OsXjoTfc8xUF3lHeB+Hc4Q8p2a42/q9+k5AQ
-         YbR9cLaDT1m7/rNm9Pe3xfedcpjG006oOgUCVtqh0efNRS1t8bYO8ByZ5Y5bKVutNbB6
-         dsSZ4J/Uj1AeS1fRCzyLhEdSX2iYSEahCt32rZaAl7sxq9fDJCfg1sHrsVximB5OmFqb
-         Igbf5hLUVyBZ1Pu8CDDJHGq2DP3Vpx6r7ThCNsaDWCcqjfb4BlhMjTlILDbUh94HENl5
-         9Q7Kfxtu2M0SKtxAb5sgCfbRKzNoZW85PtgmnpUdzUDtVZCwrjEOZnUaMmw/wKsmJDXU
-         4E+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797943381; x=1798548181;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IFpvT5XoCwyKypLqAES2/ZwUbZgSW+HQf8oRtOgDv+E=;
-        b=NCabJxgOByYnthiozkwxB9aFid6EYm1p+aYyWYoUQleRtLl8rGnX/KQ6yub/myal0+
-         vDwZkwXPd8Cel9VZBOhCBWlhvJ4k0g+yQfxH9ZNJUoNy1t7Wjrj9fc/BqJi6ELBEuvQh
-         kGAwGj50H1c0Ang1SnzrYKnuq3nit8tddme94zfK+lu4HTxpEgREgv3SCC6mFnUvvLy5
-         yt/kNnoNr8/CQUYnC2ARU2LTPSKqQFUBa52SvMXP8t46XeS+S7CGuPlujg3yRBmK+OgZ
-         5uW9sF8mNNaHwIc5gJ4DH0VyxsHO0hM5hi15/Gq0YhXXdpsTbamlWMMrG6QxRLbMPLi4
-         yycQ==
-X-Gm-Message-State: AB4q+uGXR9CKkqV01zemhnDN7FrHB2v2oyxUGpcF/0xgyXhSrKCu63/O
-	Xa/5ZeQBLskD14n1vhafBBHMdVLoeY5L4S2LL5p6h9yWUksArLuBqmDU/b1GdM3Ud7s=
-X-Gm-Gg: AZFdTZfiFYxfC6y/UV3YCHf+XmzKMZ5uPeXq3lMSFrXzMtSpn2Lr0ED/l7NokrsYop9
-	KK/WftZD8GQ4YlUW8KkCzkdeNhY2vC7quXtugTfuFPDSRLoyrnBEOdPCy4HBJOR40BcVdwvoon4
-	VY5WQVjTOGrtw53hXmYMpsCc2RmQ++4vCZAb4PFSSOLkAdUrsBT6U2xdrf/XvngLRopVdcQhOns
-	KyqvLT7CGZ83By9dPbzq2pY7FB+7LKEQ4oxByRi6xEK+KVkzSkdAKBZcnAw3dPvj8Qe3S87khtA
-	WePUZaICm+wHNzCdPu2WDLiWZZRU3nogD5lY20pa7D13+vnAHz9EuInSJcOySPjddsoi4wpIvwJ
-	R3S4jlbhR9tL8Gk3oacIPocIn160kxWbXh7O8omvmF8+/X3g2qj/yJz3uZliBmRfq52IJS9JYhw
-	j/qHCYGf3+UCdSzHJqFUADRlBt92e1y9vmj+mquJ4xN107rQ65DcYd27E/WylLMHrh7pQ0+NwTV
-	1eX0oy79Y5xi4D6mMXDm7RMzgnq3QG56ipbtUVQK+IU+/4q3FQm/6DkDKyTS0cyY0/tnDUVWds2
-	ODlmb8gT2q3pJL2tTcn5SIRULGxO2VfAWbXWKy+9RMtYfHcDbQM3M0Fc7y2gfI6LckWBswWbVtM
-	0BMHs/GIowdzirQ==
-X-Received: by 2002:a05:7300:6115:b0:38a:cbdb:36a3 with SMTP id 5a478bee46e88-38b278d06eamr2569986eec.15.1797943380924;
-        Tue, 22 Dec 2026 04:43:00 -0800 (PST)
-Received: from alice-synthesis ([42.247.58.45])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3927a5sm32342583eec.22.2026.12.22.04.42.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 04:43:00 -0800 (PST)
-From: Rui Liu <liuruibb0811@gmail.com>
-To: opensbi@lists.infradead.org
-Cc: Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>
-Subject: [PATCH 2/2] lib: sbi_pmu: Honor the requested set for fixed counters
-Date: Tue, 22 Dec 2026 20:42:13 +0800
-Message-ID: <669b4e3581f398ccc4f76b84fc19e3d8f70cadff.1797933222.git.liuruibb0811@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <b60c0828d21ca541903c3a11618f874011cc8960.1797933222.git.liuruibb0811@gmail.com>
-References: <b60c0828d21ca541903c3a11618f874011cc8960.1797933222.git.liuruibb0811@gmail.com>
+	Tue, 22 Dec 2026 18:02:01 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vd/RMBxXjRJHVcibJl0qM2MShqYfcr5PcopHn260htTdlxEc1uuqGqfJuR+mSGZN0njz1xmTUAVQySKURfTjeQ96e7gd4vSqquk64jShvzp1aua3Pk/1WiITOGO0i/78ABA/ivrrVg0kY6F/4oHPIkvZYdcWigvSx0OjORgWc2GiEr3bCSHDgLi41kpb2xIpdBSUWD1QjPOgWE9IoDfmxySu8BfywSTIbU7i2WOIuE+0C/z/oIhLvG6JO+cHrzvjFwr6vE4bpPZ+LqjRrMyTwyBsdArSQVHfmHFna55skNFXNWPTZ0X4Wbycyq5rzfP6goSuOvHddBtZF1NCjxjmbg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=k2JrbvR1u2k+bNjHqSOJxqZMJOWu2kLgwCsCHdntzbM=;
+ b=KR0EK3lPbTV0SYqZ3q6OuHkcit1J9U6PqJnfFiI+Mc8/09XB7wwHwjIx6fDigc6yGf+D3DrEt2tiBhEINGZxdjYQ3E5DH7Yc5i+0+sQXCBlFFI8Qoj/3GTW+b2FngB79h9NrwZUYQbnPDjRemH6zg9gkMuWjqmPgJ51QEAu7VOb/86vpeBHKE73I5+xiz+bWpan3JQVN9vjEtQ3bAJIOl6GSLrDfP6I9If3pr6h1E5+MHlguni17OpykxZFFqnylZD6pBmz4Pt1xmHfgunUAgp1ndq/rl5KzAnXoaaEQAA3HxvDobcKjnq9oQkume+CGmLDOlIdpHKpPrS2B+WXsjA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 50.45.236.54) smtp.rcpttodomain=aheadcomputing.com
+ smtp.mailfrom=aheadcomputing.com; dmarc=fail (p=none sp=none pct=100)
+ action=none header.from=aheadcomputing.com; dkim=none (message not signed);
+ arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aheadcomputing.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=k2JrbvR1u2k+bNjHqSOJxqZMJOWu2kLgwCsCHdntzbM=;
+ b=LdgIUOh8j8E1eI7wP885ywjKwwv1I8oYIf0b5yUkNF4QGV1zfmbSrOESFKnYdye5qLo1iMISeBaviv5t2K+j/V11SjrCFBibmMe0ObSm8hTm2b6Jkx95I/9R8TEOfyK1Toozlr1zT71cqzWv1/Sz0BueWe0NvyghhGj3X0NtIHlcMAZPgfh1xpTGE6TRQUk/RI5W9NYE4iYM+n+QRkWae06LFqBwM+biORBTLE3Jq4Xnz8/Og3ycR5ay37+mB7L03Fi0V9urUGk4qde4QdQ80reQDKZjcmMKvTTuKC1ho1xQ8Z/PCRVt6DFc+VRkjgj7mx+cCxP01C4z41L0FjvSEA==
+Received: from PH7PR02CA0023.namprd02.prod.outlook.com (2603:10b6:510:33d::30)
+ by LV8PR22MB4456.namprd22.prod.outlook.com (2603:10b6:408:18e::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Tue, 22 Dec
+ 2026 18:01:54 +0000
+Received: from PH1PEPF00062F24.namprd02.prod.outlook.com
+ (2603:10b6:510:33d:cafe::73) by PH7PR02CA0023.outlook.office365.com
+ (2603:10b6:510:33d::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
+ 22 Dec 2026 18:01:53 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 50.45.236.54) smtp.mailfrom=aheadcomputing.com; dkim=none (message not
+ signed) header.d=none;dmarc=fail action=none header.from=aheadcomputing.com;
+Received-SPF: Fail (protection.outlook.com: domain of aheadcomputing.com does
+ not designate 50.45.236.54 as permitted sender)
+ receiver=protection.outlook.com; client-ip=50.45.236.54;
+ helo=mail.aheadcomputing.com;
+Received: from mail.aheadcomputing.com (50.45.236.54) by
+ PH1PEPF00062F24.mail.protection.outlook.com (10.167.243.53) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13
+ via Frontend Transport; Tue, 22 Dec 2026 18:01:53 +0000
+Received: from aheadcomputing.com (unknown [10.8.0.35])
+	by mail.aheadcomputing.com (Postfix) with ESMTP id 2F105800C2;
+	Tue, 22 Dec 2026 10:01:51 -0800 (PST)
+From: "David E. Garcia Porras" <david.garcia@aheadcomputing.com>
+To: himanshu.chauhan@oss.qualcomm.com
+Cc: opensbi@lists.infradead.org,
+	anup@brainfault.org,
+	ramiro.rubio@aheadcomputing.com,
+	"David E . Garcia Porras" <david.garcia@aheadcomputing.com>
+Subject: Re: [PATCH] lib: sbi_tlb: Process pending requests on hart warm start
+Date: Tue, 22 Dec 2026 11:01:49 -0700
+Message-ID: <20261222180149.1920800-1-david.garcia@aheadcomputing.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <ayoPa-WdcMpAFIp5@hu-himchau-blr.qualcomm.com>
+References: <ayoPa-WdcMpAFIp5@hu-himchau-blr.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH1PEPF00062F24:EE_|LV8PR22MB4456:EE_
+X-MS-Office365-Filtering-Correlation-Id: 12ce6058-f0dc-4a99-b7d9-08df6055a927
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|23010399003|376014|1800799024|36860700016|56012099006|11063799006|55112099003|18002099003|22082099003|261026140227099003|261028144727099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 01tnQ3QEXD31h0swtXuwaUnRNCW2B3fkd9t2XuUoddWNIkFg6gE2VOrHfBQ/eEm7FeCq6cDL6wZrsdbFsj10s45omYFnEeeCPB/93SqXiyeEWwelW8UeDGKf1gPLtRxPw95BdaRdU59+yj+hCrAEk9Lf95L+pXKqhjS9XpQ4hfu4DOMa/YokqkqYUn+2LM3CQZ/1wJpsQ1x1UZALvX+WLpcR/hICjbewf3nRYGBBGz5ypZdbXvmWWpRFkO9284LvV66ukeauxs8hd1QwMc+g3ULZL/nMjA1nO4eSdv8T/4iHtNudGCdQH7MSmvT7GDGsmT8uZrenD8PdLOLy0DteBnnorDvWXh+OqfTeh1+hvbm1O3FzBnUeXRY/L1MrPASVo88bDnBhFitBDOcyhthaOOMaPpIxRZMu7EunAtT49rLLAXC412dYhoPNlGdE/2io9wAtXlTh7rLS8lTpEyl4jZt6KfMzvDkFMY4d1HYIyJa04VxmiDaFv4VWJlSNayvt9IOhkvO9Q6A+xlQCxSebeXFutrrY+1Qhjq4GawFRfPbuT2zrAObArfSyna9QLCVgMvivOXiVaCi789BuTyVFInhn0ctwTXwVjLrydvwnZ4S+IT2h6CPkZhO4P3KMxNT4Zxh+fjJ4lpkCf1eDMqiiikxkjIVj5yz/BVJsIXUddHRSGDVsQxEsUP0fhFs8nbLLxheHQnCVJLUdyhpLfsw14A==
+X-Forefront-Antispam-Report: CIP:50.45.236.54;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.aheadcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(1800799024)(36860700016)(56012099006)(11063799006)(55112099003)(18002099003)(22082099003)(261026140227099003)(261028144727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: ss0l5EjnJlV1N7lznxOmdXaihaPGdd7kJrgef4slYX4FlbBxrn+hTUsAujR3DHXJQhJ2zL13fMZLDuHzC1iBjh0Nc4lXELmNg+bDoSD6lLz3/ptn9O68RkR6LoD8atQ5z2AoTztdocHK5YA26MWQ1aIsZ9rYfCnIDzlIiluqoG97baqstDDhpk+lOfnkSrpDiytnu1cKnU0fB1RiP1DRLj/ASWWf0r39XfXlyb5Fk+Z7dInnNyOa4MLvM21QjSJRtbYQacFB+NMcNrdtDy8SW2mBBHSqqU+nEipCDCGWgwKapBUxb+kFK6lX4plQGydcPG8qehpcilA+q8O+aDRSQYrXLz5aa+ouGthIY7VCaZHpxpKrNueC4l1ky4b4mJIon24zcN9ZZBGaG16ORmgIchxt6DFJ9R4cCzwZG1RHI9MYrZ8Bk9AdBAVnnFctHPof
+X-OriginatorOrg: aheadcomputing.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 18:01:53.5741
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 12ce6058-f0dc-4a99-b7d9-08df6055a927
+X-MS-Exchange-CrossTenant-Id: 53cf747c-7b8f-4d06-8b1e-b22383a3fabf
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53cf747c-7b8f-4d06-8b1e-b22383a3fabf;Ip=[50.45.236.54];Helo=[mail.aheadcomputing.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-PH1PEPF00062F24.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR22MB4456
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_044301_992130_2BB3879E 
-X-CRM114-Status: GOOD (  13.51  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261222_100200_318990_61BAC79C 
+X-CRM114-Status: GOOD (  10.91  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,79 +122,43 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/opensbi>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "opensbi" <opensbi-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For cycles and instructions, pmu_ctr_find_hw() returns the fixed
-counter immediately on harts with neither Sscofpmf nor XAndesPMU.
-On other harts it can fall back to the fixed counter if no
-programmable counter matches. Neither path checks whether the
-caller requested that fixed counter. As a result, COUNTER_CFG_MATCH
-can return counter 0 for CPU cycles when the set contains only
-counter 3.
+Hi Himanshu,
 
-Shift the mask by the counter base once and exclude fixed counters
-outside the requested set before either path can select them. This
-still allows a programmable counter in the set to match the event.
+> This call drains the request but leaves the TLB event bit set. This
+> bit is used by senders to see if IPI needs to be sent. If this bit is
+> not clear CPU may never send IPI assuming it was sent before and wait
+> for it forever.
+>
+> You should clear the TLB event bit also along with drainging the queue.
+> regards
+> Himanshu
 
-Fixes: 13d40f21d588 ("lib: sbi: Add PMU support")
-Fixes: 0c304b661965 ("lib: sbi: Allow programmable counters to monitor cycle/instret events")
-Assisted-by: Codex:gpt-6
-Signed-off-by: Rui Liu <liuruibb0811@gmail.com>
----
-Tested on QEMU 10.2.1 virt with the generic defconfig on RV32 and
-RV64. With -cpu rv32 or -cpu rv64, requesting CPU cycles with
-counter_idx_base = 3 and counter_idx_mask = 1 now selects counter 3
-instead of 0. The device tree maps CPU cycles to counter 3. After
-COUNTER_START, hpmcounter3 advanced during a loop in S-mode.
+Thanks for the review. sbi_ipi_init() runs before sbi_tlb_init() and
+already sets ipi_type to 0, so the TLB bit is normally clear before the
+drain.
 
-With sscofpmf=true,smcntrpmf=true added to each CPU model, asking
-for CPU cycles on counter 2 alone or instructions on counter 0 alone
-previously selected a fixed counter outside the set. Both calls now
-return SBI_ERR_NOT_SUPPORTED.
+However, you are right that it can be left set. sbi_ipi_init() clears
+ipi_type before it calls sbi_ipi_raw_clear(). If a sender sets the bit
+and raises the IPI between the two, the IPI is lost but the bit stays
+set, so later senders never raise a new one.
 
- lib/sbi/sbi_pmu.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+I think the best place to fix this is sbi_ipi_init(): call
+sbi_ipi_raw_clear() first and then clear ipi_type with an atomic
+exchange, the same order sbi_ipi_process() uses. This covers all IPI
+events, not only TLB. The TLB drain runs after that, so no queued
+request is missed.
 
-diff --git a/lib/sbi/sbi_pmu.c b/lib/sbi/sbi_pmu.c
-index 12d9a66e..dba794c1 100644
---- a/lib/sbi/sbi_pmu.c
-+++ b/lib/sbi/sbi_pmu.c
-@@ -826,11 +826,15 @@ static int pmu_ctr_find_hw(struct sbi_pmu_hart_state *phs,
- 	if (cbase >= num_hw_ctrs)
- 		return SBI_EINVAL;
- 
-+	cmask <<= cbase;
-+	fixed_ctr = pmu_ctr_find_fixed_hw(event_idx);
-+	if (fixed_ctr >= 0 && !(cmask & BIT(fixed_ctr)))
-+		fixed_ctr = SBI_ENOTSUPP;
-+
- 	/**
- 	 * If Sscofpmf or Andes PMU is present, try to find
- 	 * the programmable counter for cycle/instret as well.
- 	 */
--	fixed_ctr = pmu_ctr_find_fixed_hw(event_idx);
- 	if (fixed_ctr >= 0 &&
- 	    !sbi_hart_has_extension(scratch, SBI_HART_EXT_SSCOFPMF) &&
- 	    !sbi_hart_has_extension(scratch, SBI_HART_EXT_XANDESPMU))
-@@ -854,8 +858,7 @@ static int pmu_ctr_find_hw(struct sbi_pmu_hart_state *phs,
- 				continue;
- 		}
- 		/* Fixed counters should not be part of the search */
--		ctr_mask = temp->counters & (cmask << cbase) &
--			   (~SBI_PMU_FIXED_CTR_MASK);
-+		ctr_mask = temp->counters & cmask & ~SBI_PMU_FIXED_CTR_MASK;
- 		for_each_set_bit_from(cbase, &ctr_mask, SBI_PMU_HW_CTR_MAX) {
- 			/**
- 			 * Some of the platform may not support mcountinhibit.
--- 
-2.53.0
+I will send a v2 patch set for both changes.
 
+Regards,
+David
 
 -- 
 opensbi mailing list
