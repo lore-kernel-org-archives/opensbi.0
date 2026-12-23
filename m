@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDB1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB1E606A31F
 	for <opensbi@archiver.kernel.org>; Wed, 23 Dec 2026 14:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i1Nm0hu4;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=DnZUwDMk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WzcUPDnO;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=TKP6rPPa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,80 +14,81 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Oaf9F4nQ9QRLNBTFSN1oTm3twnlIrhzDIilbFmWYObM=; b=i1Nm0hu40RQsUwY71ZQVWay6xt
-	BY9wiKz7MQZs4QbYi4VRevwJzr5rsNjg7K2E06l7a8b887DWBoeuI9022hzkV6k7lZFPAwf4+m2mp
-	0fyuLboS4cqG/sWt7Hw0j8Vj/hq2ALeBJTd9y/NCPwVqoR5nd9RGQo4P7z90rZ48oDBDbU422B/EF
-	e0D73UhWMV/XCbghLdDpQHUWitm7DO9ReFTu68D6ssRWeScylMOT7tKzfETQjY+OtSmyp9HtZkXek
-	bB2PomD1PcM1QIIEPX4MXu1OtPE/PWwwRlLcJqZ9zGr6F/ayMxJOTWV2Ez47hqNh8ClezkFJ+4ZA4
-	m84T+Ixw==;
+	bh=x5XqlL0Flw9DN8NZirzifvfXbPvM5DQeFW9o48Bowow=; b=WzcUPDnOf+qWAzXaVjWER9aFg/
+	TLo0oLzy/i3DFfzL7kZ0ngSGndUCZx5w+tz2W/G10tL3tDaYFoLrQ5P/TAN9N6EjB/Q61oIEejJoK
+	xR4vUb/9kI452DGtfGPP738no0HjPiLRZIYwA1F9tZM++iIimc/M3vso8sj08h1+gKYNBh2i2mPmi
+	S5gzyQXDlWlgAN9SLx/v07m8jOA9ZIvxJPbSi0ntecxpi0YVBfuWc13ZEQ72Gbg4r/JLjQIG4BJvs
+	pguoIYeApkMN2cAnOh0dLJ6YqbbNZkyl5mBYNUisxqeK5SQNyL9qbcm8nD8l4OWN1DV0jGm+5JRWL
+	o9kEEwuQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgNAk-0000000DcEX-43wj;
-	Wed, 23 Dec 2026 14:18:30 +0000
-Received: from mail-dl1-x122c.google.com ([2607:f8b0:4864:20::122c])
+	id 1xgNAl-0000000DcEh-0BL2;
+	Wed, 23 Dec 2026 14:18:31 +0000
+Received: from mail-dl1-x122e.google.com ([2607:f8b0:4864:20::122e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgNAh-0000000DcCu-296p
+	id 1xgNAi-0000000DcDF-0xm3
 	for opensbi@lists.infradead.org;
-	Wed, 23 Dec 2026 14:18:29 +0000
-Received: by mail-dl1-x122c.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2663102c88.1
+	Wed, 23 Dec 2026 14:18:30 +0000
+Received: by mail-dl1-x122e.google.com with SMTP id a92af1059eb24-15ea896ddc8so2368281c88.0
         for <opensbi@lists.infradead.org>; Wed, 23 Dec 2026 06:18:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1798035506; x=1798640306; darn=lists.infradead.org;
+        d=sifive.com; s=google; t=1798035507; x=1798640307; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oVFp1Y/cFNFnwMLOigvu5iZzgvh5boPxdmgpvdOVUf8=;
-        b=DnZUwDMkLk+2IBI1/SnalIR5wy/He+MksQdnyto1Aq04GU9MkQLYWJDnWTtv8NWWS2
-         wymXplSuWzI5sGyxsxCPIzrcB5G7NRCHeZ+EXuYAS0tVQA3UzMA5HmH18zsZV8FaoEnG
-         sjMLdEnMx+dtkBrI6+W5/JO5c+rL3Ey65SzNtz87+tCo9QD4TU4algd0YcnHJcCiPqsV
-         s8TvIpcXcYAFWm/MUq3y1TB7A5HJhYV2o06rkyzgTq766VMgsWTP0/fHT14kXcoM88e+
-         ogl20q7/NQcBFWrqoHPNrDPIkkE/PIUp3KPXUR3WsJAr1Lpt5Sc0fGKG3+YXPiwfksbz
-         AfSg==
+        bh=ukanbm7M6XYo0GdeFAEi/PzVz+YpMAw5I5PQtOyiiMY=;
+        b=TKP6rPPaTvaQ1KXW2z49mya0pXUEFzyiflObRAUD3zFiIIgEvpGrZnE2KL1YINdiWi
+         hNp9GnB9AO29Z3k0Ye0yaidGJE1gG1xX/3bIhLbU9UX1Gw/bLHfbrcTEHu/VW922Cnmn
+         6I0HQutFoID/tx0dZg2Ue3xIkInx0g6dgMHagkw0DtJYM/VZRBsaM+sfpUp6+rq30tXr
+         yS3OOTobjnXHOVN4rbDBn9wlwTlwzeNzjPxs2OHfpz7BtMW3nesW/0w5F++9eOm0oKAv
+         xvi95N4xR0kDANZofNsbg2sJyRDf785/oIlAHOvgl5sdidMm8YrqLHzyC/hMo5djOCvR
+         siyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798035506; x=1798640306;
+        d=1e100.net; s=20260707; t=1798035507; x=1798640307;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oVFp1Y/cFNFnwMLOigvu5iZzgvh5boPxdmgpvdOVUf8=;
-        b=ADn9ZRolZ3on/FytI1AjETYXTi90uQ9sm/rNJHHO424MoXvoDciYRiaqiv9hSdbAUh
-         y/ZtICsJHtpCujDdqv34US/0OSiJdXYTUNVYWdVW+2AaKhQt8c1TAF7txTk6SqGl5/Xh
-         V89QvZo8q+hDlc4hSMPZXLKmwwmanOtI9ZblFCXZlqJCciuK1j6TCLTxietjns45A9JH
-         7PcfNanWx9X7lfG9y8eUGNQlXlHE5Xlo1FXMgzCClBqrLcwMAXlmMIeAr2nT8MZe2TBA
-         Qt/k6YSqP9bni41r0IYR4WMdeYULK0DRMa10hu8tD2lSRm606KlaLL8eE4zaDoCYGRG1
-         RIhw==
-X-Gm-Message-State: AB4q+uG/h1ME4famuMYKa3VUKccubqyw9xK7jUH0HotvBoaFIknW27nA
-	xPZhgwgHLEA+tEbNAdb+yuGLSBPHg9DuvvjyxjLQ/Eg9cAcTxQteALlGrN+0ghMvc8SmYZCxzgT
-	iFdPS8ubsmTeiok0ktMareOMyX7+em6DQBUFwJdcYR9jVTkrzqGaFzVoki6ZcrGxUvQY65nwAUw
-	vfltyVRmmi3KHg53s5HmkYzG6NbgB09vp1EdNVMN1aMcWOTt0Hl/pRfCU=
-X-Gm-Gg: AZFdTZcFnYRsHETE2F6P1IyAU/9yPGt0G8j/+h35FbC32yKpoXQI9CsafivIzhTe5Up
-	SWIKflECMGw0Hb+nqmfuHidjqkz1fZgnkYf1cH3wUz/NBnjIN4y1CjzcfqVVFDb3ehZiptKSSn0
-	WgZsmry6Kno9tvW+NcFkymTVHDZ/3qG0KMSTJHITDvCEX5GGq1HBOew3c0j1iGcLB7bjynO191t
-	0i13hQg4MP/M59n5Pp402g9zgP/1CemZ/6GAs8ippwv10mGOEJoy1c4YLdJflzU6Zi0a7Hwink0
-	90d3wmDwUjnuuu1N7RbASHQpcSiUcpKyp7SDfqH2t769bfPjIfnLyJwXJ0kqmXtCX0due1gRWQI
-	7BZjjM457t4lNcgttWZAc53Y5pfEZN7estgcqlgVwpcSCdWEx3SzAuuOgfkN6j/yGTQIGbya1JP
-	cR3QK5IFd2ASEs6vRZ94WjKKzAs10KGSCvSEf0J0UG2+i4WOHlvgNdg5Koynd+csJqVXmUosKCz
-	/dTQyjR1hnAlqypOURe84EKS62SDU3v5id210KowrcRFCSM+4jn99X/2GRqTtFMwehxSDVODNaS
-	7qHsDTd4SSHWwpjKbYPHz5c3Td0AXO1xJK4k/IE8EcDXixu3VGL4W7FjVZgKZ1bbgOEJrZZR
-X-Received: by 2002:a05:693c:2293:b0:376:37a2:87f3 with SMTP id 5a478bee46e88-38b277d405fmr7722659eec.31.1798035506222;
-        Wed, 23 Dec 2026 06:18:26 -0800 (PST)
+        bh=ukanbm7M6XYo0GdeFAEi/PzVz+YpMAw5I5PQtOyiiMY=;
+        b=SwLIjgJ9GI0yciGmfyx6wTcgK3pYMbuAn38UoEL79jhCmoqgx7MxnIRiT61tr8f+9o
+         dTLjAZUyghLulie12A0aFoZStWa2kVDn+FA6qouzv8WBqIbWLPRXaHlHclu6VeuAO7VD
+         vV1Wd1mbIAmf6eoFYSxMhGx72cXbARYwgRA1JsE8vjt1klodzGwUIlMCtUe1Gyky+yW6
+         HcFHiLXEW+962cZ8iUO5jAHXYF8MDDDF9Pps6X6Ng3huCCoQv/UqBLfP2KeCqmKptJJD
+         i/vgMdYoIEhNFJ4+Xfy/GD5XwtUHGfDa5/YUQEUAVZciVvID1tw88Kc+aMFHN43u3KIW
+         jxvA==
+X-Gm-Message-State: AB4q+uEqfkWDgXPuwu7Uvuqi9KKb8rOJAA+y3/fnNVQY75uYOcVln5Ft
+	jGbWIHCzJ+1y/V+w3vTnMh1Qd/sOnG2OGI7FZwEcPPTEssPLZqU3ap+j9I6anYy3E8pT9k58Z99
+	JIPpuScicaiB9SfktpiAeUFCmmwK5wA9Y5MLydj3krlKeKDbNxQgcNtWD4C5VJ2YDPXloexGcog
+	3BcJ0WI4QAZDYwLfri9hfUCV7FYcifMm4uGUBmuWeu2kqyEUmg4M6TIwg=
+X-Gm-Gg: AZFdTZe/AVHZ+NROw5rytgHCbBG/qzDNFAmDALd4fDrBkRQHtNq+E+ii7+ni9hBflJ5
+	myextTI4d5C2sPxfcbgE/DtWEiSXzs3uJYjO1Z4mVSa5CDZ0xVSk4GaqhDfcHuSX4dPe40TFQRf
+	sbPaWu4vCCL1292t6WZUVpKrWgPSXMjgzZYvHJaTxNSLXRaHhfj6H6DiaXOTHCl0s5gkNwBILmO
+	ZvrUBGwT5q1d0i9goRAaQxwxxnJzS/X0MNre1dvFtekO1sWEb8rIrT38uiSUPCC2RwQnj2NMn5/
+	d+l29FQGve6VFB2i3ObcxUqMhdsjK1Q8Gp+cUismeKN9ByYAOqYY4X99xzuQm9CrKmojPzytLTY
+	Xh2UfL5TH9w6oHRUx/74edUCdL3WlKLxjPP2da6Clk4CVoA3/rDyztywpATujKka54ciSuy2OGs
+	vLTNBV//jPpUs1oUPoaM1meD5YtLeWu8c/ejK1aeYY7mlVKaQ7t2manvkkiS7lM/Ljqf3inffje
+	u8SBY3/5KVrvn5Uj3ojHmdmYWPuRsICPTP/YRQglVi0GTeuKcHecvsPmk+k10N/6ATnobdVtvxE
+	FbWooIwKyx9kmzcKws5TQry/6zMBqgosrUjfa6PB3OgNj/Qv1QVLtOB9ykJi6V11ZANGEnVVR4G
+	+6UxmLGpwLDiKv1i9Fw==
+X-Received: by 2002:a05:7301:4195:b0:386:c6e4:5732 with SMTP id 5a478bee46e88-38b148089bdmr9041384eec.3.1798035507070;
+        Wed, 23 Dec 2026 06:18:27 -0800 (PST)
 Received: from sw06.internal.sifive.com ([4.53.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a2ffc12sm46016240eec.7.2026.12.23.06.18.25
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a2ffc12sm46016240eec.7.2026.12.23.06.18.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 06:18:25 -0800 (PST)
+        Wed, 23 Dec 2026 06:18:26 -0800 (PST)
 From: Samuel Holland <samuel.holland@sifive.com>
 To: opensbi@lists.infradead.org
 Cc: Samuel Holland <samuel.holland@sifive.com>
-Subject: [PATCH 2/5] Makefile: Include from platform_src_dir only when defined
-Date: Wed, 23 Dec 2026 06:17:54 -0800
-Message-ID: <20261223141823.2507421-3-samuel.holland@sifive.com>
+Subject: [PATCH 3/5] Makefile: Ensure failed commands stop the build
+Date: Wed, 23 Dec 2026 06:17:55 -0800
+Message-ID: <20261223141823.2507421-4-samuel.holland@sifive.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261223141823.2507421-1-samuel.holland@sifive.com>
 References: <20261223141823.2507421-1-samuel.holland@sifive.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_061827_571280_AEBC4E80 
-X-CRM114-Status: UNSURE (   7.49  )
+X-CRM114-CacheID: sfid-20261223_061828_354940_896F8976 
+X-CRM114-Status: UNSURE (   9.00  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
@@ -109,30 +110,56 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-platform_src_dir is defined only when a platform is specified, so this
-would add the nonexistent path `platform//include` to the preprocessor
-search path when building libsbi.
+`rm -f` always exits 0, so this cleanup pattern discards the exit code
+from the actual build command. Add an explicit error exit from the
+subshell so the failure gets propagated back to the make process.
 
 Signed-off-by: Samuel Holland <samuel.holland@sifive.com>
 ---
 
- Makefile | 2 ++
- 1 file changed, 2 insertions(+)
+ Makefile | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/Makefile b/Makefile
-index e8633776..bc78b72b 100644
+index bc78b72b..476a2559 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -370,7 +370,9 @@ ifeq ($(CC_SUPPORT_WTHREAD_SAFETY_POINTER),y)
- GENFLAGS	+=	-Wthread-safety-pointer
- endif
- endif
-+ifdef PLATFORM
- GENFLAGS	+=	-I$(platform_src_dir)/include
-+endif
- GENFLAGS	+=	-I$(include_dir)
- ifneq ($(OPENSBI_VERSION_GIT),)
- GENFLAGS	+=	-DOPENSBI_VERSION_GIT="\"$(OPENSBI_VERSION_GIT)\""
+@@ -533,7 +533,7 @@ compile_cpp_dep = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
+ 	     $(pretty_echo) " CPP-DEP   $(subst $(build_dir)/,,$(1))"; \
+ 	     printf %s `dirname $(1)`/  > $(1) && \
+ 	     $(CC) $(CPPFLAGS) -x c -MM $(3) \
+-	       -MT `basename $(1:.dep=$(2))` >> $(1) || rm -f $(1)
++	       -MT `basename $(1:.dep=$(2))` >> $(1) || { rm -f $(1); exit 1; }
+ compile_cpp = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
+ 	     $(pretty_echo) " CPP       $(subst $(build_dir)/,,$(1))"; \
+ 	     $(CPP) $(CPPFLAGS) -x c $(2) | grep -v "\#" > $(1)
+@@ -541,7 +541,7 @@ compile_cc_dep = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
+ 	     $(pretty_echo) " CC-DEP    $(subst $(build_dir)/,,$(1))"; \
+ 	     printf %s `dirname $(1)`/  > $(1) && \
+ 	     $(CC) $(CFLAGS) $(call dynamic_flags,$(1),$(2))   \
+-	       -MM $(2) >> $(1) || rm -f $(1)
++	       -MM $(2) >> $(1) || { rm -f $(1); exit 1; }
+ compile_cc = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
+ 	     $(pretty_echo) " CC        $(subst $(build_dir)/,,$(1))"; \
+ 	     $(CC) $(CFLAGS) $(call dynamic_flags,$(1),$(2)) -c $(2) -o $(1)
+@@ -549,7 +549,7 @@ compile_as_dep = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
+ 	     $(pretty_echo) " AS-DEP    $(subst $(build_dir)/,,$(1))"; \
+ 	     printf %s `dirname $(1)`/ > $(1) && \
+ 	     $(AS) $(ASFLAGS) $(call dynamic_flags,$(1),$(2)) \
+-	       -MM $(2) >> $(1) || rm -f $(1)
++	       -MM $(2) >> $(1) || { rm -f $(1); exit 1; }
+ compile_as = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
+ 	     $(pretty_echo) " AS        $(subst $(build_dir)/,,$(1))"; \
+ 	     $(AS) $(ASFLAGS) $(call dynamic_flags,$(1),$(2)) -c $(2) -o $(1)
+@@ -574,7 +574,7 @@ compile_d2c = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
+ compile_carray = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
+ 	     $(pretty_echo) " CARRAY    $(subst $(build_dir)/,,$(1))"; \
+ 	     $(eval CARRAY_VAR_LIST := $(carray-$(subst .carray.c,,$(shell basename $(1)))-y)) \
+-	     $(src_dir)/scripts/carray.sh -i $(2) -l "$(CARRAY_VAR_LIST)" > $(1) || rm $(1)
++	     $(src_dir)/scripts/carray.sh -i $(2) -l "$(CARRAY_VAR_LIST)" > $(1) || { rm -f $(1); exit 1; }
+ compile_gen_dep = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
+ 	     $(pretty_echo) " GEN-DEP   $(subst $(build_dir)/,,$(1))"; \
+ 	     echo "$(1:.dep=$(2)): $(3)" >> $(1)
 -- 
 2.56.1
 
