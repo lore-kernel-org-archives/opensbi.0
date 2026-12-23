@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B8FE606A333
-	for <opensbi@archiver.kernel.org>; Wed, 23 Dec 2026 07:26:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6F8B606A333
+	for <opensbi@archiver.kernel.org>; Wed, 23 Dec 2026 07:26:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UcQ7rFJC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LK6yIVRO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,28 +13,28 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8seEYzv31oLRE2taijE2g6IKko4hoBA9XsNWltSAEIo=; b=UcQ7rFJCIOztrQDgWu7PIj398A
-	mLCZqcTL5G7U7ZSmMLBf6cP+lF6qAr5WwKf5T5EEUtFytiqpW1im2SI3mRf6+Gt0UUXlbhRQDdx5P
-	oT7kPa8SI5qDAKgS3VI9lXsH6NBCLVTNoIdfQ9z1+PeCCPyy7Sd/wfq+lzBPj98Qqk5wptM77PI7W
-	JiCf5BCK1m5XQuQbLBY7V08k7j6QUkebab0rHnAdcWZyb5ZMhqOORQ9NA80DKz0kdkYJjhaKUgCrk
-	GaDE9J+z+kGOHLR/SQoPKmOn1mGrFOZUhaazRIqCFkFTz2CJVrZyL39kAhl9HJkEa495ROnplbSb4
-	xtTy60mg==;
+	bh=faXZ5bLxAkLHmeDXZvpG2iEKaWLjbFAU65r1MdoMxEE=; b=LK6yIVRONKZcJhYlTGrZI3B5UH
+	/jOH9PShlAi6/RH6KBbM+Hv1PZPy1LTpSst6WRHGE/eeYbAulkUwgf0TEl39m+bz+jH/AO5s3trk1
+	ogMRA+sEHE03S++OTBGVC8dWW1SGCjnbc2OAwtSqYYFgCqhh2O5zgVBrg2/uk8MrrxtTiXPC+DTAT
+	Wrh4tRhFDAruV5csrbdnx2S46Y0tGerbm0W0/8+i9J3Dm1RjK4MZ0l48bZDn4njKQvAYCs0oOiHb6
+	WTN80BjChsghafjn98Rues09NmUV+tCOI8PT8eVu1XNw6G4oI0+LjZV//T/H+TZ57N8r02JuogMn1
+	w1ZPk3Dg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgGjk-0000000Cgvr-27dr;
-	Wed, 23 Dec 2026 07:26:12 +0000
+	id 1xgGjn-0000000Cgxf-0H3j;
+	Wed, 23 Dec 2026 07:26:15 +0000
 Received: from mail-bjschn02on2071d.outbound.protection.partner.outlook.cn ([2406:e500:4440:2::71d] helo=CHN02-BJS-obe.outbound.protection.partner.outlook.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgGjh-0000000CgtG-0uhC
+	id 1xgGjj-0000000CgtG-3DL6
 	for opensbi@lists.infradead.org;
-	Wed, 23 Dec 2026 07:26:11 +0000
+	Wed, 23 Dec 2026 07:26:13 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=bB51ogjXxNlWGLr5kf77WylXqKmVb1EogJUQqOmUHTAohPgAyV8fZzP2EqeO7sRTfEwY3OeGffrfjUMKj3xiFAaZCoAdYqT8sVInqjNKG5vFcLSuIPJlFmmQ+Cok1gl3UIC2DFwa8OVdNMM+FsoObRzdsyG3xCTMtWPgxQynAa0JupcvlR91pzZohXcNobco1hbCWxinUfnf7/KOkTu6qfH5Idgn+cqPlUgW5VBivRKjF+TfiXpFMqLlIK+TBwCWrtO7YlN4OOeG8gX+iC5xSDKr5eGGlR7CAZVWgGtw5ZQ4FXuUDvhfbHzOwpbk2sadfDeY4auFgfPWBrhwaHFM3Q==
+ b=lGH1mRPK3nuMtSksdsObwq6M+wKG8QRvDxvOWpxXoWuF1GQ7hAOpurmV+OEa4ke53L7DqnQ8qKA1mqDUlGxvc+Gvme+RgFRIKrWYT1Db2z4vxfbEFAPtuSEJdyhT9V8TRsNuoW5tW3YE3e+51taBjABIpPnbsCws4mx3piTha2VtznsbjqocasWTTps9EGdYZo0cV/bqV+dNwPmVUfvL6DPfLHGiu3k/UnpRFq5wg2HXMtj6YSlEMERwg+2EMLk8kEghR22+rA080ttNb/mOa+QIj3+y2Wg0HohFW3O7akyal2rJdhm2qUU3tM6roUHWhl33esUkFi2vfnuIenG5kQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BBTQ7LaZXz9BDRbqUXv8f2efRp0kNgIfxV+GpgAG49M=;
- b=S1zXz3BFGsUNuAxAZoMO2v3WahjOjAPrIm1iDVBOOjJSSkutTNhyRAVdZzsz/PJuao195FPBJfOfs3LZdAhwCRmWTRzITaS+5h3vIKitjF2KUJn5LX2frGjXDd/y7Tc4/8hPYLLp7dp6plE7MaT8k16Hd1qaFs4eMYWEOD4Fbr+U38aZbTWGpMVmO6sRyQp+lcTWcLCw9Nk3u0JttXefmIiFSK8LWqd0rSuY3lcpa+V+AvaId/Wu72fTr7T5H/r19d1LP65J1d+b+HVkMTA01A5FeQ9Cmk/FIMVaMbvWV/4kDt971xb/wpIv4p3nRnpNb0lAeZCFBDyFycrIS4CGFg==
+ bh=upd/+H2lRzZpxlhz2NcqweNeE/jrFYliXDFDE2bve58=;
+ b=ShUDSOh2uhn0iHBgdGuzPmWR5fx+nqBCO4Jews6Y+MSXqlAYMNp7etZWxgWb7VyQV1XQUXgQCnoMdIXFD+4+a5GXbg1rZW68FFsC90sJMPZD9UoWJjYtLOpnEEcQtb9VQR1dxs7xeLIZZ6LFpLF0PIA9byaFTgw5il5//AI66NNdQ7Jo2zfW+7T9Z+w/QyQKJSqeJz1bvLaFTCT/TWUnIYxWMuYCSRhwMSiljWiVaMXb11SEGI+QvOgn8fDcheU/6JzRGW2/nxW2BWbrBI86agzGWAeNlTNRyo4zCtw0Nz1N3QmITQqyNnHDC6T4HNtJ4cOYyAPFSwfeWasPfycD3w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=starfivetech.com; dmarc=pass action=none
  header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
@@ -44,20 +44,19 @@ Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:15::18) by BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:15::18) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Wed, 23 Dec
- 2026 07:25:43 +0000
+ 2026 07:25:45 +0000
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  ([fe80::88f8:86eb:a080:3eca]) by
  BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn ([fe80::88f8:86eb:a080:3eca%6])
- with mapi id 15.21.0731.010; Wed, 23 Dec 2026 07:25:43 +0000
+ with mapi id 15.21.0731.010; Wed, 23 Dec 2026 07:25:45 +0000
 From: Joshua Yeong <joshua.yeong@starfivetech.com>
 To: opensbi@lists.infradead.org
 Cc: anup@brainfault.org,
-	Chee Hong Ang <cheehong.ang@starfivetech.com>,
 	Genevieve Chan <genevieve.chan@starfivetech.com>,
 	Joshua Yeong <joshua.yeong@starfivetech.com>
-Subject: [PATCH 1/4] platform: generic: starfive: Add JHB100 support
-Date: Wed, 23 Dec 2026 15:25:00 +0800
-Message-ID: <20261223072503.3004847-2-joshua.yeong@starfivetech.com>
+Subject: [PATCH 2/4] platform: generic: starfive: Protect the firmware and secure registers
+Date: Wed, 23 Dec 2026 15:25:01 +0800
+Message-ID: <20261223072503.3004847-3-joshua.yeong@starfivetech.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223072503.3004847-1-joshua.yeong@starfivetech.com>
 References: <20261223072503.3004847-1-joshua.yeong@starfivetech.com>
@@ -68,56 +67,56 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BJXPR01MB0535:EE_
-X-MS-Office365-Filtering-Correlation-Id: a40c2145-37ae-42b2-cee7-08df60c5f460
+X-MS-Office365-Filtering-Correlation-Id: feff30ef-c5c6-422b-d137-08df60c5f53c
 X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|52116014|23010399003|261009223027099003|10067099003|18002099003|22082099003|3023799007|261022115727099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|56012099006|38350700014;
-X-Microsoft-Antispam-Message-Info: snzei5hWCB5/lhqTjcJs+if0EMKxDcCzyt1LuPLE9vTmSZ5UJcMdyLvfxOVe7Nk3COZZNFZMmq/tpz0XClC5lDPJc6tPMzPmprwhag/MHn4IBDmiEotsKgsBBjhPDz62sl/tmMGTr8+OJe21nZ/vDI6OyTYFWsrx5NvF+ONOXMF7T2KDXHRb/noUc+KC8qfF7PvoDJf2yK1EdAlRRIFkStSkRu1NraXKlcGwKVaqUP1J3pVq36jTvrqMP9uYem07wh5xUUYavBbYJFcxa2PN8K6N4Fn1XCP4BYZnObhIIOX6JhFFn1BOdTuZHibeUarQ3J4BE5cgOjKUbdHgO1P8cc7GbzFggQ/j60E9n8UYr/NLae+9aXUQCKeUTrQGnvPLzV3RuadmsQXOfs2+RBLw5UqTx8SjAgXxEqSZVZvQ1iEx6W/ZuPRPA3oEUstkZgI+kL9Xxg8Sb7Hm9YieOKuapQi7cLTmCx/G3uzqGybhb+puKTF1QlZ80Rurv2fqSFDrIrsBxTfsqMrGlC7glWykRG7csnKANgbMoHIp4C445uZTLIlUmPv6rdYcTjEznC5H
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(52116014)(23010399003)(261009223027099003)(10067099003)(18002099003)(22082099003)(3023799007)(261022115727099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(56012099006)(38350700014);DIR:OUT;SFP:1102;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|52116014|23010399003|261009223027099003|10067099003|18002099003|22082099003|3023799007|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261026121527099003|261026140227099003|56012099006|38350700014;
+X-Microsoft-Antispam-Message-Info: eyo6kECSMk4DdFC/8V1F2tPmo4LEpWYn8CL70H5HFhf7A+KW2aB1B2R/DiduqVQLiBxanzz/1fZbip5YroVt4Qk+7+OEk2age5tc+Zytx5bBKCWSjr8evqtZgOb1mkuobuYf0zHa86aleKIF1xKzQjmihwsh1bhaKRIbVCD7BTIhuKDJAIEFxT7kcni45p6YDeA0daM9kjRHY+PDG15J/UuaTqGPiFXEdeX2tE5+CytIgUXG524lpP2bdN02SZ+me0sQ7yYCx29FFBjIrN6/Tj/gjqIQm4uy6P4TD0C2r06RyCndHFS7V1DnesbRJQZbna7UN4+DeGOmuz4NIZ5S8rfnA/1e74s+QyCEXpUyNkTaj8BwpbvPXJJZmwB8r0gJWGLpzxLwaS+sB/puEo0vcZBiF7qgNT9dcvQHSzcHsMltYZUMsDMGDBwLI7GLYj5NsDoPMXbOrr8nkPHsH/AOf0g1yP+l6ktPgRNVunXa9UopZFqgytZ3oGLapXOxasoNHJACndt7ly0xLE/O+YNZp8ZJUx9OLciz8O6BzP4ljghyH5tA+d37pYTGa5i15iUJ
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(52116014)(23010399003)(261009223027099003)(10067099003)(18002099003)(22082099003)(3023799007)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261026121527099003)(261026140227099003)(56012099006)(38350700014);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Ngn/IlJxNrYJZar7mqqDoLFoJRUscQyAUaoQn2LCGCozd/Gw4jJAoZ8dyvcG?=
- =?us-ascii?Q?EdvZwqNDUkaMGItdwsEq/YgcbvyhHHUec5TQunK0usKEbhQlmxpuhX2KYwfZ?=
- =?us-ascii?Q?NUSHMhqee0Kt3TH6ZC/lf0WDhzhWnP39IHtHl8wKkXwrJoB9tUgQYKieyGoZ?=
- =?us-ascii?Q?mA8ftTdNnvuj6c8Dgeo69ch3H+/fxujV2elCxLV6nM6CqT78eLJVvQsxp1A3?=
- =?us-ascii?Q?jpAdl7lys3GrIZSFlRpAj34oxBfZRi7+kjRd8VndVrbvzOg5/UNX/Bjg05Cu?=
- =?us-ascii?Q?8PZr0EaQbHpgJ2enpeHlmTVbYWKtSgEyHexpxTWe+DHluz5b0RZldcsLjh3k?=
- =?us-ascii?Q?gU95eBEtbvdPxAt2sIXrYRk2UQxJKuVikCuyzsQEa9kxplK5t8dlbmyk17X1?=
- =?us-ascii?Q?98XU7NxZLGIZeJv6EgxMFSxjGKtZg0Y9Aus/5omiZGNNLlPqvOwrOKWP+Lx+?=
- =?us-ascii?Q?+c32i6YiMXlc7fXdG2ONp19s2PRweVb9M3uqlO428tXVXxIskQxRI4xieGxv?=
- =?us-ascii?Q?5KvedAilnEcFMkJCATYnkoMECtNrwymk7IKo0HQpxTcTq7bjed/lTomYAHoY?=
- =?us-ascii?Q?gUlG0+tfY+0vgPlJ2ALrtIPKa8goOl7OwyV63l2tdUIIPAbfbM/6a9RiNnpP?=
- =?us-ascii?Q?obmyHx3D9goeJ0gHHNGPhwmAYsMjBTJG0MrCj8B4bHslMYhgfUIP+DmdHWth?=
- =?us-ascii?Q?JbdKOv6n85mBpRcIEs5n+amI4sROq6w/qcc2gq1bwnWeG7PBaT5kfBEXkMyd?=
- =?us-ascii?Q?B0FIb/sKxPEDHvR92FJ/qnUcD/VYh3xFlhVo3YQLsxwHXtrr/Xv4VAliYH6N?=
- =?us-ascii?Q?vAUyJTK9AIXqP124ZtegR/j6GNHUscuNic3RrkcMzsCFVmECCpK+KC4CuIfM?=
- =?us-ascii?Q?biFMUEYqVhRmY8ucwtekOUpBzk1cyWrR179mSYX5p5IW66V8fGNvcQXuksOv?=
- =?us-ascii?Q?XVhSLVLpHGzo+kWxHh1Msqh+ZpOS2DfbAfhYOavpLtRlGYIT2yIO98RYO3Op?=
- =?us-ascii?Q?SJMIpLXziGX7qXhvI7Pp2QPUZoW96cKz83jF6FeehI+4I9u6K6C/OCGnQD8T?=
- =?us-ascii?Q?OHx+HEHyKl2km2i2PlwoJh/CAkHxwKoYKT5xQ4qCSvoAqCHT6iCSy0K1c+LV?=
- =?us-ascii?Q?uDSBElGahTupwX/2k5zLQ8wxncv7Z9TtqjflYfcE9Ic2XbYzkid0tjiUZjrr?=
- =?us-ascii?Q?3wAyPMdwbXfFamoKFX0XHeNTgu9rbBQbD+JM/YZiYAYPq1lUj5mazx3YKkBH?=
- =?us-ascii?Q?bfu9FcH8Iby+QjdCGWhpSGQoHLxZDMH/7zgBOjW/kvgLZ9MH0WROpAEqd+tK?=
- =?us-ascii?Q?bxdwFSONmjb62xMoLJWixgBbr3n6/ak47/KcFVk58NVJ1dC4GQ94XPGQg850?=
- =?us-ascii?Q?TKi5nXrki5GoBlKHGjRXmU7qGPEXDGrm/t7sz9FdqJ5+UsACObrUNyQLVrda?=
- =?us-ascii?Q?XnqeLKjLCjQn5LYabfK8YTLyyXOVN5HGvvygf6YltDjcL+U3B67MxG2ZkJhO?=
- =?us-ascii?Q?ndtC9685OKXA7mzyI8wL6ShLExUhs+HbmLl1eUd8l81/eWTfXVsRdtjy7XLT?=
- =?us-ascii?Q?kFwqT7opsEiYh139YHSc1I2coT9lMbkyYKBctVEr8WbEdvq4t3iyvXd+6/e0?=
- =?us-ascii?Q?onaKY+lh/LMqtxzZzwNZLjoM2brvtWrxtv2nq5HlbzPQ8JzQNuMD3MilIMpR?=
- =?us-ascii?Q?xy73pBXR/bDMvh3otPRdggBcckKVqd4wWRGdMtEW+goDR3oUTZ2FPI1CSgAk?=
- =?us-ascii?Q?ZP4AQJAnZuW/mvlsMPIW9VGXIzFdoJ0=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?mBbGXURCrvlKFHd0vvVc5SScN6pqNVyxeeK3gvzd0uUqNLUjvurlwDCYTHSh?=
+ =?us-ascii?Q?ZQDrArAT6XsIgOj/x/vASmhCIExpbOLOPv5KnrbUYuIyzIt1dTY77p+uybtH?=
+ =?us-ascii?Q?BWcciuUGPdiVYxYuVCVNtU77HWIShYzMWxrcVdYMoH2MAtFnrazSCrc52m8v?=
+ =?us-ascii?Q?UpTOxehGyyZvgZ8mITyMz2f3CnywRPbzDXvWZZZk5MgBmUA6NAtYWjoKCaz9?=
+ =?us-ascii?Q?AEmXzrnYvfZA6HZhKMMvvuHK3GnnJFa23i2qk7oI/CsjV7zI1XQIln8pgB+a?=
+ =?us-ascii?Q?Z5GCjb/hVLT7loS3CpnUZCQtY6iVohYOOy9P3eBawxNuYjsLmPctNvJr1OkH?=
+ =?us-ascii?Q?VqayMtSogDzL9PROabiz1SfbJE3OkVPpuntbQPkNjI6JxcYTZOp78ZO9GS6Z?=
+ =?us-ascii?Q?xj/ThNcIKIhtlqbnzfqC+pRTVwRCJX8Ll0BGxMjK3A1GMA/M5f3btIsFOOTo?=
+ =?us-ascii?Q?f+fm6e1WUfE5kvvoFTXCNGP4nmP4v8iHnGs45P4luc6iVpdPR1xwn1kNPMV5?=
+ =?us-ascii?Q?4xUWzw6azX3XJGEJKYxHs3afOm0uYhPV0vitoQcXKFBCm4Wd9XTzoPFJEZC7?=
+ =?us-ascii?Q?h4CAvzOjHhjGm3EMH8jFhXle6WIRKFQQUcUOk64WPd5DB5qyS540oPZzFttB?=
+ =?us-ascii?Q?USnIgOjoC98nSKdOfq+yVnbT5fSjLpvfT9sWBQXEgwuIDE74zDEC7LYJMCzO?=
+ =?us-ascii?Q?btMykFt6va1m0mn06iQFqMiy5HOkJIwb4lTOUrtS4+Oy67qk94PG3lR4/n3V?=
+ =?us-ascii?Q?Wr1MJE8r4j1IdsZwIJPH+vsE/MNI4xBxu6SqG3OdxLY+yGfRjy78OWckiOAg?=
+ =?us-ascii?Q?A52e0zwsp9NdaVRwppy6l9VNRw4aK/OisnGJJH3RTIADWLfEJc1ADH+7L6ZZ?=
+ =?us-ascii?Q?uSazQhrK77p8L7w5+ashKePUVFkUeW2cM7Qzp9vWkLqMi/YfAugRfIICL0pn?=
+ =?us-ascii?Q?SEmvmLMKEPMRK/YTJW7DQ78y8qosj2Ze5/tv6foWo5OiH3KaAs39TBad5qoP?=
+ =?us-ascii?Q?m6q2HVg6VHRQ/hfGs6byBWQxfL2pENV8MRpal8Ivvo0YzZL5YjxzEOQRxCUg?=
+ =?us-ascii?Q?OX3vAicK+cD/UrGX8ZBtoDcUyn0ULlc1E9owq2LS+niALSnuY9KTlyjRhxjC?=
+ =?us-ascii?Q?yR1L0NZ7SuPtpMzqBNxMpo79GIcsvSUQ5yqigXgp/x5bkwHeTfvmax7v5X3+?=
+ =?us-ascii?Q?wkZ1ZRLm/uBLpeIPknbXowFYibXlnOAfTqrEOCFm8MKXy0iPJnQa6qaeBoo5?=
+ =?us-ascii?Q?CoOkdH0GH2CgVjRkU5GpzI+7wusxIKc1LIqjRg7XBMFnTYVhIc/eUc0vU/ci?=
+ =?us-ascii?Q?b5qa/6bfDqTsi4Y/DZYwD6+ByT03ZshlXNwVy3D3r/hP/yHRoBBRkEJGfR0h?=
+ =?us-ascii?Q?6ZZ+pwW1ppyLIdGqQmC9x1bjLbcq8m2pztQLcky1r+u/qtcTQanRzWmAL7FE?=
+ =?us-ascii?Q?C4ubAXRiEDRruNdCrBzksk+RkbDfCZGkj9/EWd2RR9pXeudSc7D9DKhEoAnJ?=
+ =?us-ascii?Q?LvVoOxFw/fpUq/M7l+DVqlY3dot7swQ9psa69uOnUQVpTG1YJSdWfUhrrFoU?=
+ =?us-ascii?Q?4L/yAa+5S8XEwzEaRwlLHPwywd3YBRIiSoLrQevLkGINwa6QB1/PW9EZEoiz?=
+ =?us-ascii?Q?Wy2irVRImKMiV5p0CM3ZfbC1Qs5QZ/X/c+quQGrr2uJgKbMPnvyohgyYGs5t?=
+ =?us-ascii?Q?AIO1sVSV1XSvz2ik/YdxcSyX/flV3kyAqImJpZ2QyS26VDmoSPWzmzFhF1Wd?=
+ =?us-ascii?Q?dtKHTTqgx2Dc8WMas4aqN5vAbQU0DKc=3D?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a40c2145-37ae-42b2-cee7-08df60c5f460
+X-MS-Exchange-CrossTenant-Network-Message-Id: feff30ef-c5c6-422b-d137-08df60c5f53c
 X-MS-Exchange-CrossTenant-AuthSource: BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 07:25:43.6868
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 07:25:45.0956
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: S6VTGdSrABkLp/WWTS8WCLnwgx0PjfZmhfssRT8yzLwxvcrDNOofxci9ZKAmCqaIxEGmEIYFEYe3qvvSWPkkmPiJagLi+RM2LODqUnisG+U=
+X-MS-Exchange-CrossTenant-UserPrincipalName: tcefRFlv/mN80LkuFF74rMgVroHSV9xY+1W+bfiAl8cR8aRpHHbu8HOPY9LY/ZIWdgWQmfv3GPzo2qGOQPI40rTJqIsLU5OrLWKLUBz4sC4=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJXPR01MB0535
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_232609_268756_B0B2A5ED 
-X-CRM114-Status: GOOD (  16.54  )
+X-CRM114-CacheID: sfid-20261222_232611_815670_7CC1FB5F 
+X-CRM114-Status: GOOD (  16.41  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -138,166 +137,104 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chee Hong Ang <cheehong.ang@starfivetech.com>
+From: Genevieve Chan <genevieve.chan@starfivetech.com>
 
-Add the StarFive JHB100, a quad-core 64-bit RISC-V BMC SoC.
+The JHB100 DRAM has a second, uncached address, where no PMP entry keeps
+the lower privilege modes away from the firmware. Protect it there too.
 
-Its harts report the H extension in misa but do not support it, so hide
-the extension from OpenSBI and from the next stage.
+Do the same for the registers that control the power of the harts, the
+IOPMPs, the SPI flash filters and the resets, and for the MCTP window of
+the hosts.
 
-Signed-off-by: Chee Hong Ang <cheehong.ang@starfivetech.com>
 Signed-off-by: Genevieve Chan <genevieve.chan@starfivetech.com>
 Signed-off-by: Joshua Yeong <joshua.yeong@starfivetech.com>
 ---
- docs/platform/generic.md             |  2 ++
- docs/platform/starfive-jhb100.md     | 21 +++++++++++++
- platform/generic/Kconfig             |  4 +++
- platform/generic/configs/defconfig   |  1 +
- platform/generic/starfive/jhb100.c   | 46 ++++++++++++++++++++++++++++
- platform/generic/starfive/objects.mk |  5 +++
- 6 files changed, 79 insertions(+)
- create mode 100644 docs/platform/starfive-jhb100.md
- create mode 100644 platform/generic/starfive/jhb100.c
+ platform/generic/starfive/jhb100.c | 65 ++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
 
-diff --git a/docs/platform/generic.md b/docs/platform/generic.md
-index 760152a0..6b9a4c06 100644
---- a/docs/platform/generic.md
-+++ b/docs/platform/generic.md
-@@ -46,6 +46,7 @@ RISC-V Platforms Using Generic Platform
- * **Shakti C-class SoC Platform** (*[shakti_cclass.md]*)
- * **SiFive HiFive Unleashed** (*[sifive_fu540.md]*)
- * **Spike** (*[spike.md]*)
-+* **StarFive JHB100 SoC** (*[starfive-jhb100.md]*)
- * **T-HEAD C9xx series Processors** (*[thead-c9xx.md]*)
- * **Tenstorrent Atlantis Platform** (*[tt-atlantis.md]*)
- * **OpenPiton FPGA SoC** (*[fpga-openpiton.md]*)
-@@ -58,6 +59,7 @@ RISC-V Platforms Using Generic Platform
- [shakti_cclass.md]: shakti_cclass.md
- [sifive_fu540.md]: sifive_fu540.md
- [spike.md]: spike.md
-+[starfive-jhb100.md]: starfive-jhb100.md
- [thead-c9xx.md]: thead-c9xx.md
- [tt-atlantis.md]: tt-atlantis.md
- [fpga-openpiton.md]: fpga-openpiton.md
-diff --git a/docs/platform/starfive-jhb100.md b/docs/platform/starfive-jhb100.md
-new file mode 100644
-index 00000000..fb0f8922
---- /dev/null
-+++ b/docs/platform/starfive-jhb100.md
-@@ -0,0 +1,21 @@
-+StarFive JHB100 SoC Platform
-+============================
-+
-+The JHB100 is a quad-core 64-bit RISC-V BMC SoC from StarFive. A system
-+control processor (SCP) manages power and reset, and OpenSBI talks to it with
-+the RISC-V Platform Management Interface (RPMI).
-+
-+To build the platform-specific library and firmware images, provide the
-+*PLATFORM=generic* parameter to the top level `make` command.
-+
-+Platform Options
-+----------------
-+
-+The *StarFive JHB100* platform does not have any platform-specific options.
-+
-+Building StarFive JHB100 Platform
-+---------------------------------
-+
-+```
-+make PLATFORM=generic
-+```
-diff --git a/platform/generic/Kconfig b/platform/generic/Kconfig
-index f7ae5f0e..391759c3 100644
---- a/platform/generic/Kconfig
-+++ b/platform/generic/Kconfig
-@@ -96,6 +96,10 @@ config PLATFORM_STARFIVE_JH7110
- 	bool "StarFive JH7110 support"
- 	default n
- 
-+config PLATFORM_STARFIVE_JHB100
-+	bool "StarFive JHB100 support"
-+	default n
-+
- config PLATFORM_TENSTORRENT_ATLANTIS
- 	bool "Tenstorrent Atlantis support"
- 	select CPU_TENSTORRENT_ASCALON
-diff --git a/platform/generic/configs/defconfig b/platform/generic/configs/defconfig
-index 52a5a432..45e27fcc 100644
---- a/platform/generic/configs/defconfig
-+++ b/platform/generic/configs/defconfig
-@@ -11,6 +11,7 @@ CONFIG_PLATFORM_SIFIVE_FU540=y
- CONFIG_PLATFORM_SIFIVE_FU740=y
- CONFIG_PLATFORM_SOPHGO_SG2042=y
- CONFIG_PLATFORM_STARFIVE_JH7110=y
-+CONFIG_PLATFORM_STARFIVE_JHB100=y
- CONFIG_PLATFORM_TENSTORRENT_ATLANTIS=y
- CONFIG_PLATFORM_THEAD=y
- CONFIG_PLATFORM_MIPS_P8700_EYEQ7H=y
 diff --git a/platform/generic/starfive/jhb100.c b/platform/generic/starfive/jhb100.c
-new file mode 100644
-index 00000000..da45cd12
---- /dev/null
+index da45cd12..89a088b9 100644
+--- a/platform/generic/starfive/jhb100.c
 +++ b/platform/generic/starfive/jhb100.c
-@@ -0,0 +1,46 @@
-+/*
-+ * SPDX-License-Identifier: BSD-2-Clause
-+ *
-+ * Copyright (c) 2026 StarFive
-+ *
-+ * Authors:
-+ *   Chee Hong Ang <cheehong.ang@starfivetech.com>
-+ *   Joshua Yeong <joshua.yeong@starfivetech.com>
-+ */
+@@ -11,6 +11,70 @@
+ #include <platform_override.h>
+ #include <sbi/riscv_asm.h>
+ #include <sbi/sbi_bitops.h>
++#include <sbi/sbi_domain.h>
 +
-+#include <platform_override.h>
-+#include <sbi/riscv_asm.h>
-+#include <sbi/sbi_bitops.h>
++/* The DRAM at 0x40000000 is visible a second time, uncached, at 0x400000000 */
++#define JHB100_DRAM_UNCACHED_OFFSET	0x3c0000000UL
 +
-+/*
-+ * misa announces the H extension, but the JHB100 does not support it. Hide
-+ * it before OpenSBI looks for it, and replace the trap handler that the entry
-+ * code has installed, because that one uses the CSRs of the extension.
-+ */
-+static int starfive_jhb100_nascent_init(void)
++#define JHB100_M_ONLY			(SBI_DOMAIN_MEMREGION_M_READABLE | \
++					 SBI_DOMAIN_MEMREGION_M_WRITABLE)
++
++static const struct {
++	unsigned long addr;
++	unsigned long size;
++} jhb100_secure_mmio[] = {
++	{ 0x0a000000, 0x01000000 },	/* HART power control */
++	{ 0x14000000, 0x02000000 },	/* IOPMPs, SPI flash filters, resets */
++	{ 0x2e000000, 0x00040000 },	/* MCTP window of the hosts */
++};
++
++/* Cover the uncached address of the firmware like the cached one */
++static int jhb100_protect_uncached_firmware(void)
 +{
-+	extern void _trap_handler(void);
++	const struct sbi_domain_memregion *reg;
++	unsigned long base[2], size[2];
++	int i, rc, count = 0;
 +
-+	csr_write(CSR_MTVEC, (ulong)&_trap_handler);
-+	csr_clear(CSR_MISA, BIT('H' - 'A'));
++	/* Adding a region reorders the list, so collect them first */
++	sbi_domain_for_each_memregion(&root, reg) {
++		if (!SBI_DOMAIN_MEMREGION_IS_FIRMWARE(reg->flags) ||
++		    count == array_size(base))
++			continue;
 +
-+	return generic_nascent_init();
-+}
++		base[count] = reg->base + JHB100_DRAM_UNCACHED_OFFSET;
++		size[count++] = BIT(reg->order);
++	}
 +
-+static int starfive_jhb100_platform_init(const void *fdt, int nodeoff,
-+					 const struct fdt_match *match)
-+{
-+	generic_platform_ops.nascent_init = starfive_jhb100_nascent_init;
++	for (i = 0; i < count; i++) {
++		rc = sbi_domain_root_add_memrange(base[i], size[i], size[i],
++						  JHB100_M_ONLY);
++		if (rc)
++			return rc;
++	}
 +
 +	return 0;
 +}
 +
-+static const struct fdt_match starfive_jhb100_match[] = {
-+	{ .compatible = "starfive,jhb100" },
-+	{ },
-+};
++static int starfive_jhb100_early_init(bool cold_boot)
++{
++	int i, rc;
 +
-+const struct fdt_driver starfive_jhb100 = {
-+	.match_table = starfive_jhb100_match,
-+	.init = starfive_jhb100_platform_init,
-+};
-diff --git a/platform/generic/starfive/objects.mk b/platform/generic/starfive/objects.mk
-index 0b900fb6..ca1942de 100644
---- a/platform/generic/starfive/objects.mk
-+++ b/platform/generic/starfive/objects.mk
-@@ -4,3 +4,8 @@
++	rc = generic_early_init(cold_boot);
++	if (rc || !cold_boot)
++		return rc;
++
++	for (i = 0; i < array_size(jhb100_secure_mmio); i++) {
++		rc = sbi_domain_root_add_memrange(jhb100_secure_mmio[i].addr,
++						  jhb100_secure_mmio[i].size,
++						  jhb100_secure_mmio[i].size,
++						  SBI_DOMAIN_MEMREGION_MMIO |
++						  JHB100_M_ONLY);
++		if (rc)
++			return rc;
++	}
++
++	return jhb100_protect_uncached_firmware();
++}
  
- carray-platform_override_modules-$(CONFIG_PLATFORM_STARFIVE_JH7110) += starfive_jh7110
- platform-objs-$(CONFIG_PLATFORM_STARFIVE_JH7110) += starfive/jh7110.o
-+
-+ifeq ($(PLATFORM_RISCV_XLEN), 64)
-+carray-platform_override_modules-$(CONFIG_PLATFORM_STARFIVE_JHB100) += starfive_jhb100
-+platform-objs-$(CONFIG_PLATFORM_STARFIVE_JHB100) += starfive/jhb100.o
-+endif
+ /*
+  * misa announces the H extension, but the JHB100 does not support it. Hide
+@@ -31,6 +95,7 @@ static int starfive_jhb100_platform_init(const void *fdt, int nodeoff,
+ 					 const struct fdt_match *match)
+ {
+ 	generic_platform_ops.nascent_init = starfive_jhb100_nascent_init;
++	generic_platform_ops.early_init = starfive_jhb100_early_init;
+ 
+ 	return 0;
+ }
 -- 
 2.43.0
 
