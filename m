@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB1E606A31F
-	for <opensbi@archiver.kernel.org>; Wed, 23 Dec 2026 14:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B133C606A31A
+	for <opensbi@archiver.kernel.org>; Wed, 23 Dec 2026 14:18:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WzcUPDnO;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=TKP6rPPa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ov9GVoY1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=Ehk3cg26
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,81 +14,81 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=x5XqlL0Flw9DN8NZirzifvfXbPvM5DQeFW9o48Bowow=; b=WzcUPDnOf+qWAzXaVjWER9aFg/
-	TLo0oLzy/i3DFfzL7kZ0ngSGndUCZx5w+tz2W/G10tL3tDaYFoLrQ5P/TAN9N6EjB/Q61oIEejJoK
-	xR4vUb/9kI452DGtfGPP738no0HjPiLRZIYwA1F9tZM++iIimc/M3vso8sj08h1+gKYNBh2i2mPmi
-	S5gzyQXDlWlgAN9SLx/v07m8jOA9ZIvxJPbSi0ntecxpi0YVBfuWc13ZEQ72Gbg4r/JLjQIG4BJvs
-	pguoIYeApkMN2cAnOh0dLJ6YqbbNZkyl5mBYNUisxqeK5SQNyL9qbcm8nD8l4OWN1DV0jGm+5JRWL
-	o9kEEwuQ==;
+	bh=HGkFaMcaCBOrD0NyznQJoDEW7muLsMPwB4rs51CH3G4=; b=Ov9GVoY1xE17ZcrSc6V8zXyC1V
+	W8UXY64B1hSlubffVXisG0NWyZJEfCVO+KoVlt2+TGAxEuFrdaGb0aXdt0eC5h5bM7VtMbusLGTuM
+	3tQjBbNI+NAp4eAXvV+LjdrSipN+IsU3DuhpPxlYbgdWY0E/5enACN620j55zk1j/13p5W13UQghV
+	Ip1dnDwuk9bu3kKeCJoXgQ/YvS8bWsRHOJNpJNUHodw84PVsHaz38lxFjODTJYkVCVKzBlEdqCh9e
+	/tj6opAcJ1PgYrAIFbvdUyTqzavm8ul/TLYH095xUS9WvfPwdHbighvA9ij4HGwj+pPFBX7rZzWKv
+	ril851Zw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgNAl-0000000DcEh-0BL2;
-	Wed, 23 Dec 2026 14:18:31 +0000
-Received: from mail-dl1-x122e.google.com ([2607:f8b0:4864:20::122e])
+	id 1xgNAm-0000000DcFr-0rJg;
+	Wed, 23 Dec 2026 14:18:32 +0000
+Received: from mail-dl1-x1233.google.com ([2607:f8b0:4864:20::1233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgNAi-0000000DcDF-0xm3
+	id 1xgNAj-0000000DcDu-46Mu
 	for opensbi@lists.infradead.org;
-	Wed, 23 Dec 2026 14:18:30 +0000
-Received: by mail-dl1-x122e.google.com with SMTP id a92af1059eb24-15ea896ddc8so2368281c88.0
-        for <opensbi@lists.infradead.org>; Wed, 23 Dec 2026 06:18:27 -0800 (PST)
+	Wed, 23 Dec 2026 14:18:31 +0000
+Received: by mail-dl1-x1233.google.com with SMTP id a92af1059eb24-1bbf8d5afe9so1273986c88.0
+        for <opensbi@lists.infradead.org>; Wed, 23 Dec 2026 06:18:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1798035507; x=1798640307; darn=lists.infradead.org;
+        d=sifive.com; s=google; t=1798035509; x=1798640309; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ukanbm7M6XYo0GdeFAEi/PzVz+YpMAw5I5PQtOyiiMY=;
-        b=TKP6rPPaTvaQ1KXW2z49mya0pXUEFzyiflObRAUD3zFiIIgEvpGrZnE2KL1YINdiWi
-         hNp9GnB9AO29Z3k0Ye0yaidGJE1gG1xX/3bIhLbU9UX1Gw/bLHfbrcTEHu/VW922Cnmn
-         6I0HQutFoID/tx0dZg2Ue3xIkInx0g6dgMHagkw0DtJYM/VZRBsaM+sfpUp6+rq30tXr
-         yS3OOTobjnXHOVN4rbDBn9wlwTlwzeNzjPxs2OHfpz7BtMW3nesW/0w5F++9eOm0oKAv
-         xvi95N4xR0kDANZofNsbg2sJyRDf785/oIlAHOvgl5sdidMm8YrqLHzyC/hMo5djOCvR
-         siyQ==
+        bh=s6INAjCp5EtJkQ3EOrE9zFAP/Bv9RLX6HPQLldHp1DU=;
+        b=Ehk3cg26y7/a4xHx+SsHze/UCAErVw468cmNk+xY7YzfYw2nC/c2R6/PMsModLsIf5
+         EjaTxQ09lUV2FN1ZpKEHt7RBQqBWsGlNRWmaK1+pM7M6r0dDzssPl4NcFPjQCMuzGqsU
+         sIMG9xqDDMNQHdWWoBhzGNJgZlel4VFI/exBA9gy+88lQRZp65pzQX7JgTwjYL7ZwVSc
+         k12Ah84hPHI61V7E6YSm2E7fCy/ih5k2CO0+0Z6Ae8ZzEeY4cF085BdKGcq0RU4PnSvP
+         TTf+uS4uKrYvuG3hvoo0/0oIHe113Qi8RQr0dD7PG2zce2d3dj5EQ776/6ZexB292lYS
+         XV/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798035507; x=1798640307;
+        d=1e100.net; s=20260707; t=1798035509; x=1798640309;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ukanbm7M6XYo0GdeFAEi/PzVz+YpMAw5I5PQtOyiiMY=;
-        b=SwLIjgJ9GI0yciGmfyx6wTcgK3pYMbuAn38UoEL79jhCmoqgx7MxnIRiT61tr8f+9o
-         dTLjAZUyghLulie12A0aFoZStWa2kVDn+FA6qouzv8WBqIbWLPRXaHlHclu6VeuAO7VD
-         vV1Wd1mbIAmf6eoFYSxMhGx72cXbARYwgRA1JsE8vjt1klodzGwUIlMCtUe1Gyky+yW6
-         HcFHiLXEW+962cZ8iUO5jAHXYF8MDDDF9Pps6X6Ng3huCCoQv/UqBLfP2KeCqmKptJJD
-         i/vgMdYoIEhNFJ4+Xfy/GD5XwtUHGfDa5/YUQEUAVZciVvID1tw88Kc+aMFHN43u3KIW
-         jxvA==
-X-Gm-Message-State: AB4q+uEqfkWDgXPuwu7Uvuqi9KKb8rOJAA+y3/fnNVQY75uYOcVln5Ft
-	jGbWIHCzJ+1y/V+w3vTnMh1Qd/sOnG2OGI7FZwEcPPTEssPLZqU3ap+j9I6anYy3E8pT9k58Z99
-	JIPpuScicaiB9SfktpiAeUFCmmwK5wA9Y5MLydj3krlKeKDbNxQgcNtWD4C5VJ2YDPXloexGcog
-	3BcJ0WI4QAZDYwLfri9hfUCV7FYcifMm4uGUBmuWeu2kqyEUmg4M6TIwg=
-X-Gm-Gg: AZFdTZe/AVHZ+NROw5rytgHCbBG/qzDNFAmDALd4fDrBkRQHtNq+E+ii7+ni9hBflJ5
-	myextTI4d5C2sPxfcbgE/DtWEiSXzs3uJYjO1Z4mVSa5CDZ0xVSk4GaqhDfcHuSX4dPe40TFQRf
-	sbPaWu4vCCL1292t6WZUVpKrWgPSXMjgzZYvHJaTxNSLXRaHhfj6H6DiaXOTHCl0s5gkNwBILmO
-	ZvrUBGwT5q1d0i9goRAaQxwxxnJzS/X0MNre1dvFtekO1sWEb8rIrT38uiSUPCC2RwQnj2NMn5/
-	d+l29FQGve6VFB2i3ObcxUqMhdsjK1Q8Gp+cUismeKN9ByYAOqYY4X99xzuQm9CrKmojPzytLTY
-	Xh2UfL5TH9w6oHRUx/74edUCdL3WlKLxjPP2da6Clk4CVoA3/rDyztywpATujKka54ciSuy2OGs
-	vLTNBV//jPpUs1oUPoaM1meD5YtLeWu8c/ejK1aeYY7mlVKaQ7t2manvkkiS7lM/Ljqf3inffje
-	u8SBY3/5KVrvn5Uj3ojHmdmYWPuRsICPTP/YRQglVi0GTeuKcHecvsPmk+k10N/6ATnobdVtvxE
-	FbWooIwKyx9kmzcKws5TQry/6zMBqgosrUjfa6PB3OgNj/Qv1QVLtOB9ykJi6V11ZANGEnVVR4G
-	+6UxmLGpwLDiKv1i9Fw==
-X-Received: by 2002:a05:7301:4195:b0:386:c6e4:5732 with SMTP id 5a478bee46e88-38b148089bdmr9041384eec.3.1798035507070;
-        Wed, 23 Dec 2026 06:18:27 -0800 (PST)
+        bh=s6INAjCp5EtJkQ3EOrE9zFAP/Bv9RLX6HPQLldHp1DU=;
+        b=OpBJTLHpw6jDS1ufrfiuoGtf61i9KZQ6aV3xxpY5cur9feEHpwgWLiCaREgixfSynE
+         39F00xDVVVr5yZ+ZlYXH+8tYXxcf9PN2gM0RY7MXs2Pkud7GHfeVkVwie9rQCrERrD6S
+         CnQVIGrwpSFsHoTSuN6uBXEYKFhr56ag9wlXFGE5qOMtbNXNUy8IElGrqM0rZOdkTsID
+         qbv1U6xo7d3N/pt+186CLpUTqNAa/9d4IUYCOlT1kFMFzyNkH+759D3+1KM+sjWikTa5
+         gH2vP5qZrrqm5FgSxraF5GBaRcHoniYurrkvn9iglaqS61QslZoN6rs83VyQjaHzYybJ
+         HQyg==
+X-Gm-Message-State: AB4q+uE7Xg7BUfks8+rFtRhEsKbawO4z8foL8skkwPzP6U06aN8kmka4
+	EI9f50O4Z0MyXqQf3pX0BibMPfp94jbVhRMY874A40ObHX8kVcdIQ/3/ULU7GlPCSXryR1JciIa
+	+ZgRueQWfJ3suSYyGIIJxwki7vx/BCQ2zdooTajI/XiSYtTjh7lDGxr/uglVAA0mvYLL3hANll3
+	5C1ELojDRX7EAvfTQSqdeLH3F8/kthOECibU1J5Gjs/KRbP6SoVK0991Q=
+X-Gm-Gg: AZFdTZcoiSBmPCe85FLEBTKcA07Tx1BzsD06rIS666VGcWkW51/BOgKvlbhMjtqMvel
+	ZX8m4u4QE8WxlDQAFZUW7/iB2ZEwU03akPCiRnXwX2Iq8mL5dA+5u1wkrIxbLH9gL+02B++gVGL
+	Ct7lV1t5O3dPyg7d8KdpN4L4/VWuexeq/I/C+qlFTV80FIYT0sFwrErEJraDixdtDzAccBImGgm
+	WiedO7Ec0m3qr8XhaHQVJtupntQ/iIRPTweak9Gx5ihzFwIpf5yW0pLlJrwpYiQiltoJGt2g1yz
+	gtkipOKQMWElkvFcrvaGpQ/TI+hsovWU4Aj60gb1NGeRwkTPnAkGlUD6ph4zV70YjNi9zo/NrhF
+	dRMc0gnjm1T+1UkdWEh8TIDOQLD1+Q8zLwUVCA+P3xnFZ+6PgjrMPmBWfbNJMBjotzFxBLN0ulS
+	a9lUzrDZiLbM6EV48OsiTFGslQljCWbb02k3Gq2Cn8MTyAje4AOYrCCTMBYem+Cii6Zrj6VELru
+	aeBZfcEFNhT3c4v37UK6xXaRUHPznSgjYqMYNgP74E25hSZ9IaLhzoBCXC3+ajIeQQ23IhndRk3
+	2qzCBI1pFUoICwm+/piPptFjQBSUdFyIFvzhmSR+AXXbUzJB3vY3VLCnwh77dmGG9BtJKyRtlg=
+	=
+X-Received: by 2002:a05:7300:504:b0:38a:b962:e61a with SMTP id 5a478bee46e88-38b180cde8fmr7476434eec.4.1798035508816;
+        Wed, 23 Dec 2026 06:18:28 -0800 (PST)
 Received: from sw06.internal.sifive.com ([4.53.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a2ffc12sm46016240eec.7.2026.12.23.06.18.26
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a2ffc12sm46016240eec.7.2026.12.23.06.18.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 06:18:26 -0800 (PST)
+        Wed, 23 Dec 2026 06:18:28 -0800 (PST)
 From: Samuel Holland <samuel.holland@sifive.com>
 To: opensbi@lists.infradead.org
 Cc: Samuel Holland <samuel.holland@sifive.com>
-Subject: [PATCH 3/5] Makefile: Ensure failed commands stop the build
-Date: Wed, 23 Dec 2026 06:17:55 -0800
-Message-ID: <20261223141823.2507421-4-samuel.holland@sifive.com>
+Subject: [PATCH 5/5] firmware: Fix test payload text output sections
+Date: Wed, 23 Dec 2026 06:17:57 -0800
+Message-ID: <20261223141823.2507421-6-samuel.holland@sifive.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261223141823.2507421-1-samuel.holland@sifive.com>
 References: <20261223141823.2507421-1-samuel.holland@sifive.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_061828_354940_896F8976 
-X-CRM114-Status: UNSURE (   9.00  )
+X-CRM114-CacheID: sfid-20261223_061830_216898_98C1218B 
+X-CRM114-Status: UNSURE (   7.45  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
@@ -110,56 +110,35 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-`rm -f` always exits 0, so this cleanup pattern discards the exit code
-from the actual build command. Add an explicit error exit from the
-subshell so the failure gets propagated back to the make process.
+The linker script for the test payload is missing a rule for .text.*, so
+currently each function is placed in a separate output section by the
+linker's heuristics:
 
+  [ 1] .text             PROGBITS        0000000000000000 001000 0000d0 00  AX  0   0  8
+  [ 2] .text.test_main   PROGBITS        00000000000000d0 0010d0 000074 00  AX  0   0  2
+  [ 3] .text.sbi_strlen  PROGBITS        0000000000000144 001144 000026 00  AX  0   0  2
+
+Add the missing rule so everything goes in .text in the linked binary.
+
+Fixes: 0171cfcc7010 ("Makefile: enable --gc-sections")
 Signed-off-by: Samuel Holland <samuel.holland@sifive.com>
 ---
 
- Makefile | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ firmware/payloads/test.elf.ldS | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Makefile b/Makefile
-index bc78b72b..476a2559 100644
---- a/Makefile
-+++ b/Makefile
-@@ -533,7 +533,7 @@ compile_cpp_dep = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
- 	     $(pretty_echo) " CPP-DEP   $(subst $(build_dir)/,,$(1))"; \
- 	     printf %s `dirname $(1)`/  > $(1) && \
- 	     $(CC) $(CPPFLAGS) -x c -MM $(3) \
--	       -MT `basename $(1:.dep=$(2))` >> $(1) || rm -f $(1)
-+	       -MT `basename $(1:.dep=$(2))` >> $(1) || { rm -f $(1); exit 1; }
- compile_cpp = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
- 	     $(pretty_echo) " CPP       $(subst $(build_dir)/,,$(1))"; \
- 	     $(CPP) $(CPPFLAGS) -x c $(2) | grep -v "\#" > $(1)
-@@ -541,7 +541,7 @@ compile_cc_dep = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
- 	     $(pretty_echo) " CC-DEP    $(subst $(build_dir)/,,$(1))"; \
- 	     printf %s `dirname $(1)`/  > $(1) && \
- 	     $(CC) $(CFLAGS) $(call dynamic_flags,$(1),$(2))   \
--	       -MM $(2) >> $(1) || rm -f $(1)
-+	       -MM $(2) >> $(1) || { rm -f $(1); exit 1; }
- compile_cc = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
- 	     $(pretty_echo) " CC        $(subst $(build_dir)/,,$(1))"; \
- 	     $(CC) $(CFLAGS) $(call dynamic_flags,$(1),$(2)) -c $(2) -o $(1)
-@@ -549,7 +549,7 @@ compile_as_dep = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
- 	     $(pretty_echo) " AS-DEP    $(subst $(build_dir)/,,$(1))"; \
- 	     printf %s `dirname $(1)`/ > $(1) && \
- 	     $(AS) $(ASFLAGS) $(call dynamic_flags,$(1),$(2)) \
--	       -MM $(2) >> $(1) || rm -f $(1)
-+	       -MM $(2) >> $(1) || { rm -f $(1); exit 1; }
- compile_as = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
- 	     $(pretty_echo) " AS        $(subst $(build_dir)/,,$(1))"; \
- 	     $(AS) $(ASFLAGS) $(call dynamic_flags,$(1),$(2)) -c $(2) -o $(1)
-@@ -574,7 +574,7 @@ compile_d2c = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
- compile_carray = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
- 	     $(pretty_echo) " CARRAY    $(subst $(build_dir)/,,$(1))"; \
- 	     $(eval CARRAY_VAR_LIST := $(carray-$(subst .carray.c,,$(shell basename $(1)))-y)) \
--	     $(src_dir)/scripts/carray.sh -i $(2) -l "$(CARRAY_VAR_LIST)" > $(1) || rm $(1)
-+	     $(src_dir)/scripts/carray.sh -i $(2) -l "$(CARRAY_VAR_LIST)" > $(1) || { rm -f $(1); exit 1; }
- compile_gen_dep = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
- 	     $(pretty_echo) " GEN-DEP   $(subst $(build_dir)/,,$(1))"; \
- 	     echo "$(1:.dep=$(2)): $(3)" >> $(1)
+diff --git a/firmware/payloads/test.elf.ldS b/firmware/payloads/test.elf.ldS
+index 152001d6..39945dd5 100644
+--- a/firmware/payloads/test.elf.ldS
++++ b/firmware/payloads/test.elf.ldS
+@@ -29,6 +29,7 @@ SECTIONS
+ 		PROVIDE(_text_start = .);
+ 		*(.entry)
+ 		*(.text)
++		*(.text.*)
+ 		. = ALIGN(8);
+ 		PROVIDE(_text_end = .);
+ 	}
 -- 
 2.56.1
 
