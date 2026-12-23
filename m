@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C99606A31A
-	for <opensbi@archiver.kernel.org>; Wed, 23 Dec 2026 14:18:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDB1606A31A
+	for <opensbi@archiver.kernel.org>; Wed, 23 Dec 2026 14:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hraFYeC7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=lJ7yziXu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i1Nm0hu4;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=DnZUwDMk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,80 +14,81 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9APCRsskkBBFhsmxifF8Uwo7XUr9IraMUPwmB0Y61ak=; b=hraFYeC7X0sOyWzwmzBpEZZITS
-	+TTQM95rEL5EjR2rDDBcXIYKQM8metwibkTw5NDWskuTNesLVPDvr0WkQnpKXmwXB4+5+9x5KV9OV
-	E7QuZnW/qmZKYBT1zPMjcrIeSg5IFePqmZA2ZmSqJ+kFkJYTWmylqkpcTaonPQorv9KQnDj/48FdA
-	5fuG4YtAKjYE0ICsRmQ2rCdgP5800o2DiIYyacqhhjGBWlbeJ2YY/YzvY2+mS7DMxxrfSryzJuEU6
-	JXL4tVLlU+C5XUxdz7cfBY7JGXs6fi4Nxv3lidfX0IZio4cWsZb4ur7iervbszE98YI67Hd7u1B43
-	zLh35cyQ==;
+	bh=Oaf9F4nQ9QRLNBTFSN1oTm3twnlIrhzDIilbFmWYObM=; b=i1Nm0hu40RQsUwY71ZQVWay6xt
+	BY9wiKz7MQZs4QbYi4VRevwJzr5rsNjg7K2E06l7a8b887DWBoeuI9022hzkV6k7lZFPAwf4+m2mp
+	0fyuLboS4cqG/sWt7Hw0j8Vj/hq2ALeBJTd9y/NCPwVqoR5nd9RGQo4P7z90rZ48oDBDbU422B/EF
+	e0D73UhWMV/XCbghLdDpQHUWitm7DO9ReFTu68D6ssRWeScylMOT7tKzfETQjY+OtSmyp9HtZkXek
+	bB2PomD1PcM1QIIEPX4MXu1OtPE/PWwwRlLcJqZ9zGr6F/ayMxJOTWV2Ez47hqNh8ClezkFJ+4ZA4
+	m84T+Ixw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgNAj-0000000DcDv-3gQm;
-	Wed, 23 Dec 2026 14:18:29 +0000
-Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
+	id 1xgNAk-0000000DcEX-43wj;
+	Wed, 23 Dec 2026 14:18:30 +0000
+Received: from mail-dl1-x122c.google.com ([2607:f8b0:4864:20::122c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgNAg-0000000DcCT-1Je3
+	id 1xgNAh-0000000DcCu-296p
 	for opensbi@lists.infradead.org;
-	Wed, 23 Dec 2026 14:18:28 +0000
-Received: by mail-dy1-x1329.google.com with SMTP id 5a478bee46e88-3282db206d3so220343eec.0
-        for <opensbi@lists.infradead.org>; Wed, 23 Dec 2026 06:18:26 -0800 (PST)
+	Wed, 23 Dec 2026 14:18:29 +0000
+Received: by mail-dl1-x122c.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2663102c88.1
+        for <opensbi@lists.infradead.org>; Wed, 23 Dec 2026 06:18:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1798035505; x=1798640305; darn=lists.infradead.org;
+        d=sifive.com; s=google; t=1798035506; x=1798640306; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=k0fF6macUF4qHcZEWJFN4/HPz6jk4qmzDGh0P570HQ4=;
-        b=lJ7yziXu1m7Ph24xEOEGEA928jzommheJrwhKLix15B3KOx0tl9f1pLppm21NvhCl5
-         EeNWYhORJPPdS1GPtpK2wAe1CrGudAiL4ad3iy+kx+IMV7sCtJf/PfsKmYvFtYRt74EV
-         bbRSQiwvJHJNqV52rrZpu9D95hy/EnPdE4j6dswhEsOe9wvFDkEMslfwGC3nqlqxWG8n
-         VsRT4jSLzmjAQJesZeWHFAJ+wPnpxNae4Ey+BJ3mf1B7TGO/lMZBIMPuvaMFJS/DZGVD
-         xQ3rZrIshUrBn+L+pA/4Nccr1OFw1KgpQO2RW9idYjicqgpcHcVe8QsmdhmLXeTW5xeE
-         L8Zg==
+        bh=oVFp1Y/cFNFnwMLOigvu5iZzgvh5boPxdmgpvdOVUf8=;
+        b=DnZUwDMkLk+2IBI1/SnalIR5wy/He+MksQdnyto1Aq04GU9MkQLYWJDnWTtv8NWWS2
+         wymXplSuWzI5sGyxsxCPIzrcB5G7NRCHeZ+EXuYAS0tVQA3UzMA5HmH18zsZV8FaoEnG
+         sjMLdEnMx+dtkBrI6+W5/JO5c+rL3Ey65SzNtz87+tCo9QD4TU4algd0YcnHJcCiPqsV
+         s8TvIpcXcYAFWm/MUq3y1TB7A5HJhYV2o06rkyzgTq766VMgsWTP0/fHT14kXcoM88e+
+         ogl20q7/NQcBFWrqoHPNrDPIkkE/PIUp3KPXUR3WsJAr1Lpt5Sc0fGKG3+YXPiwfksbz
+         AfSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798035505; x=1798640305;
+        d=1e100.net; s=20260707; t=1798035506; x=1798640306;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k0fF6macUF4qHcZEWJFN4/HPz6jk4qmzDGh0P570HQ4=;
-        b=mmInCXyTLzF8lWdLGcCSASFo7K732PWbkG444ysa+hWUFi5EWZvlDR/6A4Nhyperlz
-         KpkyQu25Ry+fl8Z2Kpe3Vvo/Nzcx7xDFVg18EKOT21j2srAJwZ4ydns2XAFzRDaEXTjg
-         60+sQe3JiaDdPo+o9x6a1T9ziasGZVvm/ITpVgmqM3Ue2t6y+JR9YpcUOyZoP6e9cP5O
-         iuHKC5HpUYz14baA1GSDIeQmQ4vHWsv31MwStZK0e2BgNXKP4XUi2AcIDoIYWI5oJZFV
-         vWKQQ8wB/l271EKDWx6FjfB6eFQU89QLLcUWBEstr+4Z95v5y/+7++q31aye8CQEKe4J
-         n+Xw==
-X-Gm-Message-State: AB4q+uHyD28mbJG7jtho6j9+KLQisCt6G2THQO9Y1rRdhGtpuQrhTYn1
-	dlTULqBSfrmGuyrrhjIg3IRqQnhFLmwoX+MuE80wZpEuMvk1aKtAhlTrkbbDFbmL0JfTkGTOAhy
-	WmFsq3/gcUDnMPO5vKpWZFPgznvz1Fy3x+5wNt7nT7fPjbPSCKn3S9PmoINSqHGArjWDTeYvBqK
-	/iFVA+Cu1NuB4PYVlu4KRnmoYJEij4bFAz32h01WkAsvSO65sn7JL5F9Q=
-X-Gm-Gg: AZFdTZdXx2G8IPjeuZJYnHkk0Yd9o2m4wzi2fsvpCgv71Yp/ipIcZwEC+c3fxIgDaRA
-	+mqYFILvucz4ZxkMojLJXj42kCvStpC8pGO7TZKKHJcGkqONPL/WQuIX+kB6pwB34MpYweGQ3ng
-	9cLrKjNkvJUPiWwZukGX2NxNZ6MxL94d97M9aoMPMn0t80NkpMSK5+ce8fPEQlLrfRWYkD7PcS4
-	X/GWFYO7ZeLncpB7hHPdOJBuvHSK/rLQtUZxUxLDbao6VWCLRdslSw7x6Zv72C1qfWA7tkNPZ7E
-	WnizoTzbhX13b1oK3Xp1VXLpunYn5eguyUoQwP1+jx9f2WKZqLWDMHjGgk6Ak1xRWg7QiV8YeKn
-	9KXWokhRDesizBgmEV+wMK0IoZgIwr7a45eXpgNv7waL9gaNgrbl8S8X09eVOlv/+ivn8e5k62a
-	TY5paZ1q1vgFl4gUV4+O4lf9AH7p0tfYC4/qZvAUqo5x2akRV29esGC1lc38MyMgB++wWWnqwyC
-	bRgQtCGnbiELknEKiyqIaTTFJOghKNvWadR3gpixLV2YSlvYQyIO+mRWw3hXIHsNhco4idFFu0Q
-	oeQ+lqxU9Glu8l9hgIOKrc9RpspH7OaIRR6r+lfRJL2uDgaVtisJI6vg57UfA75rzC2MT/ZK
-X-Received: by 2002:a05:7300:2149:b0:38a:d71f:103f with SMTP id 5a478bee46e88-38b181ea93dmr8371611eec.4.1798035505305;
-        Wed, 23 Dec 2026 06:18:25 -0800 (PST)
+        bh=oVFp1Y/cFNFnwMLOigvu5iZzgvh5boPxdmgpvdOVUf8=;
+        b=ADn9ZRolZ3on/FytI1AjETYXTi90uQ9sm/rNJHHO424MoXvoDciYRiaqiv9hSdbAUh
+         y/ZtICsJHtpCujDdqv34US/0OSiJdXYTUNVYWdVW+2AaKhQt8c1TAF7txTk6SqGl5/Xh
+         V89QvZo8q+hDlc4hSMPZXLKmwwmanOtI9ZblFCXZlqJCciuK1j6TCLTxietjns45A9JH
+         7PcfNanWx9X7lfG9y8eUGNQlXlHE5Xlo1FXMgzCClBqrLcwMAXlmMIeAr2nT8MZe2TBA
+         Qt/k6YSqP9bni41r0IYR4WMdeYULK0DRMa10hu8tD2lSRm606KlaLL8eE4zaDoCYGRG1
+         RIhw==
+X-Gm-Message-State: AB4q+uG/h1ME4famuMYKa3VUKccubqyw9xK7jUH0HotvBoaFIknW27nA
+	xPZhgwgHLEA+tEbNAdb+yuGLSBPHg9DuvvjyxjLQ/Eg9cAcTxQteALlGrN+0ghMvc8SmYZCxzgT
+	iFdPS8ubsmTeiok0ktMareOMyX7+em6DQBUFwJdcYR9jVTkrzqGaFzVoki6ZcrGxUvQY65nwAUw
+	vfltyVRmmi3KHg53s5HmkYzG6NbgB09vp1EdNVMN1aMcWOTt0Hl/pRfCU=
+X-Gm-Gg: AZFdTZcFnYRsHETE2F6P1IyAU/9yPGt0G8j/+h35FbC32yKpoXQI9CsafivIzhTe5Up
+	SWIKflECMGw0Hb+nqmfuHidjqkz1fZgnkYf1cH3wUz/NBnjIN4y1CjzcfqVVFDb3ehZiptKSSn0
+	WgZsmry6Kno9tvW+NcFkymTVHDZ/3qG0KMSTJHITDvCEX5GGq1HBOew3c0j1iGcLB7bjynO191t
+	0i13hQg4MP/M59n5Pp402g9zgP/1CemZ/6GAs8ippwv10mGOEJoy1c4YLdJflzU6Zi0a7Hwink0
+	90d3wmDwUjnuuu1N7RbASHQpcSiUcpKyp7SDfqH2t769bfPjIfnLyJwXJ0kqmXtCX0due1gRWQI
+	7BZjjM457t4lNcgttWZAc53Y5pfEZN7estgcqlgVwpcSCdWEx3SzAuuOgfkN6j/yGTQIGbya1JP
+	cR3QK5IFd2ASEs6vRZ94WjKKzAs10KGSCvSEf0J0UG2+i4WOHlvgNdg5Koynd+csJqVXmUosKCz
+	/dTQyjR1hnAlqypOURe84EKS62SDU3v5id210KowrcRFCSM+4jn99X/2GRqTtFMwehxSDVODNaS
+	7qHsDTd4SSHWwpjKbYPHz5c3Td0AXO1xJK4k/IE8EcDXixu3VGL4W7FjVZgKZ1bbgOEJrZZR
+X-Received: by 2002:a05:693c:2293:b0:376:37a2:87f3 with SMTP id 5a478bee46e88-38b277d405fmr7722659eec.31.1798035506222;
+        Wed, 23 Dec 2026 06:18:26 -0800 (PST)
 Received: from sw06.internal.sifive.com ([4.53.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a2ffc12sm46016240eec.7.2026.12.23.06.18.24
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a2ffc12sm46016240eec.7.2026.12.23.06.18.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 23 Dec 2026 06:18:25 -0800 (PST)
 From: Samuel Holland <samuel.holland@sifive.com>
 To: opensbi@lists.infradead.org
 Cc: Samuel Holland <samuel.holland@sifive.com>
-Subject: [PATCH 1/5] Makefile: Fix build after removing Kconfig files
-Date: Wed, 23 Dec 2026 06:17:53 -0800
-Message-ID: <20261223141823.2507421-2-samuel.holland@sifive.com>
+Subject: [PATCH 2/5] Makefile: Include from platform_src_dir only when defined
+Date: Wed, 23 Dec 2026 06:17:54 -0800
+Message-ID: <20261223141823.2507421-3-samuel.holland@sifive.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261223141823.2507421-1-samuel.holland@sifive.com>
 References: <20261223141823.2507421-1-samuel.holland@sifive.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_061826_355488_DEA2858E 
-X-CRM114-Status: GOOD (  11.15  )
+X-CRM114-CacheID: sfid-20261223_061827_571280_AEBC4E80 
+X-CRM114-Status: UNSURE (   7.49  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,42 +109,30 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If a Kconfig file is removed, the next build fails with:
-  make: *** No rule to make target '.../Kconfig', needed by '.../.config'.  Stop.
+platform_src_dir is defined only when a platform is specified, so this
+would add the nonexistent path `platform//include` to the preprocessor
+search path when building libsbi.
 
-This is because KCONFIG_AUTOCMD adds a rule to re-run genconfig.py when
-any file in KCONFIG_AUTOLIST is modified; this list contains all
-(transitively) included Kconfig files. One of the files referenced by
-this rule was removed, and make doesn't know how to rebuild it.
-
-The fix is to tell make that a no-op command will rebuild the missing
-Kconfig file. Even though this does not actually create any file, make
-will consider the file updated, and re-run genconfig.py. Either the
-missing Kconfig file is no longer included by any other Kconfig file,
-and the build will proceed normally, or genconfig.py will detect the
-missing file and exit with an error.
-
-Fixes: 662e631ccef2 ("Makefile: Add initial kconfig support for each platform")
 Signed-off-by: Samuel Holland <samuel.holland@sifive.com>
 ---
 
- Makefile | 3 +++
- 1 file changed, 3 insertions(+)
+ Makefile | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/Makefile b/Makefile
-index 242b516c..e8633776 100644
+index e8633776..bc78b72b 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -276,6 +276,9 @@ $(KCONFIG_AUTOCMD): $(KCONFIG_AUTOLIST)
- 	$(CMD_PREFIX)printf "%s: " $(KCONFIG_CONFIG) > $(KCONFIG_AUTOCMD)
- 	$(CMD_PREFIX)cat $(KCONFIG_AUTOLIST) | tr '\n' ' ' >> $(KCONFIG_AUTOCMD)
- 
-+# KCONFIG_AUTOCMD may reference missing files; do not try to rebuild them
-+%/Kconfig:;
-+
- include $(KCONFIG_AUTOCONFIG)
- include $(KCONFIG_AUTOCMD)
+@@ -370,7 +370,9 @@ ifeq ($(CC_SUPPORT_WTHREAD_SAFETY_POINTER),y)
+ GENFLAGS	+=	-Wthread-safety-pointer
  endif
+ endif
++ifdef PLATFORM
+ GENFLAGS	+=	-I$(platform_src_dir)/include
++endif
+ GENFLAGS	+=	-I$(include_dir)
+ ifneq ($(OPENSBI_VERSION_GIT),)
+ GENFLAGS	+=	-DOPENSBI_VERSION_GIT="\"$(OPENSBI_VERSION_GIT)\""
 -- 
 2.56.1
 
