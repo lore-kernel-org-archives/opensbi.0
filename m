@@ -2,90 +2,137 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0709606A331
-	for <opensbi@archiver.kernel.org>; Mon, 28 Dec 2026 01:19:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E43AA606A31F
+	for <opensbi@archiver.kernel.org>; Mon, 28 Dec 2026 03:02:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KrHxlYhO;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=eMiT97P3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iBwfcRZ3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-ID:In-Reply-To:
+	References:Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vcUWzWHFHKijzSP6d0J3EOfWWmLvkOf9IMTduShjEXU=; b=KrHxlYhOiQjxkoi4sb065OvGjA
-	awU2bQzq70j6jFlFRxBiNADQ3U+kCUbhHeQzCfhR+EU8Fk4VZYzVNOSVdS+liri/yg49QhW/yRXeJ
-	jm3Po0bzoR63AJGBD60efNPzF5Mbkwvuy7+6Hv+5A4QmGFIhx2KkDDayek1nUScf1sbwGMjBOEm6x
-	ASRt8XG/TCH77HdE9PFpU7jPsd33i9eI0Dnng/XvTnBj7Zb8tzPbIoV8WMOIRzeiy9dNSvpLIs7oO
-	AcUFruObkH8ui82KrSFaCO+Zbiy/h77FDrok3nzI4xYeYbZuK6ePBIC3tTZgZNpWvjHe+atBuWIsK
-	wS5ataZA==;
+	bh=8HZd3f0jyAOPJHEUEjay/pkZBb2DhJpG2k+bQahQW84=; b=iBwfcRZ3YsR71jqhfce3TUHEsW
+	aWVAZ7LM8kd4JScFkWWfhweZB5ay1C/2CQxac9u/mOlch6mBkuCQ7kW2QRAv8zYSO4pvunC47xqrD
+	PW2e7Tc4zBLr/TiQFBkJI9LjeLZujqh782Ebdnan3eO8n7lSvm/yge7h3nAW3tg3zGvDveiFPETcV
+	1sBHLkspCPnAorxOchIO6hK7MM9qqCtE/+zIVGuOXNi9l0sJDa8WZNq23y61f8USSLnafJo9QLn6g
+	LWglpw2MejbHQMTURtabC+YMY5Kptl4Ff0z33YqgrRYshKO7GVg3ilfZyA8EyNugw56UhjzIUdnjN
+	SbQXUn6w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhzOl-00000001P4r-0YAx;
-	Mon, 28 Dec 2026 01:19:39 +0000
-Received: from mail-dl1-x1235.google.com ([2607:f8b0:4864:20::1235])
+	id 1xi10a-00000001V5A-1taW;
+	Mon, 28 Dec 2026 03:02:48 +0000
+Received: from [2406:e500:4440:2::71f] (helo=CHN02-BJS-obe.outbound.protection.partner.outlook.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhzOi-00000001P4U-2biw
+	id 1xi10X-00000001V45-2USW
 	for opensbi@lists.infradead.org;
-	Mon, 28 Dec 2026 01:19:38 +0000
-Received: by mail-dl1-x1235.google.com with SMTP id a92af1059eb24-1b7839816d1so5626052c88.1
-        for <opensbi@lists.infradead.org>; Sun, 27 Dec 2026 17:19:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1798420775; x=1799025575; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=f+236uIGlnkAwWqYaZH0R8hapd3oSYHISRjNh+ZB7Cw=;
-        b=eMiT97P3mIheu3UICeI4MkGrJTPyJCKY3s6bYP487PrPYP+Ylu1z/QFZSRoSBrSamb
-         Wfj70BnmoVwJsRuhS0UICtYvgwoPrc8lJwpopg7GxxvIUPesuhkK4aPj6TtysYYVXPc1
-         rFwrZgDhsruZxQEPHyhtyxWcHnYff72Osr/xjq95ZeHhIklbhGjH1h+043+oCvTlecqj
-         4Die7H7HiQfW2eOVdv50QlIQJRTr17cltwVjl8R7ZRfKT5E4xZLaeK7N+3RdWUEKNrTl
-         bThVageoJv6vHSZfC2ANKiknMVH92jP1sCbZwMukXVOmcsF46E3O/cw9xoN5V9Xp6Rbc
-         Cj+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798420775; x=1799025575;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=f+236uIGlnkAwWqYaZH0R8hapd3oSYHISRjNh+ZB7Cw=;
-        b=RsIA3uQLdL1TRqSEKz3sSRnJNhPxOOheW/Pw3NVH69xfbildczwUEWDdd9LmZHr0+x
-         x50DSmVJ25FLcPMVUjfqIoXlAlJbWIBIwSEOPaGKdmrjQVFrVUObcAR7cJ9jnUxnXZVc
-         7JO5AxdLqKiDTuHUFV3vR9tByAz1PjLZOux5nUSjmNXWzOLWQQQPA+xfS/zBOVChzXNb
-         i3FJpbGLbD3KOmjOIe+LsEFmvr5FmwnB3HwysA6OFuxwgjG24o4KEI9qN2svLfBoDjpg
-         LbJHFn70Si5UQIlu24jklfNELkrjvg3cRcYMkg5R1O8JMyThroxW3tPjd0miO9UVav+I
-         hzyg==
-X-Gm-Message-State: AB4q+uH7ZQsRr2M27bt3viblx/bx7NBzKWWIgchtEQNptYIczGwq+Tiz
-	4vvQyx8YXWa8PdJJWzZclho4k+LndhAHyjGtbfEAeKOf68qKbte9BouPE9uOrSoQ5DBmNktk6HL
-	jNY6JZbC+zHxJU0kYXHhZ9mNsnsQ1Z0xoTRm1o8aCdpVDLMXcocLGJ3WRfab1u6QKEdcDnDR9Vr
-	hqMJVYPUR9+T8+0k61skA2LfX8LM2g7VQFFfiw9V6pvYyWH0V1k9gJ7x4=
-X-Gm-Gg: AZFdTZdNlQOXMsEz5eBs2ldMovwS47kfmJfJEhNG2+ZJFnVCOgsMv4ku+y3wTPWH5EY
-	j9MHMbF9nW6fMSh9HqHmE72cNPT7QYeWb3wNsWXZR96Z0WuxJBY9Cie+fjUqtRMo4zMQjrEUb9t
-	SOHm5D5LqL5EycWx9dfRTHw7W5qwd7bei1aonx2AxtXdJfki1zLwavfi/RId/5SnNsZ4gQB/kjr
-	0AscqGIJvlvIGLMISWTtkk4uZiphkhzdEkKDpIYEv1DzXPMMzJI/zwMeZCbVmcPNRU3ESdLDnQw
-	F7RiAwLhnCz9+OXwBGcz3Lo0mUTiptpbcefJIrH/EG21yQV08YQp3/9V6JUewBJ4veSGVyFwTY6
-	UkFgN3vI5ksc2yHBEdLNeaOUJrUrprLYcWdcbyar0dtPVX2nEo+ZGRJNk/SknRJ+B+viM6gBLtg
-	e7cJ24wAoZOkIxnCTqnaFSJ2rJbxH9l8fd8VBgxwU+ff4VHAtUxl9LnXx1WvdRQro1B52tSlgMj
-	eA4eMBnZ6qgeT9/oAvcQ2Lbovbn0nN5wAZZC4hLl5qY3gzdHHK83vYlrK3ehY03Z43+h61Dil8o
-	2XTSqJeqkR1/KFpJ8+b3gC6Ad6f1uAHGrygRhUHFdy/umDYmjmvbpovx9vtys2O4zastv13R
-X-Received: by 2002:a05:7300:d505:b0:38a:bcd5:59d with SMTP id 5a478bee46e88-38b27967c3dmr28177568eec.20.1798420775350;
-        Sun, 27 Dec 2026 17:19:35 -0800 (PST)
-Received: from sw06.internal.sifive.com ([4.53.31.132])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm78105440c88.14.2026.12.27.17.19.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 17:19:35 -0800 (PST)
-From: Samuel Holland <samuel.holland@sifive.com>
-To: opensbi@lists.infradead.org
-Cc: Samuel Holland <samuel.holland@sifive.com>
-Subject: [PATCH] platform: generic: Move T-HEAD PMU registration to .pmu_init
-Date: Sun, 27 Dec 2026 17:19:20 -0800
-Message-ID: <20261228011934.536758-1-samuel.holland@sifive.com>
-X-Mailer: git-send-email 2.56.1
+	Mon, 28 Dec 2026 03:02:47 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=FnQMytazAtgH4hJ3dWXF6PIAMTrzUi9OKt1DR3i9fkV5RMz5s+E2ro7qhRAgmZbxiiTCFTBsqcCS9G+GVf4h0aDUejkPyDI6sRcOF8l7UwlE+ZP1IDH9JwLTp5CpsmxGSOezWiemSRuryzLDGqoV48CMIk8CNxeIdqd2rQYWuSpP0ex4CcIPbSTUYAaBZCPejVHiyPvePfEdQQNN1J/+rpo2tXwvZu0H0ExYY4TbDhxjf98wtPoWV5WPWu75ah+w0/BaIhCsY0IeS9l1aWIFAMYbGPeC+EXJGfLpti7KPjm9BLBmjf8FInx6t/Uz0lbESiZkpCatxovITSNjTeYing==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1T9jXnHrRtM92Ao0VPKOPX7MiaigKxKBVDoXwfxDcvc=;
+ b=amK+hp2M9AqncG2lIJguqej3HTezzp/bYY4z1jDE+skOsbJgKmS6RTkmOdU2dX0rydOI2xDJXo8cHcfWEAtEjmvsWKp+SNRC8lcxPC+C8P0IQu9khjwnU/gPna+RjQ40FogZBR79L1C8XU1xSdMK3gK6BMFqBojudhNBefoSEQ1B+fk2m9ZEKO8yO6JTN//5/tVGpmrh1g4tzaGRK/4gCfg5uNpSQwLi42rLaISP8b2zuXdcmi95TcImqqZd9esqhE+LckNDjE43GwvweoZgQaK6VKiE4fSi4tpaYZpIqfeUw6yaxjhTlU5b6dslD5CcJ208sbJ//wnUMh5hm8Dqhw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:15::18) by BJXPR01MB0616.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:16::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.11; Mon, 28 Dec
+ 2026 03:02:29 +0000
+Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
+ ([fe80::88f8:86eb:a080:3eca]) by
+ BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn ([fe80::88f8:86eb:a080:3eca%6])
+ with mapi id 15.21.0731.010; Mon, 28 Dec 2026 03:02:29 +0000
+From: Joshua Yeong <joshua.yeong@starfivetech.com>
+To: Anup Patel <anup@brainfault.org>
+CC: "opensbi@lists.infradead.org" <opensbi@lists.infradead.org>,
+	"rahul.pathak@oss.qualcomm.com" <rahul.pathak@oss.qualcomm.com>
+Subject: Re: [PATCH] lib: utils/mailbox: Make the RPMI message timeout
+ configurable
+Thread-Topic: [PATCH] lib: utils/mailbox: Make the RPMI message timeout
+ configurable
+Thread-Index: AQHdkqULPj5ZqkcN7kenwosLdwmXqbdw35uAgADq2QA=
+Date: Mon, 28 Dec 2026 03:02:29 +0000
+Message-ID: <61c207c5-2399-4f85-83c6-fc839bf6fd4b@starfivetech.com>
+References: <20261223061526.2957840-1-joshua.yeong@starfivetech.com>
+ <CAAhSdy2jcQrQiyS+MW+LveBEXph+C79g4z4EJ85WMq=iQNPb=A@mail.gmail.com>
+In-Reply-To: <CAAhSdy2jcQrQiyS+MW+LveBEXph+C79g4z4EJ85WMq=iQNPb=A@mail.gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BJXPR01MB0535:EE_|BJXPR01MB0616:EE_
+x-ms-office365-filtering-correlation-id: 57338d24-0a48-4408-a23e-08df648f0253
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|261223233116899003|1800799024|366016|23010399003|56012099006|4143699003|38070700021|18002099003|22082099003|261028144727099003|261026121527099003|261026140227099003|261021135927099003|261021123027099003|261021121427099003|261022105027099003|261102123227099003|261009223027099003|10067099003;
+x-microsoft-antispam-message-info: HiqZFH6845JCCkx0/tdOnRSNiKrYV35Lrl7z12YJrqwNb25+jykkDmz7jKTA3KWIjM6gPmX7qiVkKDY3TlSHKkdxKNl+rzu41itNNgirAoQnBJRgHEbd35H5VRrhFPBzr87f0mDG3I//Bz6/1uBt+XiJjOleriVzQvPF6FiuBlF04zMcVDJbvmBGFl6ykfen3hbsbbTBCBWi/0/tF1b0wBIm4ij+A1TbVZCcxl8oVyYF/ig3JXg+tHP7tp3at87rESFsBx702kXnHTiX/TPkVtppUPYcYt3P7XrFR5563xhPn+eGbu70xhZcPq7PDdyYPrkKYhh68ClI/7yIOQc5cdqdyFInzUG/f86qVj5Sq0r/RW9r11Y6SVT8ijI7XEGdZsCRzcWZlmSvL978ceb4Xj948RVZ7Gpv4iDoE+XQPyWrViHmy0mrKpZNVFZLmvN3OQkG3FLLrUV8gp81Og75UnAmphISjTUf16iu586fJ7f0L5QuwLGkviHzbTxL13K9dqhviUK5wwCZsy4svgZemhHjR0UeQAA5GbmpVJ9F6+VcBjLYpS3W028nouPputd/
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(1800799024)(366016)(23010399003)(56012099006)(4143699003)(38070700021)(18002099003)(22082099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021135927099003)(261021123027099003)(261021121427099003)(261022105027099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?bE9Lci9KWUhXekN6OUQvbWxLbDNnZm1Hb1JhT1BWZGFLaU9qa1Bpa2dKazRS?=
+ =?utf-8?B?ZnBwVWxiMFN0L0VPZU5ZUWMwTDlpOVR6dFQ3WDIvK2JMOThKaTRmaXpvVG1n?=
+ =?utf-8?B?UjE2Q1VlOVFoaDdzYjdGUmpvK2dabmVXcWtKZExGTXMzMFNHQVlibGFxYkZJ?=
+ =?utf-8?B?bmtQYXRZWjNmWkxZbkNCNXVPaXpNemxBN0x5d0RPbnJLNkxZZ3diZGlJSThS?=
+ =?utf-8?B?OVlzVFNmWTFpOStoMlRteVVQQTZuODVVSDhKWlU2UW9ucXVQeXBsdWZSYXFx?=
+ =?utf-8?B?WHhPZnVCcG1vMnByVitTWERoSnhHNnFMUVhKWkFodzBPU2Q0MFFCQ2hoc0RW?=
+ =?utf-8?B?RFNIUGlWdWpPcTMweC9GK05sWVNqcDdCTUJXSEdkMkkrTXhFSTQ0aVBoSW1L?=
+ =?utf-8?B?dVJzTHNNN3M3MUVuejRMMlJrU2FQS1d2aDhFeGdvd3dYMW9Ua3NHN2t5OGEr?=
+ =?utf-8?B?K3lPcnRFSW9ldkFubmdzbUdSOTVqUzBrMlgvUE5EOTdQVit6bnlHdWdZZUY0?=
+ =?utf-8?B?VkQ3VVNGZ2dsa0wvZmVMSDd2b1prcUNmYkd3Z2xoeXA2b2FHNWVDZlcxUXA4?=
+ =?utf-8?B?ZDV1Ymc1MllpSDBnelVDckxqbzZSNTdURVIwUUNLQytidEtIZE9xZndieXZ5?=
+ =?utf-8?B?T2wzU2JaNkZPaTNYcUlQdGhmbXk3Q0dHUkhMRzdmRUhBZzdkQ0IvUE5oZmU4?=
+ =?utf-8?B?bjVrTVVqVGJnVkZHNmJrbDcwMSt4bmRCeHpwbFhibStTaDY0SGFER2Rla0ox?=
+ =?utf-8?B?SHFqNnZPV0p6cUhxcHdXL2k0SnBDWXZkYnRCOVFYck1KT1pvYkVSZnEvWUZq?=
+ =?utf-8?B?bUlCMVkwbEVaQVhvQmF4QjRTdDhPcEgwQ05OdUxGTTQ4U29QZUI0ZHQ5VFhi?=
+ =?utf-8?B?dVhIVU5RYnkrTEswbmZZb20ydWNJMWFNM0ZMdWZtenBjTmhXV2hBK3ZyaHpG?=
+ =?utf-8?B?aFRITE10NjhsUlE3dDN0TFBtQXVzbHVNV1R6SUd5WnE5cHpLc3NjK0VpT2Fv?=
+ =?utf-8?B?MDVVdm9kakZZaDFaR2E1cG40d3BqaWpDYUE4cEZPSHhFQzIzRUZTRmhRVjdD?=
+ =?utf-8?B?VHkwZVovNjJxWkRPY3lVSUZKU0xER0JDSFVHamdaVEVZbG1Vb1pwT0hNSnJF?=
+ =?utf-8?B?YVNHWXJlSjNxaHYrRlAzcDE3eWZwY0dWNGpQZUhVMmVWamIwTXpZeHJvbGFR?=
+ =?utf-8?B?a3l0LzhxWEJpVXA0U3EvTkJmaFgvN1hmbHBUZVlLa0JLZ0pNNTFGc0ZUcHJF?=
+ =?utf-8?B?bnBsMUUwSnBkU0tWYXJyT3hpdlNpZnREUDNvelh5Wk9OaWR0UENnSnVBN3B2?=
+ =?utf-8?B?NnFodE4yYkk1dHlaaktoREV3OFgyVFgvcUVWbnk1QjJMcTI5UkVOTXAzVEFy?=
+ =?utf-8?B?am11TC9OMUdkK25IQklJZkdxT2t6cVNlNFErdEduTy8waFlsUDR4bnlkbUZJ?=
+ =?utf-8?B?d3pDM3Y0ZStxcStBVmE4QWUza0crMzBpV3NvYmt2RHVyT3Brc0VhQVQ3VTJM?=
+ =?utf-8?B?K2s0elo2RS9penZsM29HS0t3UDBzVVV5b2ZvR1dYUVdvQ1FnRkwxK1IxS1Jr?=
+ =?utf-8?B?ZU5aR3lkeGpmR2p6d05Ic096MU1NK1Y1S0hQdlVvNlByTEJhQmkvZ2QxT01k?=
+ =?utf-8?B?eGVJcnBXUjRESWc0TFB1RVhkcVJrQ0pCalY2RTBYYVRJRk1pNXUyaXRycFha?=
+ =?utf-8?B?N2dQTjk1UTVBb09aYi9XdWErT2dnL3ZybkgxK0g4Q0Nvejg1MDMxaUVwK3cr?=
+ =?utf-8?B?MUEwczZDeWk2ZFFnc1J1T3AzTE1WU2RYeHBjVEFTTnlsd2I5NEdJV3NJa0xH?=
+ =?utf-8?B?MTFlRXpkeGtFb1dLTlFOV0trYXFNc1Q3bm50d0QzRGtkR3F5bVJvS282TGFa?=
+ =?utf-8?B?ajJjVklFRzcxRWJaQ0tSQjZiM0RjQU9PbTN1NFFlNlRWSGdwdEVCZU03R3pQ?=
+ =?utf-8?B?MDBTM3ROOHZlQzdHdHoycTdUSmh4dHhQbHBYWjlrK2xoWVBvSngyWjJkMXhW?=
+ =?utf-8?B?Q1o4VU1iOXdVVkxHUU43VEV5ZkJhQ0Y3QzI0a05Rbk5aN3NDbTlqdmVMQXdw?=
+ =?utf-8?B?R2tNampXS09RaDRWdldibnovVExMQU0yZ1h4WEhiSXBUb09yZ2V2S085bGd5?=
+ =?utf-8?B?R2hzYmtrekJsOHZyZXB3N0dIQlNiazRnRXAxcmtReVNGeVRkNkFlVGRScWVi?=
+ =?utf-8?B?dnA2bitiNnI4SVpQdENhZmlxT3M4SHdnUi9LQWVaUHVZR1FKbXAwK0w5a0Rq?=
+ =?utf-8?B?UHpIYTYwcEZuV3l2SDRiRklhSnp5SmpNN0FXcGtOSHpDcnpkVng4K0dQai8v?=
+ =?utf-8?B?QzgrVHhKcHRsMUlVZVZnNmpxQVNZSVRLUmx3aFpTTlgvalI4VmkwODdDc0xt?=
+ =?utf-8?Q?pyyx/jj23TRpP6l4=3D?=
+Content-ID: <0C23E412C78CBF49ADEC6E80CB299FFD@CHNPR01.prod.partner.outlook.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-Network-Message-Id: 57338d24-0a48-4408-a23e-08df648f0253
+X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 03:02:29.1423
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: OkuEe20Ess+lC5UTOP6GHc8hpw5S81vzijixTCqtSEd2CtBG6T/MkvIamXCFO3a1sb9WWTvk0XuiuXu06ub7CEo8x33xzy2UDO5SBN9cgzA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJXPR01MB0616
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261227_171936_707665_D259ABA5 
-X-CRM114-Status: GOOD (  14.96  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261227_190245_639289_A87E06B3 
+X-CRM114-Status: GOOD (  17.61  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,147 +142,61 @@ List-Post: <mailto:opensbi@lists.infradead.org>
 List-Help: <mailto:opensbi-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/opensbi>,
  <mailto:opensbi-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "opensbi" <opensbi-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The T-HEAD PMU device was being registered in .extensions_init because
-that was the closest hook available when the driver was added. Now that
-.pmu_init can be extended, it is the right place to register the device.
-This allows a bit more code to be shared between the platform overrides.
-
-Signed-off-by: Samuel Holland <samuel.holland@sifive.com>
----
-
- platform/generic/allwinner/sun20i-d1.c    |  3 +--
- platform/generic/include/thead/c9xx_pmu.h |  2 +-
- platform/generic/sophgo/sg2042.c          |  2 +-
- platform/generic/thead/thead-generic.c    | 15 +--------------
- platform/generic/thead/thead_c9xx_pmu.c   |  5 ++++-
- 5 files changed, 8 insertions(+), 19 deletions(-)
-
-diff --git a/platform/generic/allwinner/sun20i-d1.c b/platform/generic/allwinner/sun20i-d1.c
-index aeec078e..463a83e4 100644
---- a/platform/generic/allwinner/sun20i-d1.c
-+++ b/platform/generic/allwinner/sun20i-d1.c
-@@ -207,8 +207,6 @@ static int sun20i_d1_extensions_init(bool cold_boot)
- 	if (rc)
- 		return rc;
- 
--	thead_c9xx_register_pmu_device();
--
- 	/* auto-detection doesn't work on t-head c9xx cores */
- 	/* D1 has 29 mhpmevent csrs, but only 3-9,13-17 have valid value */
- 	hfeatures = sbi_hart_features_ptr(sbi_scratch_thishart_ptr());
-@@ -223,6 +221,7 @@ static int sun20i_d1_platform_init(const void *fdt, int nodeoff,
- {
- 	generic_platform_ops.final_init = sun20i_d1_final_init;
- 	generic_platform_ops.extensions_init = sun20i_d1_extensions_init;
-+	generic_platform_ops.pmu_init = thead_c9xx_pmu_init;
- 
- 	return 0;
- }
-diff --git a/platform/generic/include/thead/c9xx_pmu.h b/platform/generic/include/thead/c9xx_pmu.h
-index bb1d831a..1921c38e 100644
---- a/platform/generic/include/thead/c9xx_pmu.h
-+++ b/platform/generic/include/thead/c9xx_pmu.h
-@@ -2,6 +2,6 @@
- #ifndef __RISCV_THEAD_C9XX_PMU_H____
- #define __RISCV_THEAD_C9XX_PMU_H____
- 
--void thead_c9xx_register_pmu_device(void);
-+int thead_c9xx_pmu_init(void);
- 
- #endif // __RISCV_THEAD_C9XX_PMU_H____
-diff --git a/platform/generic/sophgo/sg2042.c b/platform/generic/sophgo/sg2042.c
-index 81b28376..5fdf7b58 100644
---- a/platform/generic/sophgo/sg2042.c
-+++ b/platform/generic/sophgo/sg2042.c
-@@ -59,7 +59,6 @@ static int sophgo_sg2042_extensions_init(bool cold_boot)
- 			return rc;
- 	}
- 
--	thead_c9xx_register_pmu_device();
- 	return 0;
- }
- 
-@@ -67,6 +66,7 @@ static int sophgo_sg2042_platform_init(const void *fdt, int nodeoff, const struc
- {
- 	generic_platform_ops.early_init = sophgo_sg2042_early_init;
- 	generic_platform_ops.extensions_init = sophgo_sg2042_extensions_init;
-+	generic_platform_ops.pmu_init = thead_c9xx_pmu_init;
- 
- 	return 0;
- }
-diff --git a/platform/generic/thead/thead-generic.c b/platform/generic/thead/thead-generic.c
-index c83eb55c..5391fbed 100644
---- a/platform/generic/thead/thead-generic.c
-+++ b/platform/generic/thead/thead-generic.c
-@@ -28,19 +28,6 @@ static int thead_tlb_flush_early_init(bool cold_boot)
- 	return generic_early_init(cold_boot);
- }
- 
--static int thead_pmu_extensions_init(bool cold_boot)
--{
--	int rc;
--
--	rc = generic_extensions_init(cold_boot);
--	if (rc)
--		return rc;
--
--	thead_c9xx_register_pmu_device();
--
--	return 0;
--}
--
- static void thead_jtlb_local_sfence_vma(struct sbi_tlb_info *tinfo)
- {
- 	sbi_pmu_ctr_incr_fw(SBI_PMU_FW_SFENCE_VMA_RCVD);
-@@ -66,7 +53,7 @@ static int thead_generic_platform_init(const void *fdt, int nodeoff,
- 	if (quirks->errata & THEAD_QUIRK_ERRATA_TLB_FLUSH)
- 		generic_platform_ops.early_init = thead_tlb_flush_early_init;
- 	if (quirks->errata & THEAD_QUIRK_ERRATA_THEAD_PMU)
--		generic_platform_ops.extensions_init = thead_pmu_extensions_init;
-+		generic_platform_ops.pmu_init = thead_c9xx_pmu_init;
- 	if (quirks->errata &THEAD_QUIRK_ERRATA_JTLB) {
- 		sbi_memcpy(&tlb_local_ops, sbi_tlb_get_local_operations(), sizeof(tlb_local_ops));
- 		tlb_local_ops.local_sfence_vma = thead_jtlb_local_sfence_vma;
-diff --git a/platform/generic/thead/thead_c9xx_pmu.c b/platform/generic/thead/thead_c9xx_pmu.c
-index 0b61e92a..bdd61122 100644
---- a/platform/generic/thead/thead_c9xx_pmu.c
-+++ b/platform/generic/thead/thead_c9xx_pmu.c
-@@ -13,6 +13,7 @@
- #include <sbi/sbi_bitops.h>
- #include <sbi/sbi_ecall_interface.h>
- #include <sbi/sbi_pmu.h>
-+#include <platform_override.h>
- 
- static void thead_c9xx_pmu_ctr_enable_irq(uint32_t ctr_idx)
- {
-@@ -63,7 +64,9 @@ static const struct sbi_pmu_device thead_c9xx_pmu_device = {
- 	.hw_counter_irq_bit = thead_c9xx_pmu_irq_bit,
- };
- 
--void thead_c9xx_register_pmu_device(void)
-+int thead_c9xx_pmu_init(void)
- {
- 	sbi_pmu_set_device(&thead_c9xx_pmu_device);
-+
-+	return generic_pmu_init();
- }
--- 
-2.56.1
-
-base-commit: a5b651fa4a100a3c4504668d69a671d447b41e80
-branch: up/thead-pmu-init
-
--- 
-opensbi mailing list
-opensbi@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/opensbi
+T24gMjctRGVjLTIwMjYgOTowMSBQTSwgQW51cCBQYXRlbCB3cm90ZToNCj4gT24gV2VkLCBEZWMg
+MjMsIDIwMjYgYXQgMTE6NDXigK9BTSBKb3NodWEgWWVvbmcNCj4gPGpvc2h1YS55ZW9uZ0BzdGFy
+Zml2ZXRlY2guY29tPiB3cm90ZToNCj4+DQo+PiBBbiBSUE1JIG1lc3NhZ2UgZmFpbHMgd2hlbiB0
+aGUgcGxhdGZvcm0gbWljcm9jb250cm9sbGVyIGRvZXMgbm90IHJlc3BvbmQNCj4+IHdpdGhpbiAy
+MCBtcy4gVGhhdCBpcyB0b28gc2hvcnQgZm9yIHBsYXRmb3JtcyB3aGVyZSB0aGUgY29tbXVuaWNh
+dGlvbiBjYW4NCj4+IGJlIHNsb3cuDQo+Pg0KPj4gQWRkIFJQTUlfTUFJTEJPWF9USU1FT1VUX01T
+LCB3aXRoIHRoZSBjdXJyZW50IHZhbHVlIGFzIGl0cyBkZWZhdWx0Lg0KPj4NCj4+IFNpZ25lZC1v
+ZmYtYnk6IEpvc2h1YSBZZW9uZyA8am9zaHVhLnllb25nQHN0YXJmaXZldGVjaC5jb20+DQo+PiAt
+LS0NCj4+ICBpbmNsdWRlL3NiaV91dGlscy9tYWlsYm94L3JwbWlfbXNncHJvdC5oIHwgNCArKy0t
+DQo+PiAgbGliL3V0aWxzL21haWxib3gvS2NvbmZpZyAgICAgICAgICAgICAgICB8IDkgKysrKysr
+KysrDQo+PiAgMiBmaWxlcyBjaGFuZ2VkLCAxMSBpbnNlcnRpb25zKCspLCAyIGRlbGV0aW9ucygt
+KQ0KPj4NCj4+IGRpZmYgLS1naXQgYS9pbmNsdWRlL3NiaV91dGlscy9tYWlsYm94L3JwbWlfbXNn
+cHJvdC5oIGIvaW5jbHVkZS9zYmlfdXRpbHMvbWFpbGJveC9ycG1pX21zZ3Byb3QuaA0KPj4gaW5k
+ZXggOTg3NjY0YzAuLjVhYjE3N2NmIDEwMDY0NA0KPj4gLS0tIGEvaW5jbHVkZS9zYmlfdXRpbHMv
+bWFpbGJveC9ycG1pX21zZ3Byb3QuaA0KPj4gKysrIGIvaW5jbHVkZS9zYmlfdXRpbHMvbWFpbGJv
+eC9ycG1pX21zZ3Byb3QuaA0KPj4gQEAgLTg0LDggKzg0LDggQEANCj4+ICAjZGVmaW5lIFJQTUlf
+UVVFVUVfSEVBREVSX1NMT1RTICAgICAgICAgICAgICAgIDINCj4+DQo+PiAgLyoqIERlZmF1bHQg
+dGltZW91dCB2YWx1ZXMgKi8NCj4+IC0jZGVmaW5lIFJQTUlfREVGX1RYX1RJTUVPVVQgICAgICAg
+ICAgICAgICAgICAgIDIwDQo+PiAtI2RlZmluZSBSUE1JX0RFRl9SWF9USU1FT1VUICAgICAgICAg
+ICAgICAgICAgICAyMA0KPj4gKyNkZWZpbmUgUlBNSV9ERUZfVFhfVElNRU9VVCAgICAgICAgICAg
+ICAgICAgICAgQ09ORklHX1JQTUlfTUFJTEJPWF9USU1FT1VUX01TDQo+PiArI2RlZmluZSBSUE1J
+X0RFRl9SWF9USU1FT1VUICAgICAgICAgICAgICAgICAgICBDT05GSUdfUlBNSV9NQUlMQk9YX1RJ
+TUVPVVRfTVMNCj4+DQo+PiAgLyoqIFJQTUkgTm90aWZpY2F0aW9uIGV2ZW50IGhlYWRlciBjb25z
+dHJ1Y3RvciAqLw0KPj4gICNkZWZpbmUgUlBNSV9OT1RJRl9FVkVOVF9IRFIoZWlkLCBkbGVuKSAg
+ICAgICAgICAgICAgICAoKHUzMikoZWlkKSA8PCAxNikgfCBcDQo+PiBkaWZmIC0tZ2l0IGEvbGli
+L3V0aWxzL21haWxib3gvS2NvbmZpZyBiL2xpYi91dGlscy9tYWlsYm94L0tjb25maWcNCj4+IGlu
+ZGV4IDZlN2YyY2RkLi43ODg2NjNmYyAxMDA2NDQNCj4+IC0tLSBhL2xpYi91dGlscy9tYWlsYm94
+L0tjb25maWcNCj4+ICsrKyBiL2xpYi91dGlscy9tYWlsYm94L0tjb25maWcNCj4+IEBAIC0yNiw0
+ICsyNiwxMyBAQCBjb25maWcgRkRUX01BSUxCT1hfUlBNSV9TSE1FTQ0KPj4NCj4+ICBlbmRpZg0K
+Pj4NCj4+ICtjb25maWcgUlBNSV9NQUlMQk9YX1RJTUVPVVRfTVMNCj4gDQo+IFRoaXMgY29uZmln
+IG9wdGlvbiBzaG91bGQgYmUgcGxhY2VkIHJpZ2h0IGFmdGVyICJjb25maWcgUlBNSV9NQUlMQk9Y
+IiBhbmQNCj4gaXQgc2hvdWxkIGRlcGVuZCB1cG9uIFJQTUlfTUFJTEJPWC4gSSB3aWxsIHRha2Ug
+b2YgdGhpcyBhbmQgUmFodWwncw0KPiBjb21tZW50IGF0IHRoZSB0aW1lIG9mIG1lcmdpbmcuDQo+
+IA0KPj4gKyAgICAgICBpbnQgIlJQTUkgbWVzc2FnZSB0aW1lb3V0IChtaWxsaXNlY29uZHMpIg0K
+Pj4gKyAgICAgICBkZXBlbmRzIG9uIE1BSUxCT1gNCj4+ICsgICAgICAgZGVmYXVsdCAyMA0KPj4g
+KyAgICAgICBoZWxwDQo+PiArICAgICAgICAgSG93IGxvbmcgdG8gd2FpdCBmb3IgdGhlIHBsYXRm
+b3JtIG1pY3JvY29udHJvbGxlciB0byBhY2NlcHQgYW4NCj4+ICsgICAgICAgICBSUE1JIG1lc3Nh
+Z2UsIGFuZCB0aGVuIHRvIHJlc3BvbmQgdG8gaXQuIEluY3JlYXNlIGl0IGZvciBwbGF0Zm9ybXMN
+Cj4+ICsgICAgICAgICB3aGVyZSB0aGUgY29tbXVuaWNhdGlvbiBjYW4gYmUgc2xvdy4NCj4+ICsN
+Cj4+ICBlbmRtZW51DQo+PiAtLQ0KPj4gMi40My4wDQo+Pg0KPiANCj4gUmV2aWV3ZWQtYnk6IEFu
+dXAgUGF0ZWwgPGFudXBAYnJhaW5mYXVsdC5vcmc+DQo+IA0KPiBBcHBsaWVkIHRoaXMgcGF0Y2gg
+dG8gdGhlIHJpc2N2L29wZW5zYmkgcmVwby4NCj4gDQo+IFRoYW5rcywNCj4gQW51cA0KDQpBbnVw
+LA0KDQpDaGFybGVzIG1lbnRpb25lZCBhbHRlcm5hdGl2ZSBoZXJlDQpodHRwczovL2xvcmUua2Vy
+bmVsLm9yZy91LWJvb3QvYXl3cVRROVBwd0FLVDExaEBNT04tTFQtQzc4NDUzLm1jaHAtbWFpbi5j
+b20vDQoNCkRvZXMgdXNpbmcgRFQgcHJvcGVydHkgb3IgY29uZmlnIHdvdWxkIGJlIHByZWZlcnJl
+ZD8NCg0KVGhhbmtzDQpKb3NodWENCi0tIApvcGVuc2JpIG1haWxpbmcgbGlzdApvcGVuc2JpQGxp
+c3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0
+aW5mby9vcGVuc2JpCg==
