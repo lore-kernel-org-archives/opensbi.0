@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991B7606A31F
-	for <opensbi@archiver.kernel.org>; Sun, 27 Dec 2026 23:42:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA090606A31F
+	for <opensbi@archiver.kernel.org>; Mon, 28 Dec 2026 00:12:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bV158Bc+;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=lliwyabj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Sus4XRdM;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=ioRRwxZJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,78 +14,77 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wsgVlq4WUcYnE7WvNoXMDNXcTIcwW3L9cCuT/Wco3PQ=; b=bV158Bc+qda5+fgWbTs+TN17Th
-	n5RVsdZAecLeFRnlo5hXYDWo7G1g8ljskD9aft0d33wFAtOPNK3Apg7lLM68H/yHYC5XKQ1DoHyM4
-	ELzGVg8EfM8cF5EigydxAwKbIV4Rpfb12vHuqTz7aTlNL3TEwlO/lapONEU3sRNzsmKRPDXZOtrl9
-	Tdoki2P5mZ0gZhwrOlhgjtnt+ZUtyxAmqJFn6VDVxQg67KZTA4AmkRqTX0jSkYl4879uN20QylMUl
-	RW1ftZKGxoECyW/L8eK2RKRuZpQmn3dZmiWG/GuFnqGeBAtnIpYsQznuOsJ1VKYmUgCcq9ElCR4Ku
-	Zyk3yeUA==;
+	bh=tAPcQC/KV3ICTso+9SNUYJ8AhfIKQx/T/g6QQm5vOMY=; b=Sus4XRdM7E1IKhkAEgtI59Rp2b
+	KSifo25b1JMJ0/w4GeVHCpZjghiCSqTVZ6Jav+jbFYORyHytdNZkRlHhqrdik3M1m8RdPu3TIH7Gc
+	MDq0Y8vFxoVNUP3OOdYFGYpSzxlA7QwYl1qtElNFp70uS751POGQELpzCD/B69FChm121C8HswMiM
+	M2ryaHiihwCq24+xOgzKrWUPdhJH5055KinzbhYWCx39Ud9lBA1RCQB5YzhceEAtdzhQ6kND8RmDa
+	glx7Fg0rxaOwIkzsoU71vssZ92cCaUbqWcQmWi3MtZBBKxZelEVIsMMSse4hzCSmMrb1JGMQONbqp
+	1fyJL8Jw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhxso-00000001NJp-2uFP;
-	Sun, 27 Dec 2026 23:42:34 +0000
-Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
+	id 1xhyM1-00000001NsA-0332;
+	Mon, 28 Dec 2026 00:12:45 +0000
+Received: from mail-dy1-x1334.google.com ([2607:f8b0:4864:20::1334])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhxsl-00000001NJQ-40AZ
+	id 1xhyLx-00000001Nrl-3Xnz
 	for opensbi@lists.infradead.org;
-	Sun, 27 Dec 2026 23:42:34 +0000
-Received: by mail-dy1-x1335.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso8371075eec.0
-        for <opensbi@lists.infradead.org>; Sun, 27 Dec 2026 15:42:31 -0800 (PST)
+	Mon, 28 Dec 2026 00:12:43 +0000
+Received: by mail-dy1-x1334.google.com with SMTP id 5a478bee46e88-38ab58f2d41so11589464eec.0
+        for <opensbi@lists.infradead.org>; Sun, 27 Dec 2026 16:12:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1798414951; x=1799019751; darn=lists.infradead.org;
+        d=sifive.com; s=google; t=1798416761; x=1799021561; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wI9Bp2qUfRmY/WzA69z3pmk94SbVNWMZevBGxXdAnQ0=;
-        b=lliwyabjavSE/tw7UnAJ04Cq7RUREnG/Xa4sQKL+VuPB3q2wqqxe4Jajjg0vMp4QhT
-         BpqoQynaY+FteceIq2DYp9VwsVSAP+CCUVVqfc0LsfqvaXnr1xgJUbPMcEo0iyqzFdCt
-         FjlyJw0oQbdk21OgfR0pgi27g90IxgBfF+ofcl9HpWMRZLTQ6WUUDRe7+7U+77Blx7fP
-         Jd6pNoKMlLKoK7FOLBQCzAEdcmbYJiS08FmJ4II4a9MKX95hNxk0cBBdnWXux8Q2Q+oZ
-         qnhqSgSabS0QqHzBpUrzyrR1FgtZnFgjggn4nRN715uBpntQr7hUDCbXZE4yNdhL6YLh
-         fGlg==
+        bh=HCymmMOTwbStCx6rn1cg16liMhZ1VDqskQoeW3KAEt8=;
+        b=ioRRwxZJ8n909PKNVXruWweGXgfzkKmhI6Cd4vHFjEP4kcGSxpv8P0Qbw+ZvwfBlht
+         /aYuk80SshDWQ+0DMQD2ErkFGtpv3kFcPfJKKDAx3aEGAi9JNNLC9h6atjtzTOvBlmoE
+         nSXs/lhAAj0DVia/FGhHo1KTPGZb0G2nK8kUBrBmzD9iLLJ2pFu3mcS9EnXLXPujK+iU
+         M4PepFKg/4HbM7O8tQyGd0uSN9dvYrwLNdFNsO4tyuSjwIvbJVHipAUnpUQS2xjeThML
+         Zfe5AJN5c2Vfmcmmy1X3/otlsE5ZihFmchtVw2SfZs+FCMRSMbd9RjgxzgH71NrV0kiC
+         CNJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798414951; x=1799019751;
+        d=1e100.net; s=20260707; t=1798416761; x=1799021561;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wI9Bp2qUfRmY/WzA69z3pmk94SbVNWMZevBGxXdAnQ0=;
-        b=Ko2X1EH8b0VaHZoZa4g0q40GCNxBVfAvWj3IkQGl1sODmi7fDJKq/40dcIif9a7F4e
-         5N1/9RjXNiffd2e0WGtNeYT+JHwscMxGzqWOczGnJnUus8ERA3zUP/LJ2qqmyuwf+c2W
-         CCpWAkdCnWtHNeVVZ+cFFLZ7HKqZdkqCWXEc8TxTjvgj2O/FO7zf3MmBXtG0sNZcnxrd
-         rdM896ED/Rind/PsvX69eGldnzYXXDnivZHomM7lkx1ZWImSefbxo7XzCDs7v8qk9v7J
-         imosRN5cIEtqclum15okRDXaZue2wqpC6fOmdE13ka0OjtV/CeW3plOtd/cfBcf8iwpT
-         seBw==
-X-Gm-Message-State: AB4q+uGI4eZ3mjCPS5+ejJFOLJEFrSCN1q10H9939VFdBg7hEqfXjPzq
-	bFDGDgSazJs3ScHXG8CIynHHgGSNzstD4TuFB67Z5aBxrlYf7YRG6RwuxtSu6Welz65FulXni3A
-	qoCMrc2N4fqchkoTsWXrAWDYkA0f1VGQclKCILmI/pBk5raj61JSBb3YpMsB+OhoMNUAozrT4Q2
-	tMC0tZySzukAMLlyXpWKUhY+rsBf81IjuqQILVBX36MHR3mccGF8T8N3A=
-X-Gm-Gg: AZFdTZcdqMOULI1f5cxXXx1YLbPK90KFTVF5yJ/4lsGeMOvPp1RIfu0EdcOsmyBfv0v
-	z8vi172QI87RFaAvL3pjZKC1vMpCejEXnDPa4S7K7YFXpWWwKULwg4EFaujZcce7lHeNvoT/p2B
-	PeUQOv9OnK8fawCJmMxeU5C93ZfC573KNLHt50a6GIFKACkdP//uEYYnn0Dt/JImVbCU9ohnBOT
-	VK6VlTVjYFQfZNFfxJ+qki8rempmQcunwNbXmbzy4yH70D7wQhPoP1k0+Fn9DqB0k5z/gOj0AB1
-	V4Niwmhe/GG2ZFGlx3FKaPVJADqvNbIszKpYtk6jFswgAx6bEq2DdbF6DFnvC7271X1VFBloMlq
-	r7wp5L2g/DfRD+7F/b7N8NMt3mYi96VzOewdjYb+V06SySn5GE1hlBeXKE3+D2wZ4WvSMKlUPH9
-	K7blfdN83gnsKVfWu7LAQObK+Uof+Q/nUIwd6z2mVj5SDF3hMAFhMx1g5z71T0fVEtHWpEiqchl
-	jEsK1q5kT912ji854lfp7Prj1vMiGqq14z6z/+tRumO+nd7T7xuD8dLGl3SrFuEIbUjlnIq107e
-	Mg77lEgcpKPlJZuuUu9Qqs0r0eLkxmwTsUpo9MHAvQWCr1Tazn+UVY9+OURoKmjsAasnyTpx
-X-Received: by 2002:a05:7301:1484:b0:386:9d4b:9403 with SMTP id 5a478bee46e88-38b278cb80amr27344250eec.19.1798414950418;
-        Sun, 27 Dec 2026 15:42:30 -0800 (PST)
+        bh=HCymmMOTwbStCx6rn1cg16liMhZ1VDqskQoeW3KAEt8=;
+        b=cAV3MU8i+mJRiN+Uq80akWkOuQJFF/2FJMZROHOHsZvW11ANcxDvoGFnb1aJNVk6mm
+         med63UKhpcqEBep676PTaoRddvQEf6HuzKwFGZyYKBLBMJkOHhiJ+JfnKQhtjNoi3q6O
+         uLxoYpDqMn5H7X6Jt5Un8KGaq/tC1KRA/mr8whbkBBmFG1nJ/QqVD/n3OIggSC3Asnjs
+         IRY2QHGgPb2GMgfSnHrpqg8pFZ56XRa8gt/lUJ1BVVFSHzeXqjtfuClZx+QppMSNAbzG
+         CfeMdi9Gz1pdivu6L7M/mHaBBe/aXM03bIc6S04+a66q3HXCwLtdcsVX/5n2L5kA0R/c
+         TdVg==
+X-Gm-Message-State: AB4q+uEHeiCjFKEhUtref4oeHdhA20PzBFIxrUls0QccORVh1OvwbKj4
+	4S5JUgNA/U2aBYe6xp1vi2PkPGu/WrMZgChlSW+x0E0uTUEBcc5xP5YjQ5uOhWTTeSpanIRQzyw
+	i5ih0kadBH0SzaPn7/TyiJinwYbK3o0cc9xNCLNwOcqWDoKR9MaTxzMHRLl0MDHJJM9kEt7K2//
+	ZcBmY9yTBzDd8+Yq4nYcmGBPpgvusQEPskel/j8qkarL6zlPeec6NQ2UI=
+X-Gm-Gg: AZFdTZeymo+bBAA07OH52N4a/EEcYadtaLNnOgmAE1pWwD76vG334hMPRUTkcv/WP+n
+	l+MPjL4eAVbvH90S0mZAml29CpfjiQsp43x2K2qNix0GLFZ+JvspD5dPQaJOObJZHQarxx3T1Ay
+	ReSE9DrYMizChkbzpakijktz2D1u7JcgWKyNRNl6ki+yC9AHH67pSs3KjTB+Gy1UjKsc1oH13/S
+	EtCBV6wkUEl6P6sZqlS/Z2R+6NC6lA72O0v6z0V8MbOlR57rC61R6UQ97pyRC52U30qZFlcjw2R
+	ludc01cpe4D0PlIqClPK+p2GiROe/n7koBcVk9Dlo150uw9HpHJHXjbTMTECniQg8ETFJjMAxun
+	gXTm6arH8YaaRgB+gPxD1NXqShnLAgXsaEaNZXUzVoPORDJGf0zY+rTrQwSlUHBkKz+2UQNWeR7
+	KXNDdE44Zy5n81dvEjyt0/XO0VFV7myDVmbjynPW06blj9brvZW+vocrOUEpKl+KLsVSRmF6c+s
+	WmxRy63jfEPsycH69t4zf1+joAzzX0bG9uNndZgb2dDkDABbV/H8GzOIz/7ZnV4csPnH8hgDHUO
+	QFPB1gyxG0goV7KCS8rIXMCqOnmFeiJ0iX3o7LKRtaHNSUYS7oD3+M1X5BUvyN13jKX3rpFf
+X-Received: by 2002:a05:7300:6d06:b0:38d:a31:3aac with SMTP id 5a478bee46e88-38d0a313ec9mr25973380eec.11.1798416760337;
+        Sun, 27 Dec 2026 16:12:40 -0800 (PST)
 Received: from sw06.internal.sifive.com ([4.53.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm81756005eec.4.2026.12.27.15.42.29
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm17352355eec.17.2026.12.27.16.12.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 15:42:30 -0800 (PST)
+        Sun, 27 Dec 2026 16:12:39 -0800 (PST)
 From: Samuel Holland <samuel.holland@sifive.com>
 To: opensbi@lists.infradead.org
-Cc: Samuel Holland <samuel.holland@sifive.com>,
-	E Shattow <e@freeshell.de>
-Subject: [PATCH RESEND] Makefile: Separate libsbi objects for each platform
-Date: Sun, 27 Dec 2026 15:42:02 -0800
-Message-ID: <20261227234229.502985-1-samuel.holland@sifive.com>
+Cc: Samuel Holland <samuel.holland@sifive.com>
+Subject: [PATCH] lib: utils/serial: Update BL808 UART compatible string
+Date: Sun, 27 Dec 2026 16:12:17 -0800
+Message-ID: <20261228001239.517397-1-samuel.holland@sifive.com>
 X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261227_154232_038026_E3FE9D30 
-X-CRM114-Status: GOOD (  14.22  )
+X-CRM114-CacheID: sfid-20261227_161241_919323_C75F21FD 
+X-CRM114-Status: GOOD (  10.43  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,82 +105,37 @@ X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit 22f38ee6c658 ("lib: sbi_ecall: Add Kconfig option for each
-extension"), the libsbi object file contents depend on the Kconfig
-configuration, so these files may be different across platforms. As a
-result, each platform should get a separate copy of these object files,
-corresponding to that platform's configuration.
+While the BL808 UART binding is still in process of being upstreamed,
+there is consensus that the vendor prefix should be "bouffalolab"[1][2],
+so update the compatible string in the driver to use that prefix.
 
-This change also allows building for multiple platforms in parallel.
-
-Fixes: 22f38ee6c658 ("lib: sbi_ecall: Add Kconfig option for each extension")
-Tested-by: E Shattow <e@freeshell.de>
+Link: https://lore.kernel.org/linux-riscv/20230607195027.GA3894404-robh@kernel.org/ [1]
+Link: https://lore.kernel.org/linux-riscv/auQxfw7NgnfnVi2G@debian/ [2]
+Fixes: c75767c82fd7 ("lib: utils/serial: Add Bouffalo Lab BL808 UART driver")
 Signed-off-by: Samuel Holland <samuel.holland@sifive.com>
 ---
-I originally sent this patch in 2024 with the below note[1]. Given the
-lack of related patch submissions in the last two years, I suggest we
-drop support for the generic library after the (next?) release. In the
-meantime, this patch fixes a confusing problem with the build system.
 
-Note that Kconfig is not used for the generic (no PLATFORM set) libsbi
-build. But this is actually equivalent to all Kconfig options being
-disabled. As a result, since the referenced commit, the generic libsbi
-only supports the base SBI extension and none of the others. I don't
-know how we want to fix this -- does anyone even use libsbi anymore?
+ lib/utils/serial/fdt_serial_bl808.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-[1]: https://lore.kernel.org/opensbi/20240903205345.2088737-1-samuel.holland@sifive.com/
-
- Makefile | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/Makefile b/Makefile
-index 242b516c..1aae3f73 100644
---- a/Makefile
-+++ b/Makefile
-@@ -289,11 +289,13 @@ include $(libsbiutils-object-mks)
- include $(firmware-object-mks)
+diff --git a/lib/utils/serial/fdt_serial_bl808.c b/lib/utils/serial/fdt_serial_bl808.c
+index 99e19bae..54f0843b 100644
+--- a/lib/utils/serial/fdt_serial_bl808.c
++++ b/lib/utils/serial/fdt_serial_bl808.c
+@@ -34,7 +34,7 @@ static int serial_bl808_init(const void *fdt, int nodeoff,
+ }
  
- # Setup list of objects
--libsbi-objs-path-y=$(foreach obj,$(libsbi-objs-y),$(build_dir)/lib/sbi/$(obj))
- ifdef PLATFORM
-+libsbi-objs-path-y=$(foreach obj,$(libsbi-objs-y),$(platform_build_dir)/lib/sbi/$(obj))
- libsbiutils-objs-path-y=$(foreach obj,$(libsbiutils-objs-y),$(platform_build_dir)/lib/utils/$(obj))
- platform-objs-path-y=$(foreach obj,$(platform-objs-y),$(platform_build_dir)/$(obj))
- firmware-bins-path-y=$(foreach bin,$(firmware-bins-y),$(platform_build_dir)/firmware/$(bin))
-+else
-+libsbi-objs-path-y=$(foreach obj,$(libsbi-objs-y),$(build_dir)/lib/sbi/$(obj))
- endif
- firmware-elfs-path-y=$(firmware-bins-path-y:.bin=.elf)
- firmware-objs-path-y=$(firmware-bins-path-y:.bin=.o)
-@@ -574,9 +576,10 @@ compile_gen_dep = $(CMD_PREFIX)mkdir -p `dirname $(1)`; \
- 	     $(pretty_echo) " GEN-DEP   $(subst $(build_dir)/,,$(1))"; \
- 	     echo "$(1:.dep=$(2)): $(3)" >> $(1)
- 
--targets-y  = $(build_dir)/lib/libsbi.a
- ifdef PLATFORM
- targets-y += $(platform_build_dir)/lib/libplatsbi.a
-+else
-+targets-y  = $(build_dir)/lib/libsbi.a
- endif
- targets-y += $(firmware-bins-path-y)
- 
-@@ -635,6 +638,11 @@ $(platform_build_dir)/%.dep: $(platform_src_dir)/%.c $(KCONFIG_AUTOHEADER)
- $(platform_build_dir)/%.o: $(platform_src_dir)/%.c $(KCONFIG_AUTOHEADER)
- 	$(call compile_cc,$@,$<)
- 
-+ifeq ($(BUILD_INFO),y)
-+$(platform_build_dir)/lib/sbi/sbi_init.o: $(libsbi_dir)/sbi_init.c FORCE
-+	$(call compile_cc,$@,$<)
-+endif
-+
- $(platform_build_dir)/%.dep: $(platform_src_dir)/%.S
- 	$(call compile_as_dep,$@,$<)
+ static const struct fdt_match serial_bl808_match[] = {
+-	{ .compatible = "bflb,bl808-uart" },
++	{ .compatible = "bouffalolab,bl808-uart" },
+ 	{ },
+ };
  
 -- 
 2.56.1
 
 base-commit: a5b651fa4a100a3c4504668d69a671d447b41e80
-branch: up/fix-libsbi
+branch: up/fix-bflb-uart
 
 -- 
 opensbi mailing list
