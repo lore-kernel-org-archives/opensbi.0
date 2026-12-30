@@ -2,109 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1FA606A31F
-	for <opensbi@archiver.kernel.org>; Wed, 30 Dec 2026 12:09:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F54606A31F
+	for <opensbi@archiver.kernel.org>; Wed, 30 Dec 2026 15:44:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oOE9AiVz;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=aFzYrdVO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t7iyZIrf;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=OjKBkVbI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ATlBLy/IZ8Yae80hUOU2vNfwTBNotYKDJt6kKQ4/F8Y=; b=oOE9AiVzBdpnBmi1HkiGGSUrAs
-	SYI1YT2/fXyKfsl+rOCP5l0kGesYgRQW4b+n72tOHZxi5qsECxcXf+kWyKPx19wl7GXtg3r46ztlZ
-	14bGzV+sH16aSvjkoKBf4VQD6NahVMU0vlj1+jSpnN6C4DEmrOikj1mF4zBCqrGQ4pKMunO+DxYVX
-	CiXLjmxbI3NAVnyiTmt5p0YuCbtHmJfepMXgoa8V8vafOge+pmdEu9TfgksM4HyOQIazvlUsvnsZK
-	n0WT5W6xIXKWGDIIC5EiCU3MwS8C2aB/VHsRNzELRp39fvQekXzaIrHbjy/22gQ6mWFFVF9yVEv5c
-	JClo4R6A==;
+	List-Archive:List-Unsubscribe:List-Id:To:Subject:Message-ID:Date:From:
+	MIME-Version:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	References:List-Unsubscribe-Post:List-Owner;
+	bh=re4XKzMqNuP3coMhhAGtGVLqcIY8j2aVaj9ftD2VLMQ=; b=t7iyZIrfvKQwFIbvSF5Kj5v8zl
+	/K92XWkQ+pIA8eaNFYpNHW10DakycsI4fBgT2IFXPqkdolrwi8PnGVPtqpC1hg+E1zWW2AahxkByo
+	A96mHH61kuML2m0tMIVWXXmFxXHzmsk3TonHVal/N65bh8kNYusEWIWYxdU9ilSAHQcEOGeMeWsYo
+	jhmX1X6aQ43TbvQOF8hdC1zOt6TupceNLCNvGEFqH1kUvO9LriGe4FF6v0DNTID+IbHg2gV+3yL2P
+	GSfexop+eXJHOZAUCjO6Qxzam7w/KH6VxCGYgVJ8zrXAkTaYTrSmJuV23/UEzwq1R1MWqqfuoM7Tm
+	vrZAMz2g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xisUJ-00000005Z56-2Bck;
-	Wed, 30 Dec 2026 12:09:03 +0000
-Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
+	id 1xivr2-00000005ztO-1aYk;
+	Wed, 30 Dec 2026 15:44:44 +0000
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xisUG-00000005Z4I-1zfO
+	id 1xivqz-00000005zso-4BTF
 	for opensbi@lists.infradead.org;
-	Wed, 30 Dec 2026 12:09:01 +0000
-Received: by mail-wr1-x432.google.com with SMTP id ffacd0b85a97d-4f154008758so3522548f8f.0
-        for <opensbi@lists.infradead.org>; Wed, 30 Dec 2026 04:08:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798632538; cv=none;
+	Wed, 30 Dec 2026 15:44:43 +0000
+Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so47063305e9.1
+        for <opensbi@lists.infradead.org>; Wed, 30 Dec 2026 07:44:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798645480; cv=none;
         d=google.com; s=arc-20260327;
-        b=b3Txob9X8jN0Dla3zyxpy7+IQHN+OXjqRsYdEkSPU5t9EolBoMxtEDcHt0cv6aveXP
-         lJBgMNxgzV7Cvp48TEG3RyogOPc1TYAMMGBAnAFmgAIEDicuC3PxNHZ2wdZmmDdr0uiP
-         dGkuJeV0wHb1Zgn6sm6kZxmP4k6vVPmEBRPWu0iSeK0NwnP8jKS7mY/MiR7O14PLDgpE
-         zYSXbOWBB5/BB9GhE2J7l07pLNhum16bP3uIIdLv8W7VlkiWa1N2+qeyL5rI+UT9PAlp
-         UbRJ6KhADDaafGDEuTb9GZwAgWbm+8iFXs+5S1JLsRHetLXpI1KfVRvJZDgm7PPw4ubR
-         2tIA==
+        b=Lmq3jhTYecSm5n/qjp9nDVZBxYzgQP4Y8DuIhJlsCjf2lEJIDWSB83hnQO1GCP/56Y
+         Nz4wH6FoDgv93nb6lR8xV4VKdM8RQF5KG3F424fLiw9V8l5qRVOtK7MPtA+xrPiMkM8U
+         Y5bcPKHtPjKMiYi8TVfZdbGUTutraJMx0rKJ0dYv4JWBA6ANSLZAvhmLe2tFZ/l8ERM8
+         bsh6AAr9fOgWWQ69QoVbthcj9hbUFbjUDGPYDcI5DDZMyiPwRYEYDKFbyRL2x3LOWZmH
+         8hyO/SvnoB97S8Y+wtTWIP5VcObzPbEp3HCAT5Ihp53mtVU7cOiWw9M0pUiD0dvljbsJ
+         wRbQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FYjCVsKLdbbcOIyQ8WZ49boc6jjIpbabQjrWyyh3RY0=;
-        fh=MdmvXSUFENyCa9IM0o2OrD48qc7mts4Xf6MuVA5kyZ4=;
-        b=AE6pgiycs8AsPcxLQu2Xzy2ZI/1OyQMiiQ6Ym2Mzdh274SMtLp/oeykrYPBuXIWkkx
-         DB0wYA0Lk/JQNXKJ39zm03ZQmmNiS9vhGVWgdYoKixFhQvwyXqdlH5ZKQY+pAHvPd5yy
-         Vf7otHt0W2l3Fb4zb64EhU6nC6HfCGt8yL0TGCc06YfFgClzS+7mYoYsB0gapIhcGxIv
-         AdWJNYv9hPg12m/MHhwwcfBbZwFdaPS/5SSIRcB8+MCYmpdPlVRFWx7W0tqzXcXyoGgP
-         QnKN+U4wVpRcKniRQzNELih9tt5me8a+DV1dmlISnGMehIRKpWBWWg6d41FUPHP4vv7i
-         T7Hw==;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=MFJzqYRHnj3U48gOSQzFiZ2epFLtZ2NaGAwcUJ4BoeE=;
+        fh=/vb2rB49pn2ac6sFgHCyKiLPHEyDQtXHFJGpH21uLRY=;
+        b=MdVHqlhbg/O3d5YBpPQpvWKYghEPyQVXkEx8S4iQ0xYTsg1wC6FEvURTryFkNeesuh
+         HV8Ekea2/JFWjQcaFe56FM5ZMbFbURaMt89/BJKtx7osOnlBlkQRjuae5Z08vfcbBNr1
+         lvh1VkmC3DJlsOKIkusy56yDTDXdS8RRf30fnapxKUYbC/93xR/qnDJ7HUjNXUGdMOpX
+         UH9Y5OjG1tAsHwd6uAxkEoML/K4A9UPUW2N05UDjL+e6w6xOf4R+V5KJkgjOzT1J4pq5
+         TjqKBwUzPCxGT7IZrFYs/crfYgMwArZn3XY2s3tD0/BINPqc6sc0kJiPCCSIt8462W0P
+         E+pg==;
         darn=lists.infradead.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1798632538; x=1799237338; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FYjCVsKLdbbcOIyQ8WZ49boc6jjIpbabQjrWyyh3RY0=;
-        b=aFzYrdVOqvFWAFsGE760JqxtkQsIoiZFnXg7kXgroVvd8HhHwCen0A04REwpLiOYLY
-         EbyxktW4PkmnmPQMLMCTKfB1Q8VcYpVL1Wuoc4GHap97kKoUcpNpvm/vJusxIP5P6Qpr
-         oounGa/TwvqNCKMhmJRTXnN5VVDWdqQbOBMMAimUvvLflePjguAijk4GUPmzOch36CCM
-         gapH90IYOwlBJsbAkEaf/uesO6Kb7fe8WXpv30P55kJcuqQF8xjF76XBAGDqB2vtYJry
-         QtqSfAE1/Rqxcqo3ZVOS1iJOdGOxZjGNNGYTueNguPbNWUNUBZa1+3dk+X6r0UhXUi9n
-         CMdw==
+        d=brainfault.org; s=google; t=1798645480; x=1799250280; darn=lists.infradead.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=MFJzqYRHnj3U48gOSQzFiZ2epFLtZ2NaGAwcUJ4BoeE=;
+        b=OjKBkVbI/hiO9Xs8A/6p4rPAEGaWsWBQAd4+6x8qv9u1JFnhUbbGkyHmO6m5zWGUPf
+         23kBi6onaoH94nPqOev4z7ysbLqBDKxQTlgLM3Dmb3NbOfk7hdqWbU4Ae0v5qlJSTh2P
+         7omkGJYO+a2IwInHbkvAFH1jj5qKiyUWSJxArAkZqvTFM8/V1bKpTt0P4ANUncqeK/L4
+         4SUDy5sp9wAswH6zfSWbLYRrr0hD4cvao7JrXt4Wly0ps3ZPyChGzw5e393EdkVH8Tuv
+         utf8AAnrMhYDcIbfJ1EgV2ZUf8YpmyV7cHP9O2SGf3B1uG7Hzh+liJSiTdu5YtMWKvYI
+         bMfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798632538; x=1799237338;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1798645480; x=1799250280;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FYjCVsKLdbbcOIyQ8WZ49boc6jjIpbabQjrWyyh3RY0=;
-        b=mJubJYUipvpszr8xa8nrdznEzyPxSxlqd0Ql4/fWSyGRrFS6Km0UNTSGSB0c6Ona5E
-         xucCCYMdbsdNgoqSoLDbEhtLj+eMOf+mOg7joI6xB2t7gFiK1+zk3sMuMxPNPpoUyxPw
-         /nHiDaGvPpqGGuEk9brX20nNrj1GghjlhtstVoVmmfPB5j908PGKNHa/6pzIDQV1LVd2
-         wZYe89OI2ZIrXt5VHHynpsLhtgTE+2+Dc4VxnKeR3sVnrz3yzyLt+19BKNtSqE55v3lG
-         mo5gdP5e2x1sCebVx3UFG3lVkfuB59af2sJCupd4sbYnyFj43oGh+hhgrJAWQnk5QeOk
-         YbIg==
-X-Gm-Message-State: AB4q+uFiokL6yeKo4VI1zwFEBqDfolk/YmYrXu6ydM9SHDJedZBYLdny
-	qtbTWei9eQt5ZaXjsUusWV1NDtYdpwlp2uZY3A6uB+re1Ge1OCwWWlk/wy5h0DoT+w3sorrFNvm
-	1nJmKqOww7MCksWDgiaUaEjuaE1oVrbxpR4Ii0umbTfxAH9Tvra/2Kw4=
-X-Gm-Gg: AZFdTZfURX6RwOcDNhluptZNnnL8eNgyE7ABhFKpDgw68KhiNh8GJpVnYs6WHAEwrHf
-	dgKf7Hmadj5rKZ4lzRwn38wpdjbwryscPbE6mgG34ML74PqBJJH9bSUzDHErEvOIj8OE2DPPKF9
-	Lpvqc4GGCjAq88i0pNuSWi1ntYKi2BChyTl0TUIwC8Gl40ng7tuMDdgRyOHO44t9/LnjRfxyoZk
-	wRN6lcTWoOXr8YCmqr3cQUGNdG4nR03rLk0/wlW3Mc/a7pUE84ersFuNLe7DSJFd62r6zS6kynl
-	WKPCKeTG9vCc6Tih7+k9fuLm5Ssk3CQuwZ+ULz0AgD1sqz030ajOFngETRgz5fG/L2UybULTAQD
-	RHaWF/F/NTETsKS3acm1NjoJKZ4cmreTiIFShUio55HVDQn+XgvL1cmkyc3Ik7laIPB2D0J/Al5
-	nPqK2UXVA+D4DPf0IxY4gstCpnEvnM4onGMRtJp+bpflxDTSfg72e8MYPQGi0EVmKCCWt06zH/C
-	C2bYXpDmGijOhpofkFQC4coaMg=
-X-Received: by 2002:a05:6000:144b:b0:4f1:53b3:7130 with SMTP id
- ffacd0b85a97d-4f153b373a8mr28970471f8f.41.1798632538507; Wed, 30 Dec 2026
- 04:08:58 -0800 (PST)
+        bh=MFJzqYRHnj3U48gOSQzFiZ2epFLtZ2NaGAwcUJ4BoeE=;
+        b=TEOncFRRELilz0lmytmOozulPdtTXMZL+vmlSCKgMJ+Vzh4m+3qTYSEBAaO6QyB0jF
+         scor58ex+e5bkJ+BTrhQdu2lJXPmczAVCL8Ihh8I+8E33rlfPX/6qXi9IOrckLJgChr4
+         gRbFquaaB29ywAjB2O7WdQe5WXIs+IQiWlvrYgo5jVOUmr5XNZYTep8kUMKWCmIhdJHy
+         bdyxwA9SRjiAuuMbNqTRH2P0h6gBSIZG4qm5sU9oVi3784VcWGifPbXkIR0O/tL7cCon
+         lQ2CqLWb1aSwx5Ppu3BYLQ4yGQrtFAs4fnLZy+gCUi/ebvbFOGxvsmZCIiiBwd9Q86u9
+         m/8A==
+X-Gm-Message-State: AB4q+uHc1U3W9Ve9D/JjU4O02MUi+c1JmdfqNJA4kEvuOnd5fUul2SeX
+	P1/laMinqToDuualL+kXwiyT9PJIrNiW8V1b+hVT8WxUNYeSV1jOk+pLSi5QAs8CZEABj+D9aXL
+	CuRz1brJS/NAJlesxjZxRHXAuxuJGKS4bq8eFFjX5ozw9Mvn8EYIDu8U=
+X-Gm-Gg: AZFdTZd66HHnUP+7JgBqdMAR4JyLEaEY+pGehbIcrbCktv+IrYPVjsexpzrC9R2rDAa
+	JveL2S2h1Tqm8McsPSMWIOoKjkoM8Xb0VQzm/qUfoEyUHctAgEek4kwCeDb2xe8mkZeBGCyHX1F
+	21DbEIqJExkO3iTIFYcArOOAg8W7e0fl2S2LKQ1ldGFTngECa5xsc7MfaVT8WvR6ZnJlYetMhlt
+	5f+d+bJOMIqJVe8v10TRKv5VpfAnf+YbOlpS7fU+NVmtVKAfDbWXvJYNcUenCx79A6PoiEQ56wF
+	yosobUtYLjgs2asjRgFDT40L5eektathxaGLDdeuxfl2NRVhziLijrKaHgOYJyF3Lfa4HnI6IKY
+	y/Y/2Es8eqzhphe8jWeWsR7SWAvqevC2NG0WinJ4rf12WWAbf2RvXZAv5jrNqgyz0DATm9pLLCk
+	+o2OcYcRcHtF44cXqKa9AAMEoBxu2Y0XTcJH78qmo5AG2h2nuxACuVi1pJUHT0cIRQR0J5Runoe
+	vxC
+X-Received: by 2002:a05:600c:34c3:b0:4bd:bf05:dc7e with SMTP id
+ 5b1f17b1804b1-4bdcf85b852mr420430745e9.2.1798645480104; Wed, 30 Dec 2026
+ 07:44:40 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261230073846.3160259-1-rahul.pathak@oss.qualcomm.com>
-In-Reply-To: <20261230073846.3160259-1-rahul.pathak@oss.qualcomm.com>
 From: Anup Patel <anup@brainfault.org>
-Date: Wed, 30 Dec 2026 17:38:47 +0530
-X-Gm-Features: Aa3M54ocArQN8etBOgLEqaFlm0gijDKVbivsrsAptGOay881KYZQX2qo-hjFIT4
-Message-ID: <CAAhSdy2RHafgYkk33w1QJn64VWOKr80bO42j63DGocY01WXfyQ@mail.gmail.com>
-Subject: Re: [PATCH] lib: mpxy: Fix the mpxy timeout attributes unit
-To: Rahul Pathak <rahul.pathak@oss.qualcomm.com>
-Cc: opensbi@lists.infradead.org, rahul@summations.net
+Date: Wed, 30 Dec 2026 21:14:27 +0530
+X-Gm-Features: Aa3M54q9JbOgTtaf14-9VcswMNaLtJLVZPe5i3Yi9LW1pRJZBeRpdN1-7KyrFq4
+Message-ID: <CAAhSdy2peB1ygYRBmOyyrdhL3wBWSiQtfyAA33yz-pvYYF6U=g@mail.gmail.com>
+Subject: OpenSBI v1.10 Released
+To: OpenSBI <opensbi@lists.infradead.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_040900_533738_5CE24761 
-X-CRM114-Status: GOOD (  17.78  )
+X-CRM114-CacheID: sfid-20261230_074442_050547_CE90BC18 
+X-CRM114-Status: UNSURE (   5.36  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -115,48 +110,58 @@ List-Post: <mailto:opensbi@lists.infradead.org>
 List-Help: <mailto:opensbi-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/opensbi>,
  <mailto:opensbi-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "opensbi" <opensbi-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gV2VkLCBEZWMgMzAsIDIwMjYgYXQgMTowOeKAr1BNIFJhaHVsIFBhdGhhawo8cmFodWwucGF0
-aGFrQG9zcy5xdWFsY29tbS5jb20+IHdyb3RlOgo+Cj4gVGhlIG1weHkgY2hhbm5lbCBhdHRyaWJ1
-dGVzIG1zZ19zZW5kX3RpbWVvdXQgYW5kCj4gbXNnX2NvbXBsZXRpb25fdGltZW91dCBhcmUgaW4g
-bWljcm9zZWNvbmRzIGFzIHBlciB0aGUKPiBTQkkgc3BlYy4gQnV0IHRoZSBNUFhZIFJQTUkgZHJp
-dmVyIHNldHMgdGhlc2UgdmFsdWVzIGluCj4gbWlsbGlzZWNvbmRzIHdoaWNoIGlzIGluY29ycmVj
-dC4KPgo+IENvbnZlcnQgdGhlIHRpbWVvdXQgdmFsdWVzIGluIG1pbGxpc2Vjb25kcyB0byBtaWNy
-b3NlY29uZHMKPiBiZWZvcmUgc2V0dGluZyB0aGVtIGFzIE1QWFkgY2hhbm5lbCBhdHRyaWJ1dGVz
-Lgo+Cj4gRml4ZXM6IGM1YThiMTVlMzk4YSAoImxpYjogdXRpbHMvbXB4eTogQWRkIFJQTUkgY2xp
-ZW50IGRyaXZlciBmb3IgTVBYWSIpCj4gU2lnbmVkLW9mZi1ieTogUmFodWwgUGF0aGFrIDxyYWh1
-bC5wYXRoYWtAb3NzLnF1YWxjb21tLmNvbT4KCkxHVE0uCgpSZXZpZXdlZC1ieTogQW51cCBQYXRl
-bCA8YW51cEBicmFpbmZhdWx0Lm9yZz4KCkFwcGxpZWQgdGhpcyBwYXRjaCB0byB0aGUgcmlzY3Yv
-b3BlbnNiaSByZXBvLgoKVGhhbmtzLApBbnVwCgoKPiAtLS0KPiAgbGliL3V0aWxzL21weHkvZmR0
-X21weHlfcnBtaS5jIHwgNiArKystLS0KPiAgMSBmaWxlIGNoYW5nZWQsIDMgaW5zZXJ0aW9ucygr
-KSwgMyBkZWxldGlvbnMoLSkKPgo+IGRpZmYgLS1naXQgYS9saWIvdXRpbHMvbXB4eS9mZHRfbXB4
-eV9ycG1pLmMgYi9saWIvdXRpbHMvbXB4eS9mZHRfbXB4eV9ycG1pLmMKPiBpbmRleCA3ZWUxMzBi
-NGEzZGUuLjZhOTZlYWI4ZWRlMSAxMDA2NDQKPiAtLS0gYS9saWIvdXRpbHMvbXB4eS9mZHRfbXB4
-eV9ycG1pLmMKPiArKysgYi9saWIvdXRpbHMvbXB4eS9mZHRfbXB4eV9ycG1pLmMKPiBAQCAtMzU3
-LDExICszNTcsMTEgQEAgc3RhdGljIGludCBfX21weHlfcnBtaV9pbml0KGNvbnN0IHN0cnVjdCBt
-cHh5X3JwbWlfZGF0YSAqZGF0YSwKPiAgICAgICAgICAqLwo+ICAgICAgICAgcm1iLT5jaGFubmVs
-LmF0dHJzLm1zZ19kYXRhX21heGxlbiA9IG1heF9kYXRhX2xlbjsKPiAgICAgICAgIC8qCj4gLSAg
-ICAgICAgKiBSUE1JIG1lc3NhZ2Ugc2VuZCB0aW1lb3V0KG1pbGxpc2Vjb25kcykKPiArICAgICAg
-ICAqIFJQTUkgbWVzc2FnZSBzZW5kIHRpbWVvdXQoTVBYWSBhdHRyaWJ1dGUgaW4gbWljcm9zZWNv
-bmRzKQo+ICAgICAgICAgICogc2FtZSBmb3IgYWxsIHNlcnZpY2UgZ3JvdXBzCj4gICAgICAgICAg
-Ki8KPiAtICAgICAgIHJtYi0+Y2hhbm5lbC5hdHRycy5tc2dfc2VuZF90aW1lb3V0ID0gdHhfdG91
-dDsKPiAtICAgICAgIHJtYi0+Y2hhbm5lbC5hdHRycy5tc2dfY29tcGxldGlvbl90aW1lb3V0ID0g
-dHhfdG91dCArIHJ4X3RvdXQ7Cj4gKyAgICAgICBybWItPmNoYW5uZWwuYXR0cnMubXNnX3NlbmRf
-dGltZW91dCA9IHR4X3RvdXQgKiAxMDAwOwo+ICsgICAgICAgcm1iLT5jaGFubmVsLmF0dHJzLm1z
-Z19jb21wbGV0aW9uX3RpbWVvdXQgPSAodHhfdG91dCArIHJ4X3RvdXQpICogMTAwMDsKPgo+ICAg
-ICAgICAgLyogUlBNSSBzZXJ2aWNlIGdyb3VwIGF0dHJpYnV0ZXMgKi8KPiAgICAgICAgIHJtYi0+
-bXNncHJvdF9hdHRycy5zZXJ2aWNlZ3JwX2lkID0gZGF0YS0+c2VydmljZWdycF9pZDsKPiAtLQo+
-IDIuNTMuMAo+Cj4KPiAtLQo+IG9wZW5zYmkgbWFpbGluZyBsaXN0Cj4gb3BlbnNiaUBsaXN0cy5p
-bmZyYWRlYWQub3JnCj4gaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5m
-by9vcGVuc2JpCgotLSAKb3BlbnNiaSBtYWlsaW5nIGxpc3QKb3BlbnNiaUBsaXN0cy5pbmZyYWRl
-YWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vb3BlbnNi
-aQo=
+Hi All,
+
+The OpenSBI v1.10 is now available on GitHub at:
+https://github.com/riscv-software-src/opensbi/releases
+
+This release includes the following changes:
+
+General:
+- Bound MPXY channel access to owning domain
+- Extended hart protection abstraction to allow ID configuration
+- Allowed platforms to override local TLB operations
+- Introduced domain initialization order
+- Added thread safety analysis support
+- Added fixed 128-byte header for firmware binaries
+- Added domain notifier infrastructure
+- Added RISC-V Worlds ISA extension support
+- Used cached CPU DT information for faster look-up and parsing
+- Made HART to domain assignment atomic
+- Extended domain switches to preserve hypervisor and VS state
+- Added mailbox channel reference count
+- Added support for growing heaps
+- Upgraded LibFDT sources to v1.8.1 release
+
+Platforms:
+- Added Metanoia MT2824 platform support
+- Added SpacemiT K3 platform support
+- Added Anlogic DR1V90 platform support
+
+Drivers:
+- Added RPMI MPXY driver for logging service group (EXPERIMENTAL)
+- Extended RISC-V IMSIC driver for M-mode MSI handling
+- Extended RISC-V APLIC driver for M-mode wired interrupt handling
+- Added MPXY RPMI domain bridge driver support
+- Added Bouffalo Lab BL808 UART driver
+
+In addition to the above, there are many minor fixes and improvements.
+Many thanks to everyone who has contributed to this release.
+
+Best Regards,
+Anup Patel
+
+-- 
+opensbi mailing list
+opensbi@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/opensbi
