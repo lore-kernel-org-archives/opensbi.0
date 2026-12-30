@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C63606A31F
-	for <opensbi@archiver.kernel.org>; Tue, 29 Dec 2026 09:23:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80787606A31F
+	for <opensbi@archiver.kernel.org>; Wed, 30 Dec 2026 07:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3NUzMxpJ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j4+672RF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QInjauSc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J4cJAAZF;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DfNHxvJi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,78 +15,121 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=129h3ZlgsHH5Aza93+i9nOiEHEWV9nSAAgf7aDnM0OA=; b=3NUzMxpJViIlJh3CYlDS5Graie
-	tQ2T+aJX+MxhmVnk+hF3kMI3xqmkSwS2eqOQh2zXn+mC8UNtTGh3nKvIWkQPTVznzZzTRUXtMy1X/
-	vS3/WbtadYWuuuqeAFaSFOtVyUylOwtKRIwlBJ3L4Y8SCw8FrlsIxcrMFrRYhUF/ncsvNeMNNTIK7
-	33jWGLhoyfUvNabu5bE4R2+WZtnLQbC86HPFtmq1Y503he95zMnt8ADs3Qabkhiz2disrhROyhHYK
-	SxGmyMe9JmORuVFxanlIpg6XAGFYCpigLaDYz76Uvlw68k8YJqyZ09eF1hKly8J/sgqgTD04+T5vj
-	CwV6gDWA==;
+	bh=YmSKTG1OHwpNQLmI0tSl75O9CGW2KtNn63sGopPaRPQ=; b=QInjauScNAQjRU+qPj2wqN4f2l
+	tUIR4j4slECIlBpNYw1agyRk9i3mYmz20SEd/0YZ2Wgcpq4xcFL21I8+B8B76s4f9rt5TA1uFwvts
+	q6PQCu6pULD++22Wb2hI5CNBSlzv2JSMaBPkTIRB+ex7dryVi8Uanxn7Ygut9BNpPUhTTtQYXyrrC
+	3PiaJ9FlIQQEdUxkZB5Cz86LGq3prPjFjmT8BlkDyZmLMaaxaVN0UMVBcPpmXffvQprz8Pp/3zZ5o
+	v3Hlyc2yZa/GjDCltyNMqdAolhj9VGgafJOReHo0bNr6KwsREYCJcUm7usKAnEQLDdM//eOddhiA+
+	2q+CqMjw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiTQg-00000003iFx-0aEO;
-	Tue, 29 Dec 2026 09:23:38 +0000
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+	id 1xioGx-000000059vL-1rhF;
+	Wed, 30 Dec 2026 07:38:59 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiTQd-00000003iFT-21n0
+	id 1xioGv-000000059uz-0ypv
 	for opensbi@lists.infradead.org;
-	Tue, 29 Dec 2026 09:23:36 +0000
-Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so4782442f8f.3
-        for <opensbi@lists.infradead.org>; Tue, 29 Dec 2026 01:23:34 -0800 (PST)
+	Wed, 30 Dec 2026 07:38:58 +0000
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6a8GU1467704
+	for <opensbi@lists.infradead.org>; Wed, 30 Dec 2026 07:38:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=LVy7w0hzNq1S/9FB5BW2dORQPvsJ8ZWRNoX
+	L9lwRZAg=; b=J4cJAAZF8e4E0yUXkJZbRGD2lRkWbdD1McJ6vMDN17uTtMveVNe
+	HRqEwyVEtSISVCUUro28fX7Ackdn7BDQdFDBC3GGkTGU+LoE1wi1pJGOBAnEnYTn
+	o9XarRKratrbGN6QBE2zDJpnqGCK3GIdmXZJ7uxlE8cv3T2VB3haFoPZThnkRBF6
+	D03XkcyExDSmiYbxQQErf+vXNyI4dHZSbKRa0kXLGDLKjqZbY5puswC2+MBvVFi1
+	uAvnXZwZhnFsqkGejpCAxBW8gEw17yBktjldywngpx7f330mrF+ZcdgPG+K1trkv
+	HL/OlajVJuw6BRgtJoKAvUHdNp4k8QxNdRA==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvsa40uu2-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <opensbi@lists.infradead.org>; Wed, 30 Dec 2026 07:38:55 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8f250928625so6872465b3a.0
+        for <opensbi@lists.infradead.org>; Tue, 29 Dec 2026 23:38:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798536213; x=1799141013; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GAqVxUe2OyDUmPIKkgqbCQXg2aKkR4bdcssIbnWnQr0=;
-        b=j4+672RFQ11om26ZgkGNnAuSqXbpxi9GoOYb4YI4zyrrncikmDGo9MDtHY0/Vqfg9G
-         exkoJHUQlrc80Q3b1/wrnnhVWmurYo3c1oopCjrrLI4S6opuwhHPlAl24iBiFEUp9JHp
-         fQY3Io++w/DZ/pFXwe7RqFC5yqXYjG9Wck4Kh/d6lBX5rsG73Whf5pshlIafUTZkfxr6
-         Q6NMY8BZVEQ7Qt4zRqiezYA6EjMEpONOyM4rTv6j99FdJcfdrhLQjv196NiTTcNOju/P
-         JneVrV2VDGRYcO3KK4gAMunrCrk4fKJXSuT/nP6Vu8Q+Ez6wcQg2+FMuZwGXInbWC8WT
-         l9aA==
+        d=oss.qualcomm.com; s=google; t=1798616334; x=1799221134; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LVy7w0hzNq1S/9FB5BW2dORQPvsJ8ZWRNoXL9lwRZAg=;
+        b=DfNHxvJiKElMxicTElr18iiefMtPvGXSZH8GN4QiC5dF4rak944m1INQTbaLz6PReV
+         2OZ65JU62fOuFvV37ZPtOWtOreSp0PIDlLevsZzfh8xNfjchBgXEZ0c9L9AxeHubhKlU
+         qcxjDMmVbl/eh74HaMDNCA1QQFfEu3Bpj53LoFggwElBl5XJX33Bfq7vJyJT47UyabOb
+         /lhbdaEzQQShsQm2INl3ql3OoOERSsHj95z3vLWyTJ+nWxtwdO/ezjvVjBtMgAtCH6Fa
+         MlEJQdSCrzwIIajWckvEAKDsKK7Om3W8G63M0eNScVE3N2AMkYmppuX2g7AA3DSSAgTY
+         ZuVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798536213; x=1799141013;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GAqVxUe2OyDUmPIKkgqbCQXg2aKkR4bdcssIbnWnQr0=;
-        b=EdXcGJAiYPD6kC5Tv4z3hmWMrP8uukMVam0Qh+7qTHTzQWyVC5hodiIXeLuzy+WKJU
-         8RP7aoOgVnTfXTnLTZsjN1BdbwAEy4811Nd3ziPI/D/apeQYQyKWq5kqqpR88nANWJmw
-         9O6X4BvcD9lN9cJTS6MyKIhtBrUlxnn25yH6BvAjAeR5o5E3qNpdT9aBAR8Cid+t+3ve
-         UK0y5xkq+bqhYWwaBj+A8uXefhDfuyCjzeluO/M1DQZ7eiGs7351e7/7DsLmQyoRfjbO
-         nU22LjzAVgvRVDAqpi7vHUGzn7wyW7j8h/cRnUV82K+ASPnD8Qzc4B9YbqIKdprb+ViO
-         4lKQ==
-X-Gm-Message-State: AB4q+uFxY7XAUQjdAP7OnlcNOBgn05r7IROmbxTYmfPZnOc7xs75e/AS
-	sXHPgp7kjTjhAoSOa4dkeFBMeWKNh2AXt6rOf7OECUdcVqAl+WhnmoLX4v89BWIQ
-X-Gm-Gg: AZFdTZcYZdBLmcwCAFeekP84ulm+Meus6NiQeZFJWADYIvKWsHok7g0qbOGPlmwdKER
-	evHZiTn9qqnXD53E+4OII0v47k7recWCRCjAI4uGolfv/gnBke5GeGXiSIvDnzxc7cCrZRM8tGk
-	VqHEJJmP+6jsv86eJN3mkd9RNFBHm/ejjriJIq7qzcbGmuZgn0w0sEvpagsRYkPCD0NUYsOLq5w
-	4hr5Dj0sBnQy7YnjIgJW8AYj1KCYgU5VreOMebBoB+45pUfO3amzPzIY4B+wx379VBnsLebo1/u
-	7A/wmq8UAW+aTem4bU1eJdfo4UzQXecYx94z3EMJ+gZ3eYuz93g9KQ7MDEJxFLbqZZvwuhb7NSw
-	UUPD54pbU0+d21jAdPXtvzMI3S9s9GHg7iTFYz0jLEaTX7/9Ko+l/qQp0wrAP4cHQqzgpDqwmh5
-	TFpmi+PEGol2Hg97/FUF0oZZZLnOr4IAjbGW8AiWKQH3zhtwDFzNzLQernC3I2zBTYzTflrhxRw
-	7OCdp/5X+RP9Qu6ZFXYjW5IO2jr69Q9S4Wufm0gWV59ha4/aUThHv7JeWYhYDwKMevTwLrVqizD
-	KBxzNSj0RPAVLAndn3Eo3Vaf3WLhbgr6j/8V80xGFM9PGOdTfbAYgBRANdvpN7bkF1mAT9ctKR6
-	nNr7/giLQk3BeCM8d9ZDIl7sDcPbMKyZYzeBAXVw+D6c3vyjB+Ig6CQ==
-X-Received: by 2002:a05:600c:4f88:b0:4bf:3c2f:a18c with SMTP id 5b1f17b1804b1-4bf3c2fab1fmr53413545e9.14.1798536213132;
-        Tue, 29 Dec 2026 01:23:33 -0800 (PST)
-Received: from jp-linux.Home ([2001:8a0:f59c:a900:e459:21cc:55b5:a159])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda84c0980sm336729445e9.1.2026.12.29.01.23.31
+        d=1e100.net; s=20260707; t=1798616334; x=1799221134;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LVy7w0hzNq1S/9FB5BW2dORQPvsJ8ZWRNoXL9lwRZAg=;
+        b=ClhZU0Y1jdfSZQOBltqXv0oLaVW3WzCQ8Jt3K71LjS45YoK6apJJ3u5UBur4RELBJF
+         rTtMQpbEsE4RZ9chcWodItbpY0tp7aE89IfAOY81CW2iZ61CtYh94zs27SDYf4RaSgFB
+         3AnkrXt+FlB2FP51QsgP027b2VBjAfRixe4Mgt4YTJCNDbitFPOGXOxXGmRCvIHptIri
+         K7ScRXn3suNgpGlvHiff1a7mCk7QhDtwW4+u8Yuoyp1npHCu0nrQMka2e1Hct30JCq92
+         CZzznEWEDw9+pRaT3+0tCKRuR9id8rqp3dUSHfbt6oOt673CgtJaC0QZoFnzDeeUn1AJ
+         vabg==
+X-Gm-Message-State: AB4q+uFOzYFTkfIdJ0HPAw8ZilQj9TQzvsfLz+xYXfM8iEPxx0/Z62+M
+	uX4McesvJj/IEEPQJoTQrYtd/EKDDjvHpmldt+iXXVF2Nrt+Fr7bKLFsTGJcm2irCIHDEwK77Np
+	PqccbAyFfUs78N91WAAadBSMl1UKIp96P3UJohuzi+DHAbZcAHM5BLb0X1n4y6GkKaxE2USupeQ
+	==
+X-Gm-Gg: AZFdTZdtHQdTOglaAoed7hhR3yziQ2e5c+IwCcwA9Gs4LmoQu3P5r7MFzQrmchTSDtk
+	NKpxYRY7wqPAwiR31sEMcp6qvPpnD+MAiDZ5YFL0k73WZr1D+NJYj71mJhO+/cEvrbZ1RyHUxt+
+	jrNcfM7NIImqAAiCFfdsqW66t9iBSEHIJDMrVpIlaElqbeWyTaJgEoseQJLRxA0iaL0McpZR8od
+	76uCDy4agg/miqt8gCc/Gg8xLNEXEdZqvSvOQHQoSaZ1l6iIAwzXn0BTnGekNo/4Ho1e+wtS2bU
+	KabeT3mhGA/ooUbLl2AppKbD+IRGw1+YlE6pLw5zxZKEueCXJdw42WLqWZXvVcQIdKXeZweZbNi
+	OmCmq5fXwnOISjBztgH6YGjq03zHFO1zYEZMVEZwsypnY9ERzT/PqVd67ocESr31drKYwCnzizZ
+	NdhWrneQWbFf3jQNoNIrWWeKud4bTT5b89+UZKcp6VLsE65RCdxqh60VuYOQlGkV2bX6owjCxWF
+	EHGjCo=
+X-Received: by 2002:a05:6a00:2c86:b0:8e2:4cf:d44c with SMTP id d2e1a72fcca58-8f274da3718mr20115468b3a.17.1798616334211;
+        Tue, 29 Dec 2026 23:38:54 -0800 (PST)
+X-Received: by 2002:a05:6a00:2c86:b0:8e2:4cf:d44c with SMTP id d2e1a72fcca58-8f274da3718mr20115453b3a.17.1798616333766;
+        Tue, 29 Dec 2026 23:38:53 -0800 (PST)
+Received: from hu-rahupath-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623bcfasm24019682b3a.18.2026.12.29.23.38.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 01:23:31 -0800 (PST)
-From: =?UTF-8?q?Jo=C3=A3o=20Peixoto?= <joaopeixotooficial@gmail.com>
+        Tue, 29 Dec 2026 23:38:53 -0800 (PST)
+From: Rahul Pathak <rahul.pathak@oss.qualcomm.com>
 To: opensbi@lists.infradead.org
-Cc: Dave Patel <dave.patel@riscstar.com>
-Subject: [PATCH] lib: sbi: Enable VS before reading vlenb in sbi_vector_context_size()
-Date: Tue, 29 Dec 2026 09:23:14 +0000
-Message-ID: <opensbi-vlenb-m1-0-4aa1ddbae671@gmail.com>
-X-Mailer: git-send-email 2.53.0
+Cc: rahul.pathak@oss.qualcomm.com, rahul@summations.net
+Subject: [PATCH] lib: mpxy: Fix the mpxy timeout attributes unit
+Date: Wed, 30 Dec 2026 13:08:46 +0530
+Message-ID: <20261230073846.3160259-1-rahul.pathak@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyOSBTYWx0ZWRfX8VTtMF1yFfbY
+ SvSh7xlp5zLTaOCgzsZgdQsGQudnyJCJnD3NWQXPj7OD3rgCgGCgTUqlbMZ+Y6a2bQ/hYOoF5wd
+ WJ35a6hILCGH1hPrp3TtoLaumqupBT7amPjQERqFuQhtGcPNWlUXd0YILmjVpyXbqzzHyYD7j85
+ wtSOogtnQaR6Brt5qfyWyAEBClqGl26T6YRkcc9HNzC6cd6AzqzEbrnjNu858gBCDzynvzBeKqz
+ IVsg3Whho9uSnKYskKerdjamGo2r6jHPUBIhvPexM2IIFJraUrH719mLTsBEJAkX74y5M6P+WAi
+ vGpfg9rjWA5FbJPNkzj2xNyhHmYtwRSGNzfyRPofYjmG7QOmciIjN6PfNNskQga6Qk2BWO1qJQd
+ +AkDqtGp4fYwMMyGetMpv9WOPxrar+NOCMg8tgmSe0iokUTjjgEgxyw/ZzaSsIl8EtsL7TwT+vi
+ FyGpBqBVxKKfMitTkgQ==
+X-Proofpoint-ORIG-GUID: 3utiZk0xeXRi72gRGclv6NomrCp5fbuE
+X-Authority-Analysis: v=2.4 cv=GN2dgeNK c=1 sm=1 tr=0 ts=6b34b50f cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
+ a=eg3pw4guCeLyxpHAFl8A:9 a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyOSBTYWx0ZWRfX+QmgLthVLnTB
+ hGa2MJL3F38R+YJ6Usd9WxBaBDdW2SzHmqFbg2n30Jv/p+4GUn4bryhEL/64cuLwRQPY3Mabwsu
+ KEccjkRalhMpuiMdcjzv2t0bUqxR5ug=
+X-Proofpoint-GUID: 3utiZk0xeXRi72gRGclv6NomrCp5fbuE
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 clxscore=1015 spamscore=0 phishscore=0
+ impostorscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300029
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_012335_540487_3BCE80DB 
-X-CRM114-Status: GOOD (  14.72  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261229_233857_417958_45AE9D0B 
+X-CRM114-Status: GOOD (  13.47  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: opensbi@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,55 +139,54 @@ List-Post: <mailto:opensbi@lists.infradead.org>
 List-Help: <mailto:opensbi-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/opensbi>,
  <mailto:opensbi-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "opensbi" <opensbi-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhlIHZsZW5iIENTUiBjYW4gb25seSBiZSByZWFkIHdoZW4gbXN0YXR1cy5WUyBpcyBub3QgT2Zm
-LgpzYmlfdmVjdG9yX3NhdmUoKSBhbmQgc2JpX3ZlY3Rvcl9yZXN0b3JlKCkgYWxyZWFkeSBlbmFi
-bGUgVlMgZmlyc3QsCnNiaV92ZWN0b3JfY29udGV4dF9zaXplKCkgZG9lcyBub3QuCgpoYXJ0X2Nv
-bnRleHRfaW5pdCgpIGNhbGxzIGl0IG9uIHRoZSBmaXJzdCBkb21haW4gc3dpdGNoIG9mIGEgaGFy
-dCwgd2l0aAptc3RhdHVzLlZTIGFzIHRoZSBkb21haW4gbGVmdCBpdC4gSWYgdGhhdCBkb21haW4g
-aGFzIHR1cm5lZCBWIG9mZiwgdGhlCnJlYWQgdHJhcHMgaW4gTS1tb2RlIGFuZCB0aGUgaGFydCBz
-dG9wczoKCiAgc3lzdGVtX29wY29kZV9pbnNuOiBGYWlsZWQgdG8gYWNjZXNzIENTUiAweGMyMiBm
-cm9tIE0tbW9kZQoKRW5hYmxlIFZTIGFyb3VuZCB0aGUgcmVhZCwgYXMgdGhlIHNhdmUgYW5kIHJl
-c3RvcmUgZnVuY3Rpb25zIGRvLgoKU2VlbiBvbiBhIFNwYWNlbWlUIEszLCB3aXRoIE9QLVRFRSBp
-biBhIHNlY29uZCBkb21haW4gdHVybmluZyBWIG9mZiBvbgppdHMgaGFydHMgYmVmb3JlIHRoZWly
-IGZpcnN0IHJldHVybi4KCkZpeGVzOiAyMTQ2MTE1NmRhMmIgKCJsaWI6IHNiaTogQWRkIFJJU0Mt
-ViB2ZWN0b3IgY29udGV4dCBzYXZlL3Jlc3RvcmUgc3VwcG9ydCIpClNpZ25lZC1vZmYtYnk6IEpv
-w6NvIFBlaXhvdG8gPGpvYW9wZWl4b3Rvb2ZpY2lhbEBnbWFpbC5jb20+Ci0tLQpUaGlzIGlzIEdp
-dEh1YiBQUiAjNDQ0IHJlYmFzZWQgb24gbWFzdGVyLCBzYW1lIGNvZGUuCgpUZXN0ZWQgd2l0aCBP
-UC1URUUgT1MgbWFzdGVyIGluIGEgc2Vjb25kIGRvbWFpbiwgaXRzIHZlY3RvciBzdXBwb3J0IG9u
-OgoKLSBRRU1VIHZpcnQsIDIgaGFydHMsIG9uIHRoaXMgYmFzZTogd2l0aG91dCB0aGUgcGF0Y2gg
-Ym90aCBoYXJ0cyBzdG9wIGF0CiAgdGhlIHZsZW5iIHJlYWQgb24gdGhlaXIgZmlyc3QgcmV0dXJu
-IGZyb20gT1AtVEVFLiBXaXRoIGl0LCBVLUJvb3QgYW5kCiAgTGludXggYm9vdCB0byB0aGUgbG9n
-aW4gcHJvbXB0LiBBIGJvb3Qgd2l0aG91dCBWIGluIHRoZSBDUFUgYW5kIGluCiAgT1AtVEVFIE9T
-IGlzIGZpbmUgdG9vLgotIFNwYWNlbWlUIEszIENvTTI2MCwgT1AtVEVFIE9TIG9uIDggb2YgdGhl
-IDE2IGhhcnRzLCBvbiBjMWY5OTJmMmMwODg6CiAgc2FtZSBzdG9wIG9uIGFsbCA4IHdpdGhvdXQg
-dGhlIHBhdGNoLCB3aXRoIGl0IG5vbmUgb2YgdGhlbSB0cmFwcyBhbmQKICBVLUJvb3Qgc3RhcnRz
-LgoKQm90aCBydW5zIGhhdmUgYSBsb2NhbCBoYWNrIHNvIE9QLVRFRSBPUyBjYW4gcmV0dXJuIHRv
-IHRoZSBmaXJtd2FyZSwgYW5kCnRoZSBLMyBvbmUgYWxzbyBhIGJpZ2dlciBPcGVuU0JJIGhlYXAu
-IE9QLVRFRSBpcyBub3QgY2FsbGVkIGFmdGVyIGl0cwppbml0IGhlcmUsIHNvIHRoaXMgZG9uJ3Qg
-dGVzdCB0aGUgc2F2ZSBhbmQgcmVzdG9yZSBvZiBhIGxpdmUgdmVjdG9yCnN0YXRlLgoKIGxpYi9z
-Ymkvc2JpX3ZlY3Rvci5jIHwgOSArKysrKysrKy0KIDEgZmlsZSBjaGFuZ2VkLCA4IGluc2VydGlv
-bnMoKyksIDEgZGVsZXRpb24oLSkKCmRpZmYgLS1naXQgYS9saWIvc2JpL3NiaV92ZWN0b3IuYyBi
-L2xpYi9zYmkvc2JpX3ZlY3Rvci5jCmluZGV4IDUzYzJlNWE3Li4zZDQyNTE1NyAxMDA2NDQKLS0t
-IGEvbGliL3NiaS9zYmlfdmVjdG9yLmMKKysrIGIvbGliL3NiaS9zYmlfdmVjdG9yLmMKQEAgLTE2
-LDcgKzE2LDE0IEBACiAKIHNpemVfdCBzYmlfdmVjdG9yX2NvbnRleHRfc2l6ZSh2b2lkKQogewot
-CXJldHVybiBzaXplb2Yoc3RydWN0IHNiaV92ZWN0b3JfY29udGV4dCkgKyAoMzIgKiBjc3JfcmVh
-ZChDU1JfVkxFTkIpKTsKKwl1bnNpZ25lZCBsb25nIHZsZW5iLCBtc3RhdHVzX29yaWc7CisKKwkv
-KiB2bGVuYiBpcyBvbmx5IGFjY2Vzc2libGUgd2l0aCBWUyBlbmFibGVkICovCisJbXN0YXR1c19v
-cmlnID0gY3NyX3JlYWRfc2V0KENTUl9NU1RBVFVTLCBNU1RBVFVTX1ZTKTsKKwl2bGVuYiA9IGNz
-cl9yZWFkKENTUl9WTEVOQik7CisJY3NyX3dyaXRlKENTUl9NU1RBVFVTLCBtc3RhdHVzX29yaWcp
-OworCisJcmV0dXJuIHNpemVvZihzdHJ1Y3Qgc2JpX3ZlY3Rvcl9jb250ZXh0KSArICgzMiAqIHZs
-ZW5iKTsKIH0KIAogdm9pZCBzYmlfdmVjdG9yX3NhdmUoc3RydWN0IHNiaV92ZWN0b3JfY29udGV4
-dCAqZHN0KQoKYmFzZS1jb21taXQ6IDM0NDBjMmQ2ZDRmOWU5N2EwYzc1NWQzOTgzOWM4OGFhNDFm
-YTJmZTcKCi0tIApvcGVuc2JpIG1haWxpbmcgbGlzdApvcGVuc2JpQGxpc3RzLmluZnJhZGVhZC5v
-cmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9vcGVuc2JpCg==
+The mpxy channel attributes msg_send_timeout and
+msg_completion_timeout are in microseconds as per the
+SBI spec. But the MPXY RPMI driver sets these values in
+milliseconds which is incorrect.
+
+Convert the timeout values in milliseconds to microseconds
+before setting them as MPXY channel attributes.
+
+Fixes: c5a8b15e398a ("lib: utils/mpxy: Add RPMI client driver for MPXY")
+Signed-off-by: Rahul Pathak <rahul.pathak@oss.qualcomm.com>
+---
+ lib/utils/mpxy/fdt_mpxy_rpmi.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/lib/utils/mpxy/fdt_mpxy_rpmi.c b/lib/utils/mpxy/fdt_mpxy_rpmi.c
+index 7ee130b4a3de..6a96eab8ede1 100644
+--- a/lib/utils/mpxy/fdt_mpxy_rpmi.c
++++ b/lib/utils/mpxy/fdt_mpxy_rpmi.c
+@@ -357,11 +357,11 @@ static int __mpxy_rpmi_init(const struct mpxy_rpmi_data *data,
+ 	 */
+ 	rmb->channel.attrs.msg_data_maxlen = max_data_len;
+ 	/*
+-	 * RPMI message send timeout(milliseconds)
++	 * RPMI message send timeout(MPXY attribute in microseconds)
+ 	 * same for all service groups
+ 	 */
+-	rmb->channel.attrs.msg_send_timeout = tx_tout;
+-	rmb->channel.attrs.msg_completion_timeout = tx_tout + rx_tout;
++	rmb->channel.attrs.msg_send_timeout = tx_tout * 1000;
++	rmb->channel.attrs.msg_completion_timeout = (tx_tout + rx_tout) * 1000;
+ 
+ 	/* RPMI service group attributes */
+ 	rmb->msgprot_attrs.servicegrp_id = data->servicegrp_id;
+-- 
+2.53.0
+
+
+-- 
+opensbi mailing list
+opensbi@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/opensbi
